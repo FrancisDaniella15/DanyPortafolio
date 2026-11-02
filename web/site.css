@@ -238,6 +238,7 @@ p { margin: 0; }
   margin: 0 auto;
   padding-top: calc(var(--header-h) + clamp(28px, 5.5vw, 80px));
   text-align: center;
+  transform-origin: 50% 0;
 }
 .hero__eyebrow { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 22px; color: var(--muted); font-size: 14px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
 .hero__eyebrow::before { content: ''; width: 8px; height: 8px; border-radius: 2px; background: var(--accent); }
@@ -253,13 +254,14 @@ p { margin: 0; }
 [data-theme="claro"] .desk__photo--calido { opacity: 0; }
 .desk__key { position: absolute; width: 46.5px; height: 47.5px; }
 
-/* ---------- Del hero a Proyectos: un gesto de scroll ---------- */
-/* Solo con html.scroll-fx (diseño de escritorio y sin «reducir movimiento»): el hero queda
-   fijo, la cámara se acerca al espacio vacío de la alfombrilla, la mesa se funde con el
-   fondo y la sección de proyectos aparece en su sitio. Lo controla scroll-fx.js. */
+/* ---------- Del hero a Proyectos al hacer scroll ---------- */
+/* Solo con html.scroll-fx (escena completa y sin «reducir movimiento»): el hero queda fijo
+   mientras se hace scroll, la cámara se acerca al espacio vacío de la alfombrilla, la mesa
+   se funde con el fondo y la sección de proyectos aparece en su sitio y hace una pausa.
+   Lo controla scroll-fx.js. */
 
 .zoom-fill { display: none; }
-html.scroll-fx .scrolly { position: relative; height: 200vh; }
+html.scroll-fx .scrolly { position: relative; height: 350vh; }
 html.scroll-fx .scrolly__sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; background: var(--bg); }
 html.scroll-fx .hero { height: 100%; overflow: visible; perspective: 1300px; perspective-origin: 50% 45%; }
 html.scroll-fx .desk { overflow: visible; background: transparent; transform-origin: 0 0; will-change: transform; }

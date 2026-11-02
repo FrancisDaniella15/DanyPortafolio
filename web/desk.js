@@ -12,6 +12,9 @@
   const introKeys = Array.from(word.querySelectorAll('.intro-key'));
   const PHOTO_W = 1536;
   const PHOTO_H = 1024;
+  const content = hero.querySelector('.hero__content');
+  // Hueco libre de la alfombrilla en la foto (px): bajo el monitor y sobre el teclado.
+  const FREE = { top: 168, bottom: 584 };
   // Medidas en la foto original (px): letra O y ancho de una tecla.
   const PHOTO_O = { x: 930.3, y: 709.5 };
   const PHOTO_KEY_W = 46.5;
@@ -24,7 +27,9 @@
   // y debajo se muestra un recorte de la foto (en coordenadas de la imagen).
   function fit() {
     const width = hero.clientWidth;
-    const compact = width < 1100 || width / window.innerHeight < 1.05;
+    // Escena completa en pantallas horizontales desde 900 px (escritorio y tablet en
+    // horizontal); en vertical o más estrechas, diseño compacto.
+    const compact = width < 900 || width / window.innerHeight < 1.05;
     root.classList.toggle('desk-compact', compact);
     let s, tx, ty;
     if (compact) {
@@ -39,12 +44,35 @@
       const height = hero.clientHeight;
       s = Math.max(width / PHOTO_W, height / PHOTO_H);
       tx = (width - PHOTO_W * s) / 2;
-      ty = height - PHOTO_H * s;
+      // Se recorta lo justo para que el hueco libre empiece bajo la firma, sin dejar
+      // bordes vacíos (en pantallas bajas se pierde un poco de la parte inferior).
+      const header = 80;
+      ty = Math.min(0, Math.max(height - PHOTO_H * s, header - FREE.top * s));
     }
     view = { s: s, tx: tx, ty: ty };
     stage.style.setProperty('--s', s.toFixed(4));
     stage.style.setProperty('--tx', tx.toFixed(1) + 'px');
     stage.style.setProperty('--ty', ty.toFixed(1) + 'px');
+    fitContent(compact);
+  }
+
+  // El texto del hero ocupa el hueco libre: empieza bajo el monitor y, si no cabe antes
+  // del teclado, se reduce un poco (nunca se monta sobre el teclado).
+  function fitContent(compact) {
+    if (compact) {
+      content.style.paddingTop = '';
+      content.style.scale = '';
+      content.style.transformOrigin = '';
+      return;
+    }
+    const top = Math.max(84, view.ty + FREE.top * view.s + 6);
+    const bottom = view.ty + FREE.bottom * view.s - 18;
+    content.style.paddingTop = Math.round(top) + 'px';
+    const natural = content.offsetHeight - top;
+    const k = Math.min(1, Math.max(.55, (bottom - top) / natural));
+    content.style.scale = k < 1 ? k.toFixed(3) : '';
+    // Escala desde el inicio del texto, no desde el borde del hero.
+    content.style.transformOrigin = '50% ' + Math.round(top) + 'px';
   }
 
   // ---------- Intro HELLO ----------
@@ -194,6 +222,8 @@
 
   function init() {
     fit();
+    // Las fuentes cambian el alto del texto: se vuelve a ajustar al cargarlas.
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
     window.addEventListener('resize', fit);
     document.getElementById('intro-skip').addEventListener('click', finish);
     intro.addEventListener('click', function (event) {
@@ -205,7 +235,8 @@
           return img.decode ? img.decode().catch(function () {}) : null;
         })
       );
-      Promise.all(ready).then(playIntro);
+      // Si se salta antes de empezar (mientras carga la foto), no arranca.
+      Promise.all(ready).then(function () { if (root.dataset.intro === 'play') playIntro(); });
     }
   }
 

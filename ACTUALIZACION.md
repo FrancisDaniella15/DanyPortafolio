@@ -23,10 +23,14 @@ Resumen de lo que se hizo en esta sesión, cómo probarlo y qué queda pendiente
 
 Las otras opciones probadas siguen en `web/pruebas-hello/` por si se quiere cambiar.
 
-### 4. Del hero a Proyectos (elegida: «1 · Un gesto»)
-- **El gesto:** en escritorio, un solo movimiento de scroll reproduce la transición en unos 1,5 s. La cámara se acerca al espacio vacío de la alfombrilla, la mesa se funde con el fondo y los proyectos aparecen en su sitio, de difuminados a nítidos.
-- **Después del gesto:** el scroll es normal; hacia arriba, desde el inicio de los proyectos, vuelve al hero.
-- **Otras opciones:** las otras formas probadas siguen en `web/pruebas-scroll/`.
+### 4. Del hero a Proyectos (elegida: «3 · Pausa»)
+- **Cómo funciona:** en escritorio y tablet en horizontal, la escena sigue al scroll. La cámara se acerca al espacio vacío de la alfombrilla, la mesa se funde con el fondo y los proyectos aparecen en su sitio, de difuminados a nítidos. Ya nítidos, se quedan fijos un tramo para que la inercia no se los lleve, y luego el scroll es normal.
+- **Antes se probó «1 · Un gesto»:** quedó descartado a favor de «Pausa». Las tres formas siguen en `web/pruebas-scroll/`.
+
+### 4b. Resoluciones
+- **Escena completa:** desde 900 px de ancho en horizontal (escritorio y tablet en horizontal).
+- **Texto del hero:** se coloca en el hueco libre entre el monitor y el teclado, y se reduce un poco en pantallas anchas y bajas para no montarse sobre el teclado.
+- **Tablet en vertical y móvil:** usan el diseño compacto (el móvil se definirá aparte).
 
 ### 5. En paralelo: `exploracion-hero/`
 Francis subió a GitHub, en paralelo, una carpeta con exploraciones visuales del hero y un prototipo de transición (`exploracion-hero/`, ver su README). Se integró sin cambios y no afecta a `web/`.
@@ -43,8 +47,9 @@ Francis subió a GitHub, en paralelo, una carpeta con exploraciones visuales del
    - **Pruebas del scroll:** http://localhost:4173/pruebas-scroll/ (opciones `?v=gesto`, `?v=iman`, `?v=pausa`)
 3. Qué revisar en la web, en una ventana de escritorio (por ejemplo 1440 × 900):
    - [ ] Al cargar se reproduce el HELLO y la O encaja en su tecla. «Saltar intro» o Esc lo saltan, y «Repetir el hello» (footer) lo vuelve a reproducir.
-   - [ ] Un movimiento de rueda o trackpad hace la transición y deja «Proyectos seleccionados» arriba y nítido.
-   - [ ] Un movimiento hacia arriba, desde ahí, vuelve al hero.
+   - [ ] Al hacer scroll, la cámara se acerca al espacio en blanco y los proyectos aparecen nítidos y se quedan fijos un momento antes de seguir con el scroll normal.
+   - [ ] Al volver a subir, la escena regresa al hero.
+   - [ ] En ventanas bajas (por ejemplo 1000 × 575) y en tablet horizontal (1024 × 768), el texto del hero no se monta sobre el teclado.
    - [ ] En el dock, «Proyectos» reproduce la transición, «Sobre mí» y «Contacto» saltan directo, y la firma vuelve al inicio.
    - [ ] Al abrir un caso (por ejemplo Carbon) y volver, la página queda en Proyectos.
    - [ ] Claro/Cálido cambia las fotos y los colores.
@@ -55,14 +60,14 @@ Francis subió a GitHub, en paralelo, una carpeta con exploraciones visuales del
 - **`web/index.html`:** página.
 - **`web/site.css`:** estilos, modos, dock e intro.
 - **`web/desk.js`:** encuadre de la foto e intro HELLO.
-- **`web/scroll-fx.js`:** transición del hero a Proyectos (solo escritorio).
+- **`web/scroll-fx.js`:** transición del hero a Proyectos (variante «Pausa»).
 - **`web/site.js`:** modos, header, casos de estudio y detalles.
 - **`web/content.js`:** contenido de los casos.
 - **Medidas de las teclas en la foto** (para la intro): en `referencias/hero-hello/LEEME.md`. Si se cambian las fotos, hay que volver a medirlas.
 
 ## Pendiente
 
-- **Móvil:** se definirá aparte. Hoy usa el diseño compacto (texto arriba y franja del teclado debajo), sin la transición del scroll.
+- **Móvil:** se definirá aparte. Hoy usa el diseño compacto (texto arriba y franja del teclado debajo), sin la transición del scroll. La tablet en vertical también usa el diseño compacto.
 - **Derechos de imagen:** la foto incluye la portada de *A Hard Day's Night* de The Beatles. Revisarlo antes de publicar.
 - **Logo:** falta el archivo original del logo 3A; la firma usa la fuente Caveat mientras tanto.
 - **Proyectos:** faltan las capturas reales; las tarjetas muestran «Capturas en preparación».
