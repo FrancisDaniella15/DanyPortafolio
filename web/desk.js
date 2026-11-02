@@ -15,6 +15,14 @@
   const content = hero.querySelector('.hero__content');
   // Hueco libre de la alfombrilla en la foto (px): bajo el monitor y sobre el teclado.
   const FREE = { top: 168, bottom: 584 };
+  // Borde inferior del teclado (con un pequeño margen), lo último que no se recorta.
+  // Encuadre de la escena en la foto (px): hasta dónde debe verse (el teclado acaba en
+  // 905) y el punto medio entre monitor y teclado, que va al centro de la pantalla.
+  const SCENE_BOTTOM = 930;
+  const SCENE_CENTER_X = 832;
+  // Ancho de la prolongación del escritorio a la derecha de la foto (ver .desk__edge).
+  const EDGE_W = 320;
+  const MONITOR_BOTTOM = 48;
   // Medidas en la foto original (px): letra O y ancho de una tecla.
   const PHOTO_O = { x: 930.3, y: 709.5 };
   const PHOTO_KEY_W = 46.5;
@@ -42,12 +50,14 @@
       desk.style.setProperty('--desk-h', Math.round((crop.y1 - crop.y0) * s) + 'px');
     } else {
       const height = hero.clientHeight;
-      s = Math.max(width / PHOTO_W, height / PHOTO_H);
-      tx = (width - PHOTO_W * s) / 2;
-      // Se recorta lo justo para que el hueco libre empiece bajo la firma, sin dejar
-      // bordes vacíos (en pantallas bajas se pierde un poco de la parte inferior).
-      const header = 80;
-      ty = Math.min(0, Math.max(height - PHOTO_H * s, header - FREE.top * s));
+      // Se ve la escena entera de arriba a abajo (monitor y teclado con un poco de aire).
+      // En pantallas panorámicas eso deja la foto más estrecha que la ventana: el hueco
+      // lo cubre la prolongación del borde derecho del escritorio (.desk__edge), que es
+      // liso. Solo si la ventana es más ancha que foto + prolongación se recorta abajo.
+      s = Math.max(Math.min(Math.max(width / PHOTO_W, height / PHOTO_H), height / SCENE_BOTTOM), width / (PHOTO_W + EDGE_W));
+      // Monitor y teclado al centro, sin dejar hueco a la izquierda ni al final del borde.
+      tx = Math.min(0, Math.max(width - (PHOTO_W + EDGE_W) * s, width / 2 - SCENE_CENTER_X * s));
+      ty = Math.min(0, Math.max(height - PHOTO_H * s, height - SCENE_BOTTOM * s, 24 - MONITOR_BOTTOM * s));
     }
     view = { s: s, tx: tx, ty: ty };
     stage.style.setProperty('--s', s.toFixed(4));

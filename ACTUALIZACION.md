@@ -29,6 +29,7 @@ Las otras opciones probadas siguen en `web/pruebas-hello/` por si se quiere camb
 
 ### 4b. Resoluciones
 - **Escena completa:** desde 900 px de ancho en horizontal (escritorio y tablet en horizontal).
+- **Encuadre:** la foto se ve entera de arriba a abajo (monitor y teclado completos). En pantallas panorámicas, el hueco de la derecha lo cubre una prolongación del escritorio generada a partir del borde de la foto. Solo en 21:9 se recorta el teclado.
 - **Texto del hero:** se coloca en el hueco libre entre el monitor y el teclado, y se reduce un poco en pantallas anchas y bajas para no montarse sobre el teclado.
 - **Tablet en vertical y móvil:** usan el diseño compacto (el móvil se definirá aparte).
 
@@ -49,11 +50,12 @@ Francis subió a GitHub, en paralelo, una carpeta con exploraciones visuales del
    - [ ] Al cargar se reproduce el HELLO y la O encaja en su tecla. «Saltar intro» o Esc lo saltan, y «Repetir el hello» (footer) lo vuelve a reproducir.
    - [ ] Al hacer scroll, la cámara se acerca al espacio en blanco y los proyectos aparecen nítidos y se quedan fijos un momento antes de seguir con el scroll normal.
    - [ ] Al volver a subir, la escena regresa al hero.
+   - [ ] En pantalla completa (por ejemplo MacBook Pro 16" o 1920 × 1080) se ven el monitor y el teclado completos.
    - [ ] En ventanas bajas (por ejemplo 1000 × 575) y en tablet horizontal (1024 × 768), el texto del hero no se monta sobre el teclado.
    - [ ] En el dock, «Proyectos» reproduce la transición, «Sobre mí» y «Contacto» saltan directo, y la firma vuelve al inicio.
    - [ ] Al abrir un caso (por ejemplo Carbon) y volver, la página queda en Proyectos.
    - [ ] Claro/Cálido cambia las fotos y los colores.
-4. Si el navegador muestra una versión vieja, recargar. Los archivos llevan `?v=` para evitarlo.
+4. Si el navegador muestra una versión vieja, forzar la recarga (Cmd + Shift + R). Los archivos llevan `?v=`, pero el HTML puede quedar en caché.
 
 ## Dónde está cada cosa (código)
 
