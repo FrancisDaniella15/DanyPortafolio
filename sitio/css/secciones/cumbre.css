@@ -1,16 +1,21 @@
-/* Cumbre: el contacto, sobre la vista desde la cima. Con movimiento, cumbre.js abre el
-   marco desde una ventana redondeada hasta ocupar toda la pantalla al llegar. */
+/* Cumbre: el contacto, sobre la vista desde la cima. El borde superior de la imagen es
+   transparente y se funde con el cielo de la página: la cumbre emerge del mismo cielo por
+   el que se subió. Con movimiento, cumbre.js hace que la vista suba y se asiente al llegar. */
 
-.cumbre { position: relative; background: var(--paper); }
+.cumbre { position: relative; }
 .cumbre__marco {
   position: relative;
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  min-height: 100svh;
+  /* Se resta el alto del pie: al llegar al final, la cumbre queda justo a la altura de la
+     pantalla y el contacto no se mete bajo la barra. */
+  min-height: calc(100svh - var(--pie-alto, 101px));
   overflow: hidden;
   isolation: isolate;
+  background: var(--cielo);
 }
+.cine .cumbre__marco { background: transparent; }
 .cumbre__imagen {
   position: absolute;
   z-index: -1;
@@ -20,8 +25,8 @@
   max-width: none;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 78%;
-  transform-origin: 50% 70%;
+  object-position: 50% 100%;
+  transform-origin: 50% 100%;
 }
 
 .cumbre__contenido {
@@ -30,7 +35,7 @@
   align-items: center;
   gap: 20px;
   max-width: 820px;
-  padding: clamp(112px, 17svh, 190px) var(--page-gutter) 0;
+  padding: clamp(150px, 21svh, 220px) var(--page-gutter) 0;
   text-align: center;
   color: var(--text-heading);
 }
@@ -52,7 +57,8 @@
 .cumbre__linkedin { margin-top: 4px; }
 
 @media (max-width: 700px) {
-  .cumbre__imagen { object-position: 62% 82%; }
-  .cumbre__contenido { padding-top: 96px; }
+  .cumbre { --pie-alto: 148px; }
+  .cumbre__imagen { object-position: 62% 100%; }
+  .cumbre__contenido { padding-top: 110px; }
   .cumbre .contact-row > div { width: 100%; flex-direction: column; }
 }

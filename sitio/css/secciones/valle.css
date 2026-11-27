@@ -1,11 +1,12 @@
-/* Valle: el inicio. Una escena de tres capas reales (lejos, colinas, girasoles) y el texto
-   sobre el cielo. Sin JavaScript o con «reducir movimiento» se ve completa y quieta, y la
-   frase de cierre queda debajo como un bloque normal. Con movimiento, valle.js añade
-   .valle--cine: la sección se fija un momento y la cámara entra al paisaje. */
+/* Valle: el inicio. Una escena de dos capas reales (lejos: cielo y tepuyes; colinas) y el
+   texto sobre el cielo. El cielo de la imagen se funde con el cielo de la página, así que
+   valle, proyectos y cumbre son una sola escena.
+   Sin JavaScript o con «reducir movimiento» se ve completa y quieta, y la frase de cierre
+   queda debajo como un bloque normal. Con movimiento, valle.js añade .valle--cine: la
+   sección se fija un momento, el paisaje baja y queda el cielo abierto. */
 
 .valle {
   position: relative;
-  background: var(--paper);
   color: var(--text-heading);
 }
 .valle__marco {
@@ -14,8 +15,10 @@
   min-height: 600px;
   overflow: hidden;
   isolation: isolate;
-  background: var(--paper);
+  background: var(--cielo);
 }
+/* Con la escena activa, el cielo lo pone la página y el marco es transparente. */
+.cine .valle__marco { background: transparent; }
 
 /* La escena es un lienzo 3:2 que siempre cubre la pantalla. Va un poco más grande y
    bajado para que el horizonte quede cerca del 60 % de la altura y el cielo sea del texto. */
@@ -39,20 +42,6 @@
   object-fit: cover;
   transform-origin: 44% 60%;
 }
-.valle__girasoles {
-  position: absolute;
-  z-index: -1;
-  left: 0;
-  bottom: 0;
-  display: block;
-  width: 100%;
-  max-width: none;
-  height: auto;
-  translate: 0 16%;
-  transform-origin: 50% 100%;
-  pointer-events: none;
-}
-
 /* Texto: vive en el cielo. Los tamaños ceden en pantallas bajas para no pisar las colinas. */
 .valle__texto {
   position: relative;
@@ -138,18 +127,17 @@
   .valle__texto { padding-left: calc(var(--page-gutter) + 40px); }
 }
 
-/* Teléfono en vertical: fondo vertical de una sola capa y la franja de girasoles ampliada.
+/* Teléfono en vertical: fondo vertical de una sola capa.
    La escena va más grande y más abajo que en escritorio: el texto necesita más cielo. */
 @media (max-width: 700px) and (orientation: portrait) {
   .valle__escena {
-    width: calc(max(100vw, 66.67svh) * 1.26);
+    width: calc(max(100vw, 66.67svh) * 1.3);
     aspect-ratio: 2 / 3;
-    translate: -62% 20%;
+    translate: -62% 22.5%;
   }
   .valle__capa { transform-origin: 60% 62%; }
   .valle__capa--colinas { display: none; }
-  .valle__girasoles { left: -77vw; width: 200vw; translate: 0 12%; }
-  .valle__texto { padding: 134px 5% 0; }
+  .valle__texto { padding: 156px 5% 0; }
   .valle__presentacion { flex-direction: column; gap: 0; margin-bottom: 10px; }
   .valle__rol::before { content: none; }
   .valle h1 { font-size: clamp(32px, 9vw, 42px); }

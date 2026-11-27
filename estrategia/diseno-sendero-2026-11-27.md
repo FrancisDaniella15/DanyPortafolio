@@ -8,6 +8,8 @@
 > - **Transiciones:** se permiten dos escenas que retienen el scroll un momento: el paso del valle a los proyectos (la cámara entra al paisaje) y la secuencia de proyectos. Dany ya había elegido una transición de este tipo («Pausa»). Con «reducir movimiento» siguen apagadas.
 > - **Quién construye lo visual:** el trabajo de diseño y animación no se delega a un modelo más barato.
 >
+> - **Una sola escena (segunda corrección, mismo día):** el paisaje no desaparece en blanco. El fondo de toda la página es el cielo de la imagen: el paisaje baja, los proyectos van sobre el cielo como hojas blancas y la cumbre emerge de ese mismo cielo. Sin girasoles en el inicio.
+>
 > El recorrido, el contenido, el código por piezas y el kit de Codex no cambian.
 
 ## 1. Qué se quiere y por qué

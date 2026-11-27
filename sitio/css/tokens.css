@@ -101,8 +101,11 @@
   }
 }
 
-/* Sendero */
+/* Sendero. El cielo es el fondo de toda la página: --cielo es el azul que comparten el
+   valle y la cumbre (las imágenes se funden con él); --cielo-claro es el cielo a media
+   subida, donde van los proyectos. */
 :root {
+  --cielo: #62abf9;
+  --cielo-claro: #dcebfd;
   --sol: #f2df85;
-  --ease-escena: cubic-bezier(.16, 1, .3, 1);
 }

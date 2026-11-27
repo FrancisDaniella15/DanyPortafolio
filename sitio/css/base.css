@@ -5,9 +5,12 @@
 *::before,
 *::after { box-sizing: border-box; }
 html { overflow-x: clip; }
+/* Con la escena activa (clase .cine en <html>), el cielo cambia con la altura del recorrido:
+   valle.js mueve --altura de 0 (azul del valle y de la cumbre) a 1 (cielo claro). */
+.cine body { background: color-mix(in oklab, var(--cielo-claro) calc(var(--altura, 0) * 100%), var(--cielo)); }
 body {
   margin: 0;
-  background: var(--paper);
+  background: var(--cielo-claro);
   color: var(--ink);
   font-family: var(--font-body);
   font-size: var(--type-body);
@@ -78,13 +81,18 @@ p { margin: 0; }
   transition: height var(--duration-enter) var(--ease-control), background-color var(--duration-enter) var(--ease-control), box-shadow var(--duration-enter) var(--ease-control);
 }
 .js .topbar { position: fixed; }
-.topbar--fija {
-  height: 72px;
-  background: var(--paper);
-  box-shadow: var(--shadow-nav);
+/* Al bajar no hay barra de lado a lado: la firma y el menú flotan como dos piezas. */
+.topbar--fija { height: 80px; }
+.wordmark {
+  margin-left: -16px;
+  padding: 12px 16px;
+  border-radius: var(--radius-nav);
+  font-weight: 600;
+  letter-spacing: -.03em;
+  transition: background-color var(--duration-enter) var(--ease-control), box-shadow var(--duration-enter) var(--ease-control);
 }
-.wordmark { font-weight: 600; letter-spacing: -.03em; }
 .wordmark span { color: var(--text-heading); }
+.topbar--fija .wordmark { background: var(--paper); box-shadow: var(--shadow-nav); }
 .header-controls { box-shadow: none; }
 .topbar--fija .header-controls { box-shadow: var(--shadow-nav); }
 @media (max-width: 700px) {
@@ -95,7 +103,11 @@ p { margin: 0; }
 ::selection { background: var(--sol); color: var(--text-heading); }
 :focus-visible { outline: 2px solid var(--control-focus); outline-offset: 3px; }
 
+/* El pie es papel de lado a lado, aunque su contenido tenga ancho máximo. */
 footer {
+  background: var(--paper);
+  box-shadow: 0 0 0 100vmax var(--paper);
+  clip-path: inset(0 -100vmax);
   max-width: var(--layout-max);
   margin: auto;
   padding: 22px var(--page-gutter) 35px;
@@ -104,7 +116,7 @@ footer {
   gap: 20px;
   align-items: center;
 }
-footer .wordmark { font-size: 18px; color: var(--ink); }
+footer .wordmark { margin-left: 0; padding: 0; font-size: 18px; color: var(--ink); }
 .social { display: flex; gap: 8px; }
 @media (max-width: 700px) {
   footer { grid-template-columns: 1fr auto; padding: 20px 5% 28px; }

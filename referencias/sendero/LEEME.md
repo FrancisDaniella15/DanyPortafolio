@@ -12,7 +12,7 @@ Se generaron en una sola conversación de ChatGPT, con la cuenta de Roiner, usan
 | --- | --- |
 | `01-escena-completa.png` | La escena de referencia, con girasoles. |
 | `02-fondo-sin-girasoles.png` | El mismo encuadre sin girasoles. Es el fondo del inicio. |
-| `03-girasoles-frente.png` | Franja de girasoles con transparencia (2172 × 724). Va delante del fondo. |
+| `03-girasoles-frente.png` | Franja de girasoles con transparencia (2172 × 724). **Ya no se usa en el sitio**: Roiner pidió quitar los girasoles del inicio. |
 | `04-fondo-vertical.png` | El fondo recompuesto en vertical, para móvil. |
 | `05-cumbre.png` | La vista desde la cima, para la sección de contacto. |
 | `vista-capas-unidas.jpg` y `vista-capas-unidas-vertical.jpg` | Cómo se ven fondo y girasoles juntos. Solo para revisar. |

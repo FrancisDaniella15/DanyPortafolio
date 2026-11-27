@@ -2,9 +2,11 @@ import { conMovimiento } from '../movimiento.js';
 
 // El valle tiene dos momentos de movimiento:
 //  1. Entrada: la escena se asienta y el titular sube palabra por palabra.
-//  2. Cámara: al bajar, la sección se fija un momento. El cielo y los tepuyes se disuelven
-//     en el papel, las colinas y los girasoles pasan hacia abajo y la frase de cierre se
-//     enciende palabra por palabra. De ahí se sigue a los proyectos.
+//  2. Cámara: al bajar, la sección se fija un momento y la cámara sube. Las colinas y los
+//     tepuyes bajan a distinto ritmo hasta salir, queda el cielo abierto y la frase de
+//     cierre se enciende palabra por palabra. El cielo es el mismo de toda la página, así
+//     que de ahí se sigue a los proyectos y a la cumbre sin corte.
+// Además mueve --altura: el cielo se aclara a media subida y vuelve al azul en la cumbre.
 // Sin movimiento (o sin JavaScript) nada de esto corre y la página se lee completa.
 
 const valle = document.querySelector('.valle');
@@ -45,7 +47,6 @@ if (valle) {
     const escena = valle.querySelector('.valle__escena');
     const lejos = valle.querySelector('.valle__capa--lejos');
     const colinas = valle.querySelector('.valle__capa--colinas');
-    const girasoles = valle.querySelector('.valle__girasoles');
     const texto = valle.querySelector('.valle__texto');
     const movil = window.matchMedia('(max-width: 700px) and (orientation: portrait)').matches;
 
@@ -58,7 +59,6 @@ if (valle) {
     const entrada = gsap.timeline({ defaults: { ease: 'expo.out' } });
     entrada
       .from(escena, { scale: 1.09, duration: 2.2 }, 0)
-      .from(girasoles, { y: 110, duration: 1.9 }, 0.05)
       .from('.topbar', { autoAlpha: 0, y: -14, duration: 1 }, 0.35)
       .from(valle.querySelector('.valle__presentacion'), { autoAlpha: 0, y: 14, duration: 1 }, 0.2)
       .from(palabrasTitulo, { yPercent: 115, duration: 1.15, stagger: 0.035 }, 0.28)
@@ -74,7 +74,7 @@ if (valle) {
       scrollTrigger: {
         trigger: valle,
         start: 'top top',
-        end: () => `+=${Math.round(window.innerHeight * (movil ? 1.25 : 1.5))}`,
+        end: () => `+=${Math.round(window.innerHeight * (movil ? 1.15 : 1.35))}`,
         pin: true,
         scrub: 0.7,
         anticipatePin: 1,
@@ -83,15 +83,32 @@ if (valle) {
     });
     camara
       .to(texto, { yPercent: -10, autoAlpha: 0, duration: 0.2 }, 0)
-      .to(lejos, { scale: movil ? 1.12 : 1.07, duration: 0.6 }, 0)
-      .to(colinas, { scale: 1.16, duration: 0.56 }, 0)
-      .to(girasoles, { scale: 1.28, yPercent: 8, duration: 0.5 }, 0)
-      .to(lejos, { autoAlpha: 0, duration: 0.26, ease: 'power1.inOut' }, 0.24)
-      .to(lema, { autoAlpha: 1, duration: 0.1 }, 0.44)
-      .to(colinas, { yPercent: 64, duration: 0.36, ease: 'power2.in' }, 0.5)
-      .to(girasoles, { yPercent: 125, duration: 0.34, ease: 'power2.in' }, 0.5)
-      .to(palabrasLema, { opacity: 1, duration: 0.07, stagger: 0.042 }, 0.56)
-      .to({}, { duration: 0.1 }, 0.9);
+      .to(colinas, { yPercent: 58, scale: 1.05, duration: 0.6, ease: 'power1.in' }, 0.05)
+      .to(lejos, { yPercent: movil ? 62 : 58, duration: 0.8, ease: 'power1.inOut' }, 0.05)
+      .to(lejos, { autoAlpha: 0, duration: 0.24 }, 0.58)   // lo último del horizonte se funde: queda solo cielo
+      .to(lema, { autoAlpha: 1, duration: 0.1 }, 0.42)
+      .to(palabrasLema, { opacity: 1, duration: 0.07, stagger: 0.045 }, 0.52)
+      .to({}, { duration: 0.08 }, 0.92);
+
+    // Altura del cielo: 0 = azul del valle y de la cumbre, 1 = cielo claro de los proyectos.
+    const cumbre = document.querySelector('.cumbre');
+    const suave = (t) => { const x = Math.min(1, Math.max(0, t)); return x * x * (3 - 2 * x); };
+    let finEscena = 0, inicioCumbre = Infinity, ultima = -1;
+    const medir = () => {
+      finEscena = camara.scrollTrigger.end;
+      inicioCumbre = cumbre ? cumbre.getBoundingClientRect().top + window.scrollY : Infinity;
+    };
+    const pintar = () => {
+      const alto = window.innerHeight, y = window.scrollY;
+      const sube = suave((y - (finEscena - alto * 0.1)) / (alto * 0.65));
+      const baja = suave(((inicioCumbre - alto * 0.55) - y) / (alto * 0.8));
+      const altura = Math.min(sube, baja);
+      if (Math.abs(altura - ultima) < 0.004) return;
+      ultima = altura;
+      raiz.style.setProperty('--altura', altura.toFixed(3));
+    };
+    const cielo = ScrollTrigger.create({ start: 0, end: 'max', onUpdate: pintar, onRefresh: () => { medir(); pintar(); } });
+    medir(); pintar();
 
     const refrescar = () => ScrollTrigger.refresh();
     window.addEventListener('load', refrescar, { once: true });
@@ -100,6 +117,8 @@ if (valle) {
       window.removeEventListener('load', refrescar);
       valle.classList.remove('valle--cine');
       raiz.classList.remove('cine');
+      raiz.style.removeProperty('--altura');
+      cielo.kill();
       titulo.innerHTML = original.titulo;
       lema.innerHTML = original.lema;
     };

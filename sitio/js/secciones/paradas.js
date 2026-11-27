@@ -1,7 +1,7 @@
 import { conMovimiento } from '../movimiento.js';
 
-// Proyectos. Cada imagen se descubre de abajo hacia arriba mientras se asienta dentro de su
-// marco, una sola vez. Después, la imagen se desliza apenas dentro del marco al pasar.
+// Proyectos. Cada hoja sube y aparece, y su imagen se descubre de abajo hacia arriba
+// mientras se asienta dentro del marco, una sola vez. Después, la imagen se desliza apenas dentro del marco al pasar.
 conMovimiento(() => {
   const tarjetas = gsap.utils.toArray('.work-card');
   if (!tarjetas.length) return;
@@ -9,10 +9,9 @@ conMovimiento(() => {
   tarjetas.forEach((tarjeta) => {
     const marco = tarjeta.querySelector('.project-preview');
     const imagen = marco.querySelector('img');
-    const pie = tarjeta.querySelector('.work-meta');
-    gsap.set(marco, { clipPath: 'inset(100% 0% 0% 0%)' });
+    gsap.set(marco, { clipPath: 'inset(100% 0% 0% 0% round 8px)' });
     gsap.set(imagen, { scale: 1.3 });
-    gsap.set(pie, { autoAlpha: 0, y: 18 });
+    gsap.set(tarjeta, { autoAlpha: 0, y: 46 });
 
     // Paralaje interior: necesita que la imagen sobre un poco (escala 1,1 en reposo).
     gsap.fromTo(imagen, { yPercent: -4 }, {
@@ -29,9 +28,9 @@ conMovimiento(() => {
       lote.forEach((tarjeta, indice) => {
         const marco = tarjeta.querySelector('.project-preview');
         const espera = indice * 0.14;
-        gsap.to(marco, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.25, ease: 'expo.out', delay: espera });
+        gsap.to(marco, { clipPath: 'inset(0% 0% 0% 0% round 8px)', duration: 1.25, ease: 'expo.out', delay: espera + 0.12 });
         gsap.to(marco.querySelector('img'), { scale: 1.1, duration: 1.7, ease: 'expo.out', delay: espera });
-        gsap.to(tarjeta.querySelector('.work-meta'), { autoAlpha: 1, y: 0, duration: 0.9, ease: 'expo.out', delay: espera + 0.35 });
+        gsap.to(tarjeta, { autoAlpha: 1, y: 0, duration: 1.1, ease: 'expo.out', delay: espera });
       });
     },
   });

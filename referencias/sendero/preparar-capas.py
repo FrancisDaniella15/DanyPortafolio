@@ -9,8 +9,11 @@ sitio/imagenes/sendero/. Si se cambia una imagen fuente, se vuelve a correr y li
 Qué hace:
   1. Separa el fondo (02) en dos capas: «lejos» (cielo, tepuyes y bruma) y «colinas»
      (con transparencia por encima de la línea de las lomas).
-  2. Amplía cada capa y la guarda en dos tamaños.
-  3. Prepara la franja de girasoles (03), el fondo vertical (04) y la cumbre (05).
+  2. Desvanece el borde superior de las capas con cielo, para que se fundan con el color
+     de cielo de la página (token --cielo) y valle y cumbre se sientan una sola escena.
+  3. Amplía cada capa y la guarda en dos tamaños. También el fondo vertical (04) y la cumbre (05).
+
+La franja de girasoles (03) ya no se usa en el sitio; queda como fuente por si se retoma.
 """
 import sys
 from pathlib import Path
@@ -81,6 +84,18 @@ def separar(placa: Image.Image):
     return lejos_img, colinas, linea
 
 
+def desvanecer_arriba(img: Image.Image, fraccion: float) -> Image.Image:
+    """Hace transparente el borde superior, en rampa suave, para fundirlo con el cielo."""
+    rgba = img.convert("RGBA")
+    ancho, alto = rgba.size
+    filas = np.arange(alto, dtype=np.float32)[:, None] / (alto * fraccion)
+    rampa = np.clip(filas, 0, 1)
+    rampa = rampa * rampa * (3 - 2 * rampa)            # entrada y salida suaves
+    alfa = np.asarray(rgba.getchannel("A")).astype(np.float32) * np.broadcast_to(rampa, (alto, ancho))
+    rgba.putalpha(Image.fromarray(alfa.astype(np.uint8)))
+    return rgba
+
+
 def ampliar(img: Image.Image, ancho: int) -> Image.Image:
     if img.size[0] == ancho:
         return img
@@ -116,11 +131,9 @@ def main():
         junto.thumbnail((1100, 1500))
         junto.save(DESTINO.parents[2] / "referencias" / "sendero" / "control-mascara.jpg", quality=85)
         print("guardada control-mascara.jpg"); return
-    guardar(lejos, "lejos", (1536, 2400))
+    guardar(desvanecer_arriba(lejos, 0.16), "lejos", (1536, 2400), calidad=86)
     guardar(colinas, "colinas", (1536, 2400), calidad=84)
-    guardar(Image.open(FUENTE / "03-girasoles-frente.png").convert("RGBA"), "girasoles", (1400, 2172), calidad=86)
-    guardar(Image.open(FUENTE / "04-fondo-vertical.png").convert("RGB"), "fondo-vertical", (800, 1280))
-    guardar(Image.open(FUENTE / "05-cumbre.png").convert("RGB"), "cumbre", (1536, 2400))
-
+    guardar(desvanecer_arriba(Image.open(FUENTE / "04-fondo-vertical.png"), 0.16), "fondo-vertical", (800, 1280), calidad=84)
+    guardar(desvanecer_arriba(Image.open(FUENTE / "05-cumbre.png"), 0.14), "cumbre", (1536, 2400), calidad=84)
 
 main()
