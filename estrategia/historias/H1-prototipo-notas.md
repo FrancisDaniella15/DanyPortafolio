@@ -1,13 +1,25 @@
 # H1 · Notas de construcción
 
-Decisiones tomadas al construir (lo que el plan dejaba «a decidir al construir»). Todo dentro de las reglas del diseño.
+Versión rehecha el 27 de noviembre de 2026. El plan original (`H1-prototipo-plan.md`) vale para la estructura de `sitio/`, el idioma, el mini mapa y la transición al caso; su parte de ilustración plana quedó descartada.
 
-- **Ilustración.** Capas de formas planas: tepuyes de cima plana (la grande de la derecha con una franja clara en la cima), colinas con un sendero claro (`--camino`), sol de 120 px a la izquierda del tepuy grande, girasoles en la mitad derecha (cinco en escritorio, dos en móvil). Tokens nuevos añadidos además de los del plan: `--tepuy-sombra`, `--roca`, `--camino`. La cumbre reutiliza `valle/sol.svg`, desplazado por CSS.
-- **Paralaje.** Valores del plan sin cambios (sol 180, tepuyes 140, medias 90, colinas de fondo 40, frente 0; mitad en móvil).
-- **Barra superior fija.** 72 px de alto (el plan decía `--header-height`, 60 px, que no cabe con los controles). En móvil (700 px o menos) la barra no es fija: baja con la página, porque con dos filas ocupa 128 px.
-- **Mini mapa.** La línea punteada usa `--muted` (el plan decía `--border`, demasiado débil sobre el cielo). Bajo 1024 px es una franja horizontal de 14 px, a 96 px del borde (72 con la barra fija, 0 en móvil). El sol queda detrás de los puntos.
-- **Texto del valle.** En 1024 px o más se desplaza 40 px a la derecha para que la etiqueta del mini mapa no tape las letras. En móvil se oculta el sol del valle porque caía sobre la descripción.
-- **Enlaces.** «Work» y la omisión: «About» queda sin enlace hasta H3, «Curriculum» como en el origen; el contacto del pie enlaza a `#cumbre`. El texto del enlace de salto («Skip to work» / «Saltar a los proyectos») es nuevo y funcional.
-- **Caso Carbon.** Se conserva la sección de contacto del origen al pie del caso (con `id="contacto"`), con estilos propios en `caso.css`.
-- **Puntos de quiebre:** 700 px y 1024 px (los del sistema de diseño).
-- **Descargado:** GSAP 3.15.1 (solo `gsap.min.js` y `ScrollTrigger.min.js`).
+## Decisiones
+
+- **Imagen.** El valle usa tres capas reales: lejos (cielo y tepuyes), colinas (recortadas por su silueta) y girasoles. Se preparan con `referencias/sendero/preparar-capas.py`. Las fuentes miden 1536 px y se amplían a 2400 px; no se usó un ampliador con IA.
+- **Encuadre.** La escena es un lienzo 3:2 un 16 % más grande que la pantalla y bajado un 13 %, para que el horizonte quede cerca del 60 % de la altura y el cielo sea del texto. En teléfonos usa el fondo vertical de una sola capa, más grande y más abajo.
+- **Texto del inicio.** Todo va en tinta oscura sobre el cielo. El saludo y el rol comparten línea; los tres datos van antes del botón, porque el botón se lee en cualquier parte y los datos no.
+- **Escena de cámara.** Dura un scroll de 1,5 pantallas (1,25 en teléfonos). Solo anima posición, escala y opacidad. La frase de cierre es la que antes encabezaba los proyectos.
+- **Proyectos.** Se mantiene la grilla de dos columnas aprobada por Dany. Suben por debajo de la frase cuando termina la escena.
+- **Cumbre.** La barra superior vuelve a ser transparente sobre la imagen.
+- **Mini mapa.** El nombre de cada punto solo aparece al pasar el cursor o con foco, para no tapar contenido.
+- **Sin movimiento o sin JavaScript.** La escena queda quieta y completa, y la frase aparece debajo como un bloque normal.
+- **Caché.** Los enlaces a CSS y a `main.js` llevan `?v=`; se cambia el valor cuando se publican estilos nuevos.
+
+## Revisado por quien construyó (no cuenta como verificación)
+
+Capturas en 1440 × 900, 1280 × 720 y 390 × 844, en inglés y español, con movimiento reducido y con JavaScript apagado. Sin scroll horizontal y sin imágenes rotas.
+
+## Pendiente
+
+- Verificador independiente e informe de H1.
+- Dany no ha visto las imágenes ni confirmado que sus montañas sean tepuyes.
+- Sozialens y PortalFi siguen sin enlace hasta H2.

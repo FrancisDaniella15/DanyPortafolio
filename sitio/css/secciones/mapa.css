@@ -69,8 +69,7 @@
   transition: opacity var(--duration-fast);
 }
 .mapa a:hover .mapa__nombre,
-.mapa a:focus-visible .mapa__nombre,
-.mapa a[aria-current="true"] .mapa__nombre { opacity: 1; }
+.mapa a:focus-visible .mapa__nombre { opacity: 1; }
 
 /* Menos de 1024 px: línea horizontal fina bajo la barra superior, sin nombres. */
 @media (max-width: 1023px) {

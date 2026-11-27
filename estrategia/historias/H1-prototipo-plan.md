@@ -1,5 +1,7 @@
 # Plan · H1 Prototipo del sendero
 
+> **Nota del 27 de noviembre:** los pasos 3 y 6 (ilustración plana del valle y de la cumbre) quedaron descartados y se rehicieron con imágenes reales. Ver `H1-prototipo-notas.md`. El resto del plan sigue vigente.
+
 Plan hecho en: `claude-fable-5-2` · 27 de noviembre de 2026 · Estado: **pendiente del «hazlo» de Roiner**
 Historia: [H1-prototipo.md](H1-prototipo.md) · Diseño: [diseno-sendero-2026-11-27.md](../diseno-sendero-2026-11-27.md)
 Ejecución: sesión nueva, Sonnet 5.5 esfuerzo medio, rama `sendero`, un commit por paso, sin push.

@@ -1,8 +1,27 @@
 import { conMovimiento } from '../movimiento.js';
 
-// Barra superior: se vuelve sólida al pasar 80 px.
+// Barra superior: transparente sobre el valle; sólida al llegar a los proyectos.
+// En las páginas sin valle (los casos) se vuelve sólida al pasar 80 px.
 const barra = document.querySelector('.topbar');
-if (barra) {
+const proyectos = document.querySelector('.paradas');
+if (barra && proyectos && window.ScrollTrigger) {
+  gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.create({
+    trigger: proyectos,
+    start: 'top 96px',
+    onEnter: () => barra.classList.add('topbar--fija'),
+    onLeaveBack: () => barra.classList.remove('topbar--fija'),
+  });
+  const cumbre = document.querySelector('.cumbre');
+  if (cumbre) {
+    ScrollTrigger.create({
+      trigger: cumbre,
+      start: 'top 72px',
+      onEnter: () => barra.classList.remove('topbar--fija'),
+      onLeaveBack: () => barra.classList.add('topbar--fija'),
+    });
+  }
+} else if (barra) {
   const marcar = () => barra.classList.toggle('topbar--fija', window.scrollY > 80);
   window.addEventListener('scroll', marcar, { passive: true });
   marcar();

@@ -1,6 +1,6 @@
 # H1 · Prototipo del sendero
 
-Talla: **M** · Entorno: **solo local** · Estado: **en curso (se rehace lo visual)** · Plan: [H1-prototipo-plan.md](H1-prototipo-plan.md)
+Talla: **M** · Entorno: **solo local** · Estado: **en curso (rehecha lo visual, falta verificar)** · Plan: [H1-prototipo-plan.md](H1-prototipo-plan.md)
 
 ## Qué pasa hoy
 
@@ -18,12 +18,12 @@ Mirador, trayectoria, refugio, tramos ilustrados, los casos de Sozialens y Porta
 
 | N.º | Criterio |
 | --- | --- |
-| H1-1 | Al abrir `sitio/` se ve el valle a pantalla completa: saludo, rol, titular, descripción, botón «Explora mi trabajo» y los tres datos (6+ años, FinTech y DeFi, sistemas de diseño), sobre una ilustración de montañas de cima plana, colinas y girasoles. |
-| H1-2 | Al bajar, las capas de la ilustración se mueven a velocidades distintas. Al mover el cursor sobre el valle, los girasoles se inclinan hacia él. |
+| H1-1 | Al abrir `sitio/` se ve el valle a pantalla completa con la imagen real en capas (cielo y tepuyes, colinas con el sendero, girasoles al frente). Sobre el cielo van el saludo, el rol, el titular, la descripción, los tres datos (6+ años, FinTech y DeFi, sistemas de diseño) y el botón «Explora mi trabajo». Nada de texto queda encima de las colinas ni del tepuy. |
+| H1-2 | Al cargar, la escena se asienta y el titular sube palabra por palabra. Al bajar, la sección se fija un momento: el cielo y los tepuyes se disuelven en blanco, las colinas y los girasoles salen hacia abajo y la frase «Productos para lo complejo y lo cotidiano» se enciende palabra por palabra. Con el cursor sobre el valle, los girasoles se desplazan un poco hacia él. |
 | H1-3 | El mini mapa muestra un punto por sección existente (valle, proyectos, cumbre), marca el punto actual al avanzar y cada punto lleva a su sección con clic y con teclado. |
-| H1-4 | La sección de proyectos muestra las cuatro tarjetas en dos columnas, encabezadas por la frase «Productos para lo complejo y lo cotidiano». Cada tarjeta aparece una sola vez al entrar en pantalla. |
+| H1-4 | Tras la frase, la sección de proyectos muestra las cuatro tarjetas en dos columnas. Cada imagen se descubre de abajo hacia arriba una sola vez al entrar en pantalla. |
 | H1-5 | Al abrir Carbon Terminal, la imagen y el nombre de la tarjeta viajan hasta la página del caso. Al volver atrás, la página queda en proyectos. |
-| H1-6 | La cumbre ocupa la pantalla con su propia escena y muestra «Disponible para trabajar», el titular, el correo y LinkedIn. No aparece ninguna línea de «qué busca». |
+| H1-6 | La cumbre llega como una ventana redondeada que se abre hasta ocupar la pantalla, con la vista desde la cima. Muestra «Disponible para trabajar», el titular, el correo y LinkedIn. No aparece ninguna línea de «qué busca». |
 | H1-7 | El cambio EN/ES funciona en la portada y en el caso, y el idioma se conserva al abrir el caso. |
 | H1-8 | Con «reducir movimiento» activado, todo el contenido se ve completo y nada se mueve con el scroll. |
 | H1-9 | Con JavaScript apagado, todos los textos y las imágenes se leen (en inglés). |
@@ -32,7 +32,7 @@ Mirador, trayectoria, refugio, tramos ilustrados, los casos de Sozialens y Porta
 
 ## Revisión del 27 de noviembre
 
-La primera versión quedó construida y funcionando, pero Roiner rechazó el aspecto: ilustración plana de nivel escolar y transiciones sin peso. No se verificó ni se informó. Se rehacen el valle, el paso a proyectos y la cumbre cuando estén las imágenes de `referencias/sendero/`. Los criterios H1-1, H1-2, H1-4 y H1-6 se reescriben con el plan nuevo; la estructura de `sitio/`, el idioma, el mini mapa y la transición al caso se conservan.
+La primera versión (ilustración plana) fue rechazada por Roiner. Se rehicieron el valle, el paso a proyectos, la aparición de los proyectos y la cumbre con las imágenes generadas de `referencias/sendero/`. Los criterios H1-1, H1-2, H1-4 y H1-6 de arriba ya describen la versión nueva. Falta el verificador independiente y el informe.
 
 ## Informe
 

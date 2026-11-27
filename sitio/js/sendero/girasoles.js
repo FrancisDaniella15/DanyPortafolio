@@ -1,27 +1,25 @@
 import { conMovimiento, tactil } from '../movimiento.js';
 
-// Los girasoles se inclinan hacia el cursor; al salir vuelven a mirar al sol.
-const limitar = (v, min, max) => Math.min(max, Math.max(min, v));
-
+// Profundidad con el cursor: los girasoles se desplazan un poco hacia donde va el puntero y
+// las colinas apenas en sentido contrario. Solo con ratón; en pantallas táctiles no corre.
 conMovimiento(() => {
   const valle = document.querySelector('.valle');
   if (!valle || tactil.matches) return;
-  const flores = [...valle.querySelectorAll('.valle__girasol')].map((flor) => ({
-    flor,
-    girar: gsap.quickTo(flor, 'rotation', { duration: 0.6, ease: 'power3' }),
-  }));
+  const girasoles = valle.querySelector('.valle__girasoles');
+  const colinas = valle.querySelector('.valle__capa--colinas');
+  const moverGirasoles = gsap.quickTo(girasoles, 'x', { duration: 0.9, ease: 'power3' });
+  const moverColinas = gsap.quickTo(colinas, 'x', { duration: 1.2, ease: 'power3' });
+
   const mover = (evento) => {
-    flores.forEach(({ flor, girar }) => {
-      const caja = flor.getBoundingClientRect();
-      girar(limitar((evento.clientX - (caja.left + caja.width / 2)) / 18, -12, 12));
-    });
+    const desvio = evento.clientX / window.innerWidth - 0.5;   // de -0,5 a 0,5
+    moverGirasoles(desvio * 28);
+    moverColinas(desvio * -10);
   };
-  const salir = () => flores.forEach(({ girar }) => girar(0));
+  const soltar = () => { moverGirasoles(0); moverColinas(0); };
   valle.addEventListener('pointermove', mover);
-  valle.addEventListener('pointerleave', salir);
+  valle.addEventListener('pointerleave', soltar);
   return () => {
     valle.removeEventListener('pointermove', mover);
-    valle.removeEventListener('pointerleave', salir);
-    flores.forEach(({ flor }) => gsap.set(flor, { clearProps: 'rotation' }));
+    valle.removeEventListener('pointerleave', soltar);
   };
 });

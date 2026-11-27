@@ -1,90 +1,158 @@
+/* Valle: el inicio. Una escena de tres capas reales (lejos, colinas, girasoles) y el texto
+   sobre el cielo. Sin JavaScript o con «reducir movimiento» se ve completa y quieta, y la
+   frase de cierre queda debajo como un bloque normal. Con movimiento, valle.js añade
+   .valle--cine: la sección se fija un momento y la cámara entra al paisaje. */
+
 .valle {
   position: relative;
-  min-height: 100svh;
-  overflow: hidden;
-  isolation: isolate;
-  background: var(--cielo);
+  background: var(--paper);
   color: var(--text-heading);
 }
-.valle__escena { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.valle__marco {
+  position: relative;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--paper);
+}
+
+/* La escena es un lienzo 3:2 que siempre cubre la pantalla. Va un poco más grande y
+   bajado para que el horizonte quede cerca del 60 % de la altura y el cielo sea del texto. */
+.valle__escena {
+  position: absolute;
+  z-index: -2;
+  left: 50%;
+  bottom: 0;
+  width: calc(max(100vw, 150svh) * 1.16);
+  aspect-ratio: 3 / 2;
+  translate: -50% 13%;
+  pointer-events: none;
+}
 .valle__capa {
   position: absolute;
   inset: 0;
+  display: block;
   width: 100%;
+  max-width: none;
   height: 100%;
   object-fit: cover;
-  object-position: center bottom;
-  will-change: transform;
+  transform-origin: 44% 60%;
 }
-.valle__girasol {
+.valle__girasoles {
   position: absolute;
+  z-index: -1;
+  left: 0;
   bottom: 0;
-  width: auto;
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  translate: 0 16%;
   transform-origin: 50% 100%;
   pointer-events: none;
 }
-.valle__girasol--1 { left: 49%; height: 24vh; }
-.valle__girasol--2 { left: 58%; height: 30vh; }
-.valle__girasol--3 { left: 68%; height: 22vh; }
-.valle__girasol--4 { left: 79%; height: 32vh; }
-.valle__girasol--5 { left: 90%; height: 26vh; }
 
+/* Texto: vive en el cielo. Los tamaños ceden en pantallas bajas para no pisar las colinas. */
 .valle__texto {
   position: relative;
-  max-width: 720px;
-  padding: clamp(118px, 17svh, 182px) 0 56px var(--page-gutter);
-  margin-left: 0;
-  line-height: var(--leading-heading);
+  max-width: 1080px;
+  padding: clamp(104px, 15svh, 172px) var(--page-gutter) 0;
 }
-.valle__saludo { margin: 0 0 8px; font-size: var(--type-body); }
-.valle__rol { margin: 0 0 18px; font-size: var(--type-body); }
+.valle__presentacion {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0 0 clamp(12px, 2svh, 20px);
+  font-size: var(--type-body);
+  font-weight: 500;
+}
+.valle__rol::before { content: "·"; margin-right: 12px; }
 .valle h1 {
-  font-size: clamp(44px, 5.2vw, 78px);
-  line-height: .98;
-  letter-spacing: -.055em;
+  max-width: 15.4em;
+  font-size: clamp(38px, min(4.7vw, 8.2svh), 70px);
+  line-height: 1.03;
+  letter-spacing: -.04em;
   text-wrap: balance;
 }
 .valle__descripcion {
-  max-width: 560px;
-  margin: 18px 0 24px;
-  font-size: var(--type-body);
-  line-height: var(--leading-body);
-  color: var(--ink);
+  max-width: 54ch;
+  margin: clamp(14px, 2.4svh, 24px) 0 clamp(12px, 2svh, 18px);
+  color: var(--text-heading);
+  text-wrap: pretty;
 }
-.valle__boton { width: fit-content; }
-.valle__boton .hero-cta-label, .valle__boton > span { gap: 0; }
-.valle__boton:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 10px; }
 .valle__datos {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 24px;
-  margin: 32px 0 0;
+  gap: 6px 20px;
+  margin: 0 0 clamp(18px, 3.2svh, 30px);
   padding: 0;
   list-style: none;
   font: 500 var(--type-caption)/1.4 var(--font-label);
-  color: var(--text-heading);
 }
 .valle__datos li { display: flex; align-items: center; }
 .valle__datos li:not(:last-child)::after {
   content: "";
   width: 4px;
   height: 4px;
-  margin-left: 24px;
+  margin-left: 20px;
   border-radius: 50%;
-  background: var(--text-heading);
+  background: currentColor;
+}
+.valle__boton { width: fit-content; }
+.valle__boton:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 10px; }
+
+/* Palabras del titular: cada una sube desde su propia máscara al entrar. */
+.pal { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .14em; margin-bottom: -.14em; }
+.pal__in { display: inline-block; }
+
+/* Frase de cierre. Por defecto es un bloque normal bajo la escena. */
+.valle__lema {
+  margin: 0;
+  padding: clamp(72px, 12svh, 140px) var(--page-gutter) 0;
+  text-align: center;
+  font: 500 clamp(34px, 5.4vw, 84px)/1.04 var(--font-display);
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.valle__lema > span { display: block; max-width: 17ch; margin-inline: auto; }
+
+/* Mientras se prepara la entrada, el texto espera oculto (ver el script del <head>). */
+.preparando .valle__texto > *,
+.preparando .topbar { opacity: 0; }
+
+/* Modo cine: lo activa valle.js cuando hay movimiento. */
+.valle--cine { height: 100svh; min-height: 600px; overflow: hidden; }
+.valle--cine .valle__marco { position: absolute; inset: 0; height: auto; min-height: 0; }
+.valle--cine .valle__lema {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  padding: 0 var(--page-gutter) 8svh;
+  pointer-events: none;
 }
 
 @media (min-width: 1024px) {
   .valle__texto { padding-left: calc(var(--page-gutter) + 40px); }
 }
 
-@media (max-width: 700px) {
-  .valle__escena { top: auto; height: 56%; }
-  .valle__capa { object-position: 82% bottom; }
-  .valle__capa--sol { display: none; }
-  .valle__texto { padding: 150px 5% 40px; }
-  .valle h1 { font-size: clamp(38px, 10.5vw, 48px); }
-  .valle__girasol--1, .valle__girasol--4, .valle__girasol--5 { display: none; }
-  .valle__girasol--2 { left: 62%; height: 20svh; }
-  .valle__girasol--3 { left: 82%; height: 15svh; }
+/* Teléfono en vertical: fondo vertical de una sola capa y la franja de girasoles ampliada.
+   La escena va más grande y más abajo que en escritorio: el texto necesita más cielo. */
+@media (max-width: 700px) and (orientation: portrait) {
+  .valle__escena {
+    width: calc(max(100vw, 66.67svh) * 1.26);
+    aspect-ratio: 2 / 3;
+    translate: -62% 20%;
+  }
+  .valle__capa { transform-origin: 60% 62%; }
+  .valle__capa--colinas { display: none; }
+  .valle__girasoles { left: -77vw; width: 200vw; translate: 0 12%; }
+  .valle__texto { padding: 134px 5% 0; }
+  .valle__presentacion { flex-direction: column; gap: 0; margin-bottom: 10px; }
+  .valle__rol::before { content: none; }
+  .valle h1 { font-size: clamp(32px, 9vw, 42px); }
+  .valle__descripcion { margin-block: 12px 10px; font-size: 15px; line-height: 1.5; }
+  .valle__datos { max-width: 64%; margin-bottom: 16px; }
 }

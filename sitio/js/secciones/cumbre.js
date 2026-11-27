@@ -1,14 +1,26 @@
 import { conMovimiento } from '../movimiento.js';
 
-// La escena de la cumbre sube a su sitio al entrar en pantalla, una sola vez.
+// La cumbre llega como una ventana redondeada que se abre hasta ocupar toda la pantalla,
+// mientras la imagen se asienta. El contenido entra cuando la ventana ya está casi abierta.
 conMovimiento(() => {
-  const capas = gsap.utils.toArray('.cumbre__capa');
-  if (!capas.length) return;
-  gsap.set(capas, { y: 40, autoAlpha: 0 });
+  const cumbre = document.querySelector('.cumbre');
+  if (!cumbre) return;
+  const marco = cumbre.querySelector('.cumbre__marco');
+  const imagen = cumbre.querySelector('.cumbre__imagen');
+  const contenido = gsap.utils.toArray(cumbre.querySelectorAll('.cumbre__estado, .cumbre h2, .contact-row > div, .cumbre__linkedin'));
+
+  gsap.timeline({
+    defaults: { ease: 'none' },
+    scrollTrigger: { trigger: cumbre, start: 'top 92%', end: 'top 8%', scrub: 0.6 },
+  })
+    .fromTo(marco, { clipPath: 'inset(14% 9% 0% 9% round 32px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)' }, 0)
+    .fromTo(imagen, { scale: 1.2 }, { scale: 1 }, 0);
+
+  gsap.set(contenido, { autoAlpha: 0, y: 26 });
   ScrollTrigger.create({
-    trigger: '.cumbre',
-    start: 'top 60%',
+    trigger: cumbre,
+    start: 'top 42%',
     once: true,
-    onEnter: () => gsap.to(capas, { y: 0, autoAlpha: 1, duration: 0.8, stagger: 0.12, ease: 'power3.out' }),
+    onEnter: () => gsap.to(contenido, { autoAlpha: 1, y: 0, duration: 1.1, stagger: 0.09, ease: 'expo.out' }),
   });
 });

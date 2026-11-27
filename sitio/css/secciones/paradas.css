@@ -1,5 +1,7 @@
 .paradas { max-width: var(--work-max); }
-.section-title { text-align: center; margin-bottom: 20px; }
+/* Con la escena de cámara, los proyectos suben por debajo de la frase cuando termina. */
+.cine .paradas { position: relative; z-index: 1; margin-top: -22svh; padding-top: 40px; }
+.section-title { text-align: center; margin-bottom: 48px; }
 .section-title h2 { margin: 0 0 16px; }
 .work-period {
   max-width: 560px;
@@ -8,16 +10,6 @@
   line-height: var(--leading-caption);
   color: var(--text-secondary);
 }
-.paradas__lema {
-  max-width: 720px;
-  margin: 0 auto 48px;
-  text-align: center;
-  font: 400 var(--type-subheading)/var(--leading-subheading) var(--font-display);
-  letter-spacing: -.02em;
-  color: var(--text-heading);
-  text-wrap: balance;
-}
-
 .work-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -31,7 +23,7 @@
   height: 100%;
   object-fit: cover;
   border-radius: 0;
-  transition: transform var(--duration-enter) var(--ease-control);
+  transition: scale var(--duration-enter) var(--ease-control);
 }
 .project-preview--portalfi img { object-position: 40% center; }
 .work-meta {
@@ -52,15 +44,15 @@
   font: 400 var(--type-micro)/var(--leading-caption) var(--font-label);
 }
 @media (hover: hover) and (pointer: fine) {
-  a.work-card:hover .project-preview img { transform: scale(1.015); }
+  a.work-card:hover .project-preview img { scale: 1.03; }
 }
 a.work-card:focus-visible { outline: 2px solid var(--control-focus); outline-offset: 6px; }
 @media (max-width: 700px) {
   .work-grid { grid-template-columns: 1fr; }
-  .paradas__lema { margin-bottom: 32px; }
+  .section-title { margin-bottom: 32px; }
   .work-meta { align-items: flex-start; flex-direction: column; gap: 10px; }
   .work-meta ul { justify-content: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) {
-  a.work-card:hover .project-preview img { transform: none; }
+  a.work-card:hover .project-preview img { scale: none; }
 }
