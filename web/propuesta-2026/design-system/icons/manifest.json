@@ -1,0 +1,58 @@
+{
+  "arrow-right": {
+    "file": "arrow-right.svg",
+    "label": "Siguiente"
+  },
+  "arrow-left": {
+    "file": "arrow-left.svg",
+    "label": "Anterior"
+  },
+  "arrow-up": {
+    "file": "arrow-up.svg",
+    "label": "Volver arriba"
+  },
+  "arrow-down": {
+    "file": "arrow-down.svg",
+    "label": "Desplegar"
+  },
+  "arrow-up-right": {
+    "file": "arrow-up-right.svg",
+    "label": "Abrir enlace"
+  },
+  "download": {
+    "file": "download.svg",
+    "label": "Descargar"
+  },
+  "mail": {
+    "file": "mail.svg",
+    "label": "Correo"
+  },
+  "globe": {
+    "file": "globe.svg",
+    "label": "Idioma"
+  },
+  "plus": {
+    "file": "plus.svg",
+    "label": "Añadir"
+  },
+  "minus": {
+    "file": "minus.svg",
+    "label": "Contraer"
+  },
+  "close": {
+    "file": "close.svg",
+    "label": "Cerrar"
+  },
+  "menu": {
+    "file": "menu.svg",
+    "label": "Menú"
+  },
+  "check": {
+    "file": "check.svg",
+    "label": "Confirmado"
+  },
+  "linkedin": {
+    "file": "linkedin.svg",
+    "label": "LinkedIn"
+  }
+}

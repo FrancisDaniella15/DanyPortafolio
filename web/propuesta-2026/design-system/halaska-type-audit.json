@@ -1,0 +1,84 @@
+{
+  "source": "https://halaska.com/",
+  "inspectedOn": "2026-11-18",
+  "method": "Estilos calculados del DOM en la página de inicio. No es una auditoría de todas las páginas del sitio.",
+  "fonts": {
+    "display": "Suisse Intl Display",
+    "body": "Geist"
+  },
+  "measurements": {
+    "desktop1440": {
+      "hero": {
+        "size": 60,
+        "line": 63,
+        "weight": 500,
+        "tracking": -2.4
+      },
+      "section": {
+        "size": 38,
+        "line": 39.9,
+        "weight": 500,
+        "tracking": -1.52
+      },
+      "cardTitle": {
+        "size": 18,
+        "line": 26.1,
+        "weight": 500
+      },
+      "body": {
+        "size": 16,
+        "line": 24.8,
+        "weight": 400
+      },
+      "heroBody": {
+        "size": 16,
+        "line": 23.2
+      },
+      "label": {
+        "size": 14,
+        "line": 21.7
+      },
+      "footer": {
+        "size": 13,
+        "line": 19.5
+      },
+      "contactHeading": {
+        "size": 28,
+        "line": 29.4
+      },
+      "testimonial": {
+        "size": 24,
+        "line": 34.8
+      }
+    },
+    "mobile390": {
+      "hero": {
+        "size": 40,
+        "line": 42,
+        "weight": 500
+      },
+      "section": {
+        "size": 28,
+        "line": 29.4,
+        "weight": 500
+      },
+      "cardTitle": {
+        "size": 18,
+        "line": 26.1
+      },
+      "body": {
+        "size": 16,
+        "line": 24.8
+      },
+      "label": {
+        "size": 14,
+        "line": 21.7
+      },
+      "contactHeading": {
+        "size": 24,
+        "line": 25.2
+      }
+    }
+  },
+  "adaptation": "Se mantienen Manrope y Anek Bangla, #4C4C4C / #707070 y botones #171717. Tarjetas de 20 px y detalle pequeño de 12 px son decisiones del portfolio, no valores atribuidos a Halaska."
+}

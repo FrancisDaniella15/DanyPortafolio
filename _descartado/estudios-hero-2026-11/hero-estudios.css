@@ -1,0 +1,97 @@
+.studies { display:flex; align-items:center; justify-content:space-between; padding:10px 5%; background:#fff; gap:10px; color:#4c4c4c; font-size:14px; }
+.studies div {display:flex; flex-wrap:wrap; gap:4px}
+.studies a {display:inline-flex; align-items:center; min-height:40px; padding:0 14px; border-radius:8px}
+.studies a[aria-current=true]{background:#171717;color:white}
+.stage {position:relative}
+.stage .hero {display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:4%; min-height:calc(100svh - 60px); padding:132px 5% 60px; background:#243329; color:#fbf4df}
+.stage .hero-copy {width:100%;z-index:1}
+.stage .hero-description {max-width:55ch}
+.stage .hero h1 {font-weight:400;max-width:17ch}
+.artboard {position:relative; min-width:0; aspect-ratio:1; width:100%}
+.artboard canvas {width:100%;height:100%;display:block}
+[data-study=flor] .stage .hero {background:radial-gradient(ellipse at 79% 49%,#485941,#263b2e 34%,#1d3026 68%)}
+[data-study=relieve] .stage .hero {background:#0d1027;color:#eeefff}
+[data-study=relieve] .stage .artboard {background:radial-gradient(ellipse at center,#222b57 0,transparent 65%)}
+.valley {display:none}
+@media(max-width:800px){.studies{display:block;padding:8px 4%;font-size:13px}.studies>span{display:none}.studies a{padding:0 9px}.stage .hero{grid-template-columns:1fr;gap:16px;padding:150px 6% 32px}.stage .artboard{max-width:590px;margin:auto;aspect-ratio:1.5}.stage .hero h1{max-width:20ch}}
+
+/* Three windows onto one valley. Each image is registered to the artboard. */
+[data-study="valle"] .stage .hero {
+  color: var(--text-heading, #171717);
+  background: radial-gradient(ellipse at 83% 64%, #f5fbff99, transparent 54%),
+    linear-gradient(180deg, #8fbce0 0%, #bddcf0 52%, #e6f2f8 100%);
+}
+[data-study="valle"] .stage .wordmark { color: var(--text-heading, #171717); }
+[data-study="valle"] .stage .hero-description { color: #344b5c; }
+[data-study="valle"] canvas { display: none; }
+[data-study="valle"] .valley {
+  display: block;
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  perspective: 900px;
+  isolation: isolate;
+}
+.valley::before, .valley::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.valley::before {
+  inset: 16% -1% 12%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #ffffffa8, #deeffb46 50%, transparent 72%);
+  filter: blur(18px);
+}
+.valley::after {
+  inset: 10% 4%;
+  background: radial-gradient(circle at 14% 30%, #fff6b6 1px, transparent 2px),
+    radial-gradient(circle at 56% 81%, #f7e198 1px, transparent 3px),
+    radial-gradient(circle at 81% 17%, #e2f5c7 1px, transparent 2px),
+    radial-gradient(circle at 26% 64%, #e2f5c7 1px, transparent 2px);
+}
+.valley i {
+  --x: 2cqw; --y: 22cqh; --lift: -2.4cqh;
+  position: absolute;
+  left: var(--x); top: var(--y);
+  width: 27%; height: 66%;
+  overflow: hidden;
+  border-radius: 52% 44% 47% 38% / 25% 22% 33% 26%;
+  box-shadow: -2px 1px 0 #f4fbffb3, 7px 5px 0 #719ab23b, 12px 25px 45px #34587633;
+  transform: rotateY(var(--yaw, 0deg)) rotateX(var(--pitch, 0deg));
+  transition: transform .45s ease-out;
+}
+.valley i:nth-child(2) {
+  --x: 32cqw; --y: 4cqh; --lift: 1.6cqh;
+  width: 38%; height: 88%; border-radius: 48% 41% 54% 39% / 19% 28% 27% 21%;
+}
+.valley i:nth-child(3) {
+  --x: 73cqw; --y: 14cqh; --lift: -1.8cqh;
+  width: 25%; height: 63%; border-radius: 44% 63% 42% 51% / 24% 28% 27% 36%;
+}
+.valley i::before {
+  content: "";
+  position: absolute;
+  width: 100cqw; height: 100cqh;
+  top: calc(-1 * var(--y)); left: calc(-1 * var(--x));
+  background: url("assets/valle-movil.jpg") center 74% / cover no-repeat;
+}
+.valley i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 2px 0 5px #ffffec66, inset -6px -2px 14px #18362b33;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .valley i { animation: valley-unfold 1.15s cubic-bezier(.19,1,.22,1) both, valley-sway 8s 1.2s ease-in-out infinite alternate; }
+  .valley i:nth-child(2) { animation-delay: .1s, 1.3s; }
+  .valley i:nth-child(3) { animation-delay: .2s, 1.4s; }
+  .valley::after { animation: valley-pollen 7s ease-in-out infinite alternate; }
+  @keyframes valley-unfold { from { opacity: 0; rotate: y -54deg; translate: 0 5%; } }
+  @keyframes valley-sway { to { translate: 0 var(--lift); rotate: z 1.6deg; } }
+  @keyframes valley-pollen { from { opacity: .25; } to { opacity: .95; translate: 2% -4%; } }
+}
+@media (max-width: 800px) {
+  [data-study="valle"] .stage .artboard { aspect-ratio: 1.32; }
+}

@@ -253,13 +253,64 @@ p { margin: 0; }
 [data-theme="claro"] .desk__photo--calido { opacity: 0; }
 .desk__key { position: absolute; width: 46.5px; height: 47.5px; }
 
-/* ---------- Del hero a Proyectos: un gesto de scroll ---------- */
+/* ---------- Avatar ---------- */
+
+.hero-avatar {
+  position: absolute;
+  z-index: 2;
+  right: clamp(20px, 6.4vw, 116px);
+  bottom: clamp(-12px, 1vw, 14px);
+  width: clamp(190px, 20vw, 310px);
+  color: #211d1b;
+  filter: saturate(.96);
+  transform-origin: 50% 100%;
+  transition: transform .35s var(--ease-out);
+}
+.hero-avatar:hover { transform: translateY(-5px) rotate(-1deg); }
+.hero-avatar svg { width: 100%; height: auto; overflow: visible; }
+.hero-avatar__hint {
+  position: absolute;
+  z-index: 1;
+  top: 7%;
+  right: 88%;
+  width: max-content;
+  padding: 7px 10px;
+  border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  box-shadow: 0 6px 16px -12px var(--shadow);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .01em;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(8px, 4px);
+  transition: opacity .2s ease, transform .25s var(--ease-out);
+}
+.hero-avatar:hover .hero-avatar__hint { opacity: 1; transform: translate(0, 0); }
+.avatar__hair, .avatar__hair--back { fill: #201f1c; stroke: #201f1c; stroke-linecap: round; stroke-linejoin: round; }
+.avatar__hair { stroke-width: 4; }
+.avatar__hair--back { stroke-width: 8; }
+.avatar__hair-part { fill: none; stroke: #201f1c; stroke-width: 4; stroke-linecap: round; }
+.avatar__face, .avatar__ear, .avatar__neck { fill: #fffaf1; stroke: #211d1b; stroke-width: 5; stroke-linejoin: round; }
+.avatar__neck { stroke-width: 4; }
+.avatar__shirt { fill: url(#avatar-shirt); stroke: #211d1b; stroke-width: 5; stroke-linejoin: round; }
+.avatar__shirt-line { fill: none; stroke: #211d1b; stroke-width: 4; stroke-linecap: round; }
+.avatar__hoop { fill: none; stroke: #f0b742; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.avatar__brow, .avatar__nose, .avatar__smile, .avatar__ear-detail { fill: none; stroke: #211d1b; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.avatar__eye { fill: #fffdf7; stroke: #211d1b; stroke-width: 4; }
+.avatar__pupil { transform: translate(var(--pupil-x, 0px), var(--pupil-y, 0px)); transition: transform .12s ease-out; }
+.avatar__pupil ellipse { fill: #211d1b; }
+.avatar__cheek { fill: #ee9aba; opacity: .88; filter: blur(.4px); }
+
+/* ---------- Del hero a Proyectos: scroll con pausa ---------- */
 /* Solo con html.scroll-fx (diseño de escritorio y sin «reducir movimiento»): el hero queda
-   fijo, la cámara se acerca al espacio vacío de la alfombrilla, la mesa se funde con el
-   fondo y la sección de proyectos aparece en su sitio. Lo controla scroll-fx.js. */
+   fijo, la cámara sigue el scroll hasta el espacio vacío de la alfombrilla y los proyectos
+   se mantienen nítidos un tramo antes de que la página se libere. Lo controla scroll-fx.js. */
 
 .zoom-fill { display: none; }
-html.scroll-fx .scrolly { position: relative; height: 200vh; }
+html.scroll-fx .scrolly { position: relative; height: 350vh; }
 html.scroll-fx .scrolly__sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; background: var(--bg); }
 html.scroll-fx .hero { height: 100%; overflow: visible; perspective: 1300px; perspective-origin: 50% 45%; }
 html.scroll-fx .desk { overflow: visible; background: transparent; transform-origin: 0 0; will-change: transform; }
@@ -381,6 +432,7 @@ html[data-intro="reveal"] .intro__skip { opacity: 0; pointer-events: none; }
 html.desk-compact .hero { height: auto; }
 html.desk-compact .hero__content { padding-top: calc(var(--header-h) + 48px); }
 html.desk-compact .desk { position: relative; height: var(--desk-h, 220px); margin-top: 28px; }
+html.desk-compact .hero-avatar { bottom: 2px; }
 
 @media (max-width: 700px) {
   .site-nav { gap: 0; padding: 4px; max-width: calc(100vw - 20px); }
@@ -395,6 +447,8 @@ html.desk-compact .desk { position: relative; height: var(--desk-h, 220px); marg
   .key--label { --u: 54px; }
   .key--label .key__cap { padding: 0 16px; font-size: 15px; }
   .hero__actions .button { flex: 1 1 100%; }
+  .hero-avatar { right: 10px; bottom: -8px; width: clamp(150px, 44vw, 220px); }
+  .hero-avatar__hint { display: none; }
 }
 
 @media (pointer: coarse) {
@@ -406,4 +460,6 @@ html.desk-compact .desk { position: relative; height: var(--desk-h, 220px); marg
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
   .reveal { opacity: 1; translate: 0 0; }
+  .hero-avatar, .hero-avatar:hover { transform: none; }
+  .avatar__pupil { transition: none; }
 }

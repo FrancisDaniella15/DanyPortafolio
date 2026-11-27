@@ -2,6 +2,10 @@
 
 ## Abrir
 
+**Prueba nueva · 3 de noviembre:** [prototipo-portfolio/index.html](prototipo-portfolio/index.html) aplica Brass y Noir a la estructura de contenido completa. Su [guía](prototipo-portfolio/LEEME.md) describe el alcance. Esta prueba es independiente de la web con intro HELLO documentada a continuación.
+
+**Comparativa Figma · 9 de noviembre:** [comparativa-figma/index.html](comparativa-figma/index.html) presenta dos direcciones pulidas con los textos y proyectos actuales. Es una vista de evaluación para elegir la composición antes de aplicar una versión final a la portada principal.
+
 Doble clic en `index.html`, o con servidor local desde la raíz del proyecto:
 
 ```bash

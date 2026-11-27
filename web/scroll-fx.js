@@ -1,8 +1,7 @@
-// Del hero a Proyectos con un solo gesto de scroll (variante «1 · Un gesto» de
-// pruebas-scroll). Un movimiento de rueda, trackpad o teclado reproduce por tiempo la
-// transición: la cámara se acerca al espacio vacío de la alfombrilla, la mesa se funde
-// con el fondo y la sección de proyectos aparece en su sitio, de difuminada a nítida.
-// Hacia arriba, desde el inicio de los proyectos, vuelve al hero.
+// Del hero a Proyectos con la variante «3 · Pausa» de pruebas-scroll.
+// La cámara sigue el scroll hasta el espacio vacío de la alfombrilla. Los proyectos
+// terminan de enfocarse antes de que acabe el recorrido y se quedan fijos un tramo,
+// absorbiendo la inercia, antes de volver al desplazamiento normal.
 // Solo en el diseño de escritorio y sin «reducir movimiento»; si no, la página es normal.
 (function () {
   'use strict';
@@ -12,20 +11,18 @@
   const hero = document.getElementById('inicio');
   const home = document.getElementById('home');
   if (!scrolly || !hero || !window.DanyDesk) return;
+
   const desk = hero.querySelector('.desk');
   const content = hero.querySelector('.hero__content');
+  const avatar = hero.querySelector('.hero-avatar');
   const fill = document.getElementById('zoom-fill');
   const projects = document.getElementById('proyectos');
-  // Espacio vacío de la alfombrilla en la foto (px): entre el monitor y el teclado.
   const EMPTY = { x: 720, y: 385, width: 760, height: 420 };
-  const DURATION = 1500;
   const reduceQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   let active = false;
   let geo = null;
-  let state = 0;          // 0: hero; 1: proyectos
-  let busy = false;
-  let cancel = null;
+  const follow = { target: 0, current: 0, frame: null };
 
   const clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
   const lerp = function (a, b, t) { return a + (b - a) * t; };
@@ -39,11 +36,11 @@
     geo = {
       W: W,
       H: H,
-      // Centro del espacio vacío en pantalla y zoom con el que llena el visor.
       E: { x: view.tx + EMPTY.x * view.s, y: view.ty + EMPTY.y * view.s },
       Zf: Math.max(W / (EMPTY.width * view.s), H / (EMPTY.height * view.s)),
-      // Scroll en el que la escena se suelta: ahí empieza la sección de proyectos.
-      release: scrolly.offsetTop + scrolly.offsetHeight - H
+      // Aquí termina la escena fija y los proyectos recuperan su posición natural.
+      release: scrolly.offsetTop + scrolly.offsetHeight - H,
+      start: scrolly.offsetTop
     };
   }
 
@@ -60,21 +57,58 @@
     const t = phase(z, 0, .18);
     content.style.opacity = t ? (1 - t).toFixed(3) : '';
     content.style.transform = t ? 'translateY(' + (-40 * t).toFixed(2) + 'px)' : '';
+    if (avatar) {
+      const avatarFade = phase(z, .08, .3);
+      avatar.style.opacity = avatarFade ? (1 - avatarFade).toFixed(3) : '';
+      avatar.style.transform = avatarFade ? 'translateX(' + (48 * avatarFade).toFixed(2) + 'px) translateY(' + (20 * avatarFade).toFixed(2) + 'px)' : '';
+    }
     const r = easeInOut(clamp(c, 0, 1));
     projects.style.opacity = r.toFixed(3);
     projects.style.filter = r >= 1 ? '' : 'blur(' + (14 * (1 - r)).toFixed(2) + 'px)';
     projects.style.pointerEvents = r > .5 ? '' : 'none';
   }
 
-  // Mientras la escena está fija, la sección de proyectos se mantiene quieta arriba; al
-  // soltarse la escena, su posición natural coincide y sigue con el scroll normal.
-  function pin() {
+  // Mientras dura la escena, los proyectos se fijan arriba. Al llegar al final del
+  // recorrido, su posición natural coincide y vuelven a seguir el scroll.
+  function pinProjects() {
     const natural = projects.offsetTop - window.scrollY;
     projects.style.transform = natural > 0 ? 'translateY(' + (-natural) + 'px)' : '';
   }
 
+  function scrollProgress() {
+    const length = Math.max(1, geo.release - geo.start);
+    return clamp((window.scrollY - geo.start) / length, 0, 1);
+  }
+
+  function drawPause(progress) {
+    // A 60 % la cámara ya llenó el visor; de 75 % a 100 % los proyectos quedan
+    // nítidos y quietos para crear la pausa antes de liberar la página.
+    render(progress / .6, (progress - .55) / .2);
+  }
+
+  function followTick() {
+    follow.current += (follow.target - follow.current) * .1;
+    if (Math.abs(follow.target - follow.current) < .0004) follow.current = follow.target;
+    drawPause(follow.current);
+    follow.frame = follow.current === follow.target ? null : requestAnimationFrame(followTick);
+  }
+
+  function updateFromScroll(immediate) {
+    if (!active || !geo) return;
+    pinProjects();
+    follow.target = scrollProgress();
+    if (immediate) {
+      if (follow.frame) cancelAnimationFrame(follow.frame);
+      follow.frame = null;
+      follow.current = follow.target;
+      drawPause(follow.current);
+    } else if (!follow.frame) {
+      follow.frame = requestAnimationFrame(followTick);
+    }
+  }
+
   function clearStyles() {
-    [desk, content, fill, projects].forEach(function (el) {
+    [desk, content, fill, projects, avatar].filter(Boolean).forEach(function (el) {
       el.style.transform = '';
       el.style.opacity = '';
       el.style.filter = '';
@@ -82,126 +116,49 @@
     });
   }
 
-  function tween(from, to, duration, onFrame, onDone) {
-    const start = performance.now();
-    let id = 0;
-    function step(now) {
-      const k = clamp((now - start) / duration, 0, 1);
-      onFrame(lerp(from, to, k));
-      if (k < 1) id = requestAnimationFrame(step);
-      else if (onDone) onDone();
+  function setActive(on) {
+    if (follow.frame) cancelAnimationFrame(follow.frame);
+    follow.frame = null;
+    active = on;
+    root.classList.toggle('scroll-fx', on);
+    window.DanyDesk.fit();
+    if (!on) { clearStyles(); return; }
+    measure();
+    updateFromScroll(true);
+  }
+
+  function update() {
+    const on = !reduceQuery.matches && !root.classList.contains('desk-compact');
+    if (on !== active) setActive(on);
+    else if (on) {
+      window.DanyDesk.fit();
+      measure();
+      updateFromScroll(true);
     }
-    id = requestAnimationFrame(step);
-    return function () { cancelAnimationFrame(id); };
-  }
-
-  function setState(next) {
-    state = next;
-    render(next, next);
-    pin();
-  }
-
-  function play(direction) {
-    if (busy || direction === state) return;
-    busy = true;
-    // El scroll se coloca en el punto de llegada y la escena se reproduce por tiempo.
-    window.scrollTo({ top: geo.release, behavior: 'instant' });
-    pin();
-    cancel = tween(state, direction, DURATION, function (k) {
-      // Acercamiento en el primer 80 % del tiempo; proyectos en el último 35 %.
-      render(k / .8, (k - .65) / .35);
-    }, function () {
-      state = direction;
-      cancel = null;
-      if (direction === 0) window.scrollTo({ top: 0, behavior: 'instant' });
-      pin();
-      // Pequeña espera para que la inercia del gesto no se lleve el contenido.
-      window.setTimeout(function () { busy = false; }, 350);
-    });
   }
 
   function blocked() {
     return !active || Boolean(root.dataset.intro) || home.hidden;
   }
 
-  function intent(down, event) {
-    if (blocked()) return;
-    if (busy) { event.preventDefault(); return; }
-    if (down && state === 0) { event.preventDefault(); play(1); }
-    else if (!down && state === 1 && window.scrollY <= geo.release + 2) { event.preventDefault(); play(0); }
-  }
-
-  function onScroll() {
-    if (!active) return;
-    pin();
-    if (busy) return;
-    const y = window.scrollY;
-    // De vuelta arriba por cualquier vía (por ejemplo, al repetir el HELLO): escena inicial.
-    if (state === 1 && y <= 4) { setState(0); return; }
-    if (blocked()) return;
-    if (state === 0 && y > 4) {
-      // Salto lejano (enlace a otra sección): llega sin animación. Si no, se reproduce.
-      if (y > geo.release + 10) setState(1); else play(1);
-    } else if (state === 1 && y < geo.release - 4) {
-      play(0);
-    }
-  }
-
-  function setActive(on) {
-    if (cancel) { cancel(); cancel = null; }
-    busy = false;
-    active = on;
-    root.classList.toggle('scroll-fx', on);
-    window.DanyDesk.fit();
-    if (!on) { clearStyles(); return; }
-    measure();
-    setState(window.scrollY >= geo.release - 4 ? 1 : 0);
-  }
-
-  function update() {
-    const on = !reduceQuery.matches && !root.classList.contains('desk-compact');
-    if (on !== active) setActive(on);
-    else if (on) { window.DanyDesk.fit(); measure(); setState(state); }
-  }
-
-  window.addEventListener('wheel', function (event) {
-    if (Math.abs(event.deltaY) >= 2) intent(event.deltaY > 0, event);
-  }, { passive: false });
-
-  let touchY = null;
-  window.addEventListener('touchstart', function (event) { touchY = event.touches[0].clientY; }, { passive: true });
-  window.addEventListener('touchmove', function (event) {
-    if (touchY === null) return;
-    const dy = touchY - event.touches[0].clientY;
-    if (Math.abs(dy) > 12) { intent(dy > 0, event); touchY = null; }
-  }, { passive: false });
-
-  window.addEventListener('keydown', function (event) {
-    const target = event.target;
-    if (target && /^(INPUT|TEXTAREA|SELECT|BUTTON|A)$/.test(target.tagName) && event.key === ' ') return;
-    if (['ArrowDown', 'PageDown', ' '].indexOf(event.key) >= 0) intent(true, event);
-    else if (['ArrowUp', 'PageUp'].indexOf(event.key) >= 0) intent(false, event);
-  });
-
-  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('scroll', function () {
+    if (!blocked()) updateFromScroll(false);
+  }, { passive: true });
   window.addEventListener('resize', update);
+  reduceQuery.addEventListener('change', update);
 
-  // Navegación interna (site.js): Proyectos reproduce la transición; Inicio vuelve al hero.
+  // Navegación interna: recorre la misma transición al ir a Proyectos o al inicio.
   window.DanyScroll = {
     go: function (id, instant) {
       if (!active) return false;
       if (id === 'proyectos') {
-        if (instant) { if (cancel) cancel(); busy = false; window.scrollTo({ top: geo.release, behavior: 'instant' }); setState(1); }
-        else if (state === 0) play(1);
-        else window.scrollTo({ top: geo.release, behavior: 'smooth' });
+        window.scrollTo({ top: geo.release, behavior: instant ? 'instant' : 'smooth' });
+        if (instant) updateFromScroll(true);
         return true;
       }
       if (id === 'inicio') {
-        if (cancel) cancel();
-        busy = false;
-        if (state === 1 && !instant && window.scrollY <= geo.release + 2) { play(0); return true; }
-        setState(0);
-        window.scrollTo({ top: 0, behavior: 'instant' });
+        window.scrollTo({ top: 0, behavior: instant ? 'instant' : 'smooth' });
+        if (instant) updateFromScroll(true);
         return true;
       }
       return false;
