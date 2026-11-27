@@ -1,6 +1,6 @@
 # H1 · Prototipo del sendero
 
-Talla: **M** · Entorno: **solo local** · Estado: **por hacer** · Plan: [H1-prototipo-plan.md](H1-prototipo-plan.md)
+Talla: **M** · Entorno: **solo local** · Estado: **en curso** · Plan: [H1-prototipo-plan.md](H1-prototipo-plan.md)
 
 ## Qué pasa hoy
 
