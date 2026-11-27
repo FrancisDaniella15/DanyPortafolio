@@ -196,6 +196,7 @@ html[data-phrase="b"] [data-phrase="a"] {
 body:has(.hero--editorial) .topbar { color: var(--text-heading); }
 
 .hero--editorial {
+  display: grid;
   padding-top: clamp(118px, 17svh, 182px);
   color: var(--text-heading);
   background: var(--paper);
@@ -220,11 +221,23 @@ body:has(.hero--editorial) .topbar { color: var(--text-heading); }
 @media (prefers-reduced-motion: reduce) {
   .hero-wave { display: none; }
 }
-.hero--editorial .hero-copy { width: min(800px, 100%); }
+.hero--editorial .hero-copy {
+  width: 100%;
+  display: grid;
+  align-content: space-between;
+  gap: clamp(64px, 12svh, 144px);
+}
+.hero-intro { max-width: 800px; }
+.hero-summary {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+}
 .hero--editorial h1, .case-main h1 { font-size: var(--type-title); font-weight: 500; line-height: var(--leading-display); letter-spacing: -.035em; }
 .hero-greeting { margin: 0 0 8px; font-size: var(--type-body); }
 .hero--editorial .hero-specialty { margin: 0 0 18px; font-size: var(--type-body); }
-.hero-description { max-width: 650px; margin: 18px 0 22px; font-size: var(--type-body); line-height: 1.5; }
+.hero-description { max-width: 58ch; margin: 0; font-size: var(--type-body); line-height: 1.5; }
 .hero-cta .hero-cta-label { display: flex; align-items: center; }
 .feature__message h2 { text-wrap: balance; }
 .ticker-line { gap: 0; width: max-content; }
@@ -293,7 +306,7 @@ body:has(.hero--editorial) .topbar { color: var(--text-heading); }
 .case-piece p { max-width: 650px; line-height: 1.5; }
 .case-next { margin-top: 28px; }
 @media (max-width: 700px), (max-aspect-ratio: 4/5) {
-  .hero--editorial { padding-bottom: clamp(170px, 26svh, 290px); }
+  .hero--editorial { padding-bottom: clamp(32px, 6svh, 64px); }
   .hero--editorial .hero-art {
     background-position: 62% bottom;
     background-size: auto 58%;
@@ -308,6 +321,8 @@ body:has(.hero--editorial) .topbar { color: var(--text-heading); }
   .header-controls { gap: 5px; }
   .header-controls .nav-pill { gap: 7px; padding-inline: 7px; }
   .hero--editorial { padding-top: 108px; min-height: max(660px, 100svh); }
+  .hero--editorial .hero-copy { gap: clamp(48px, 9svh, 88px); }
+  .hero-summary { flex-direction: column; align-items: flex-start; gap: 20px; }
   .work-grid { grid-template-columns: 1fr; }
   .apps { grid-template-columns: 1fr; gap: 28px; }
   .case-main { padding-top: 100px; }

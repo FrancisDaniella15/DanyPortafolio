@@ -45,7 +45,7 @@ El CSS principal importa fonts.css y tokens.css. Cambiar un token actualiza el p
 
 ## Contraste y legibilidad
 
-#171717 define los títulos sobre superficies claras; #4C4C4C se mantiene como gris de base. Los botones usan #171717 en texto e iconos; los textos de apoyo conservan #707070. Se suavizó el negro anterior y se unificó la escala en siete niveles. El texto de apoyo usa #707070 sobre #F8F8F7. El tono #989898 se reserva para detalles decorativos; las etiquetas y créditos del portfolio usan el tono de apoyo. Los ratios se muestran en la guía. El contraste del hero necesita evaluación por encuadre porque utiliza una imagen con capa oscura.
+#171717 define los títulos sobre superficies claras; #4C4C4C se mantiene como gris de base. Los botones usan #171717 en texto e iconos; los textos de apoyo conservan #707070. Se suavizó el negro anterior y se unificó la escala en siete niveles. El texto de apoyo usa #707070 sobre #FFFFFF. El tono #989898 se reserva para detalles decorativos; las etiquetas y créditos del portfolio usan el tono de apoyo. Los ratios se muestran en la guía. El contraste del hero necesita evaluación por encuadre porque utiliza una imagen con un degradado blanco.
 
 ## Controles e iconos
 
