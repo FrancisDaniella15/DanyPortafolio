@@ -1,0 +1,65 @@
+.case-main { max-width: var(--work-max); padding-top: 160px; }
+.case-breadcrumb { font: 400 var(--type-caption)/1.5 var(--font-label); color: var(--text-secondary); }
+.case-breadcrumb a, .case-context a { text-decoration: underline; text-underline-offset: 3px; }
+.case-heading h1 { margin: 24px 0 112px; font-weight: 400; color: var(--text-heading); }
+.case-gallery { aspect-ratio: 3.3; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 12px; }
+.case-gallery figure { height: 100%; min-width: 0; margin: 0; overflow: hidden; border-radius: 4px; background: var(--border-soft); }
+.case-gallery img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.case-gallery__desktop { aspect-ratio: auto; }
+.case-gallery__mobile img { object-position: center; }
+.case-overview { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 12%; align-items: start; margin-top: 48px; }
+.case-details h2 { margin: 0 0 40px; font-size: var(--type-card); font-weight: var(--weight-light); color: var(--ink); }
+.case-details dl { margin: 0; }
+.case-details dl > div { padding: 24px 0; border-bottom: 1px solid var(--border); }
+.case-details dl > div:first-child { padding-top: 0; }
+.case-details dl > div:last-child { border: 0; }
+.case-details dt { margin: 0 0 8px; font-size: var(--type-card); font-weight: var(--weight-light); color: var(--ink); }
+.case-details dd { margin: 0; font-size: var(--type-body); font-weight: var(--weight-light); line-height: var(--leading-body); }
+.case-details > a { margin-top: 24px; float: right; }
+.case-copy { padding-top: 64px; }
+.case-copy h2 { margin: 0 0 24px; font-size: var(--type-subheading); font-weight: 400; line-height: var(--leading-subheading); letter-spacing: -.02em; }
+.case-copy p { margin: 0 0 20px; font-size: var(--type-body); line-height: var(--leading-body); }
+.case-copy .case-context { margin-top: 32px; font-size: var(--type-micro); color: var(--text-secondary); }
+.case-piece { margin-top: 80px; padding-top: 32px; }
+.case-piece[hidden] { display: none; }
+.case-piece h2 { margin: 0 0 24px; font-weight: 400; }
+.case-piece img { width: 100%; height: auto; display: block; border-radius: 10px; }
+.case-piece p { max-width: 650px; margin-top: 20px; line-height: 1.5; }
+@media (max-width: 1023px) and (min-width: 701px) {
+  .case-main { padding-top: 140px; }
+  .case-heading h1 { margin-bottom: 80px; }
+  .case-overview { gap: 8%; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
+}
+@media (max-width: 700px) {
+  .case-main { padding-top: 154px; }
+  .case-heading h1 { margin-top: 20px; margin-bottom: 56px; }
+  .case-gallery { aspect-ratio: auto; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .case-gallery figure { height: auto; }
+  .case-gallery__desktop { aspect-ratio: 1.5; }
+  .case-gallery__mobile { aspect-ratio: 1.15; }
+  .case-gallery__mobile img { object-position: center 35%; }
+  .case-overview { grid-template-columns: minmax(0, 1fr); gap: 48px; margin-top: 40px; }
+  .case-details h2 { margin-bottom: 32px; }
+  .case-details dl > div { padding: 20px 0; }
+  .case-copy { padding-top: 0; }
+  .case-piece { margin-top: 56px; padding-top: 24px; }
+}
+
+/* Transición compartida desde la tarjeta de la portada. */
+.case-heading h1 { view-transition-name: caso-titulo; }
+.case-gallery__desktop img { view-transition-name: caso-imagen; }
+::view-transition-group(caso-imagen), ::view-transition-group(caso-titulo) {
+  animation-duration: .6s;
+  animation-timing-function: var(--ease-control);
+}
+
+/* Contacto al pie del caso. */
+.case-page .contact { border-top: 1px solid var(--border); padding-block: 48px; }
+.case-page .contact > p { display: flex; align-items: center; gap: 8px; font: 400 var(--type-caption)/1.4 var(--font-label); color: var(--text-secondary); }
+.case-page .contact > p i { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+.case-page .contact-row { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-top: 12px; }
+.case-page .contact h2 { font-weight: 500; }
+.case-page .contact-row > div { display: flex; gap: 8px; }
+@media (max-width: 700px) {
+  .case-page .contact-row { flex-direction: column; align-items: flex-start; }
+}
