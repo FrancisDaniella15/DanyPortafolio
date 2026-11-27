@@ -4,6 +4,27 @@
 
 Se generan **por capas** para que el inicio tenga profundidad real: al bajar, los girasoles del frente se mueven distinto que las colinas y los tepuyes.
 
+## Estado · generadas el 27 de noviembre
+
+Se generaron en una sola conversación de ChatGPT, con la cuenta de Roiner, usando los textos de abajo. Todas salen a 1536 px de lado mayor, el máximo de la herramienta; se amplían al preparar la web.
+
+| Archivo | Qué es |
+| --- | --- |
+| `01-escena-completa.png` | La escena de referencia, con girasoles. |
+| `02-fondo-sin-girasoles.png` | El mismo encuadre sin girasoles. Es el fondo del inicio. |
+| `03-girasoles-frente.png` | Franja de girasoles con transparencia (2172 × 724). Va delante del fondo. |
+| `04-fondo-vertical.png` | El fondo recompuesto en vertical, para móvil. |
+| `05-cumbre.png` | La vista desde la cima, para la sección de contacto. |
+| `vista-capas-unidas.jpg` y `vista-capas-unidas-vertical.jpg` | Cómo se ven fondo y girasoles juntos. Solo para revisar. |
+| `alternativas/03-girasoles-densos-magenta.png` | Otra franja de girasoles, más densa y alta, sobre fondo magenta. |
+
+Dos cosas salieron distintas a lo pedido y no son problema:
+
+- ChatGPT redibujó los girasoles de la capa 3 en vez de recortarlos de la escena, así que no coinciden uno a uno con la imagen 1. No importa: el inicio se arma con el fondo (2) más la franja (3), no con la imagen 1.
+- Para móvil solo hizo falta el fondo vertical; la franja de girasoles es la misma.
+
+Falta que Dany las vea y diga si son su mundo: tepuyes, cascada lejana y tono general.
+
 ## Antes de empezar
 
 - Hazlo todo en **una sola conversación** de ChatGPT, en orden. Así las capas salen de la misma escena.
@@ -11,7 +32,7 @@ Se generan **por capas** para que el inicio tenga profundidad real: al bajar, lo
 - Genera dos o tres variantes de la imagen 1 y elige la mejor antes de seguir. Esa elección es de Dany: es su identidad.
 - Descarga cada imagen con el botón de descarga (PNG original, no captura de pantalla) y cópiala directo a esta carpeta con el nombre indicado. No las pegues en un chat: en este proyecto ya hubo imágenes que llegaron cortadas por ese camino.
 
-## Imágenes necesarias ahora
+## Cómo se generaron (para repetir o variar)
 
 ### 1 · Escena completa → `01-escena-completa.png`
 
@@ -49,19 +70,23 @@ Fondo transparente (PNG con transparencia). Todo lo demás debe quedar transpare
 
 Si no entrega transparencia, pide lo mismo «sobre un fondo liso de color magenta puro (#FF00FF)». Ese fondo se quita después sin problema.
 
-## Imágenes para la misma conversación, si hay tiempo
+## Móvil y cumbre
 
-No bloquean el inicio en escritorio, pero conviene sacarlas en la misma conversación para que el estilo coincida.
 
-### 4 · Escena vertical para móvil → `04-escena-vertical.png`
+### 4 · Fondo vertical para móvil → `04-fondo-vertical.png`
 
 ```text
-Crea la versión vertical 2:3 de la misma escena, con el mismo estilo, luz y elementos, recompuesta para la pantalla de un teléfono: cielo despejado en la mitad superior (ahí irá el texto), un tepuy grande a la derecha a media altura, las colinas con el sendero y la franja de girasoles en el borde inferior. Sin personas, texto ni marcas de agua.
+Crea la versión vertical 2:3 de la segunda imagen de esta conversación (la escena sin girasoles), con el mismo estilo, luz, colores y elementos, recompuesta para la pantalla de un teléfono:
+
+- Cielo despejado en la mitad superior, sin nubes, porque ahí irá un texto.
+- El tepuy grande con su cascada fina a la derecha, a media altura, con la bruma lila en la base, y los tepuyes lejanos a su izquierda.
+- Las colinas verdes con franjas de flores lilas y amarillas en la mitad inferior.
+- El sendero de tierra sube serpenteando desde el centro del borde inferior.
+
+Sin girasoles, sin personas, sin texto y sin marcas de agua.
 ```
 
-Después repite los pasos 2 y 3 sobre esta versión vertical y guárdalos como `05-fondo-vertical-sin-girasoles.png` y `06-girasoles-frente-vertical.png`.
-
-### 7 · La cumbre → `07-cumbre.png`
+### 5 · La cumbre → `05-cumbre.png`
 
 ```text
 Mismo estilo y mismo mundo que la escena anterior. Imagen horizontal 3:2, en la mayor resolución disponible: la vista desde la cima plana de un tepuy en la hora dorada, con luz cálida y suave.
