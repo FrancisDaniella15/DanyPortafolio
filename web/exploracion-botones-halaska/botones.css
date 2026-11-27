@@ -1,0 +1,99 @@
+:root {
+  --ink: #172033;
+  --muted: #616a7b;
+  --line: #dce0e7;
+  --paper: #ffffff;
+  --orange: #c94b28;
+  --orange-light: #df6742;
+  --orange-deep: #a9371a;
+  --orange-wash: #f8ece8;
+  --sans: "Manrope", Arial, sans-serif;
+  --mono: "DM Mono", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+body { min-width: 320px; margin: 0; background: #fff; color: var(--ink); font: 400 16px/1.5 var(--sans); }
+button { font: inherit; }
+
+.lab { width: min(1120px, calc(100% - 40px)); margin: 0 auto; padding: 28px 0 96px; }
+.back { display: inline-flex; padding: 8px 0; color: var(--muted); font: 500 12px/1.2 var(--mono); text-decoration: none; }
+.back:hover, .back:focus-visible { color: var(--orange-deep); }
+.intro { max-width: 760px; padding: clamp(72px, 12vw, 150px) 0 clamp(56px, 9vw, 96px); }
+.eyebrow, .sample-label, .comparison__topline, .state-card > p { margin: 0; font: 500 11px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.eyebrow { color: var(--orange-deep); }
+.intro h1 { margin: 18px 0 0; font-size: clamp(46px, 7vw, 82px); line-height: .94; letter-spacing: -.065em; }
+.intro h1 span { color: var(--orange); }
+.intro__copy { max-width: 630px; margin: 26px 0 0; color: var(--muted); font-size: 18px; }
+
+.comparison { padding: clamp(24px, 4vw, 48px); border: 1px solid var(--line); background: var(--paper); }
+.comparison__topline { display: flex; justify-content: space-between; gap: 24px; padding-bottom: 22px; border-bottom: 1px solid var(--line); color: var(--muted); }
+.button-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin: 0 -1px -1px; background: var(--line); }
+.button-sample { min-height: 290px; padding: clamp(30px, 4vw, 50px); background: var(--paper); }
+.sample-label { color: var(--muted); }
+.button-sample > p:last-child { max-width: 330px; margin: 20px 0 0; color: var(--muted); font-size: 14px; }
+
+/* Geometría compacta: 44 px conserva comodidad táctil sin sobredimensionar los CTAs. */
+.fd-button {
+  --fill: var(--orange);
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  min-width: 154px;
+  height: 44px;
+  margin-top: 28px;
+  padding: 0 22px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 22px;
+  background: linear-gradient(180deg, var(--orange-light), var(--orange));
+  box-shadow: 0 1px 2px rgba(23, 32, 51, .12), 0 7px 14px -12px rgba(23, 32, 51, .28), inset 0 1px 2px rgba(255, 255, 255, .34);
+  color: #fff;
+  cursor: pointer;
+  isolation: isolate;
+  transition: transform 180ms cubic-bezier(.22, 1, .36, 1), box-shadow 240ms cubic-bezier(.22, 1, .36, 1), background-color 240ms ease;
+}
+.fd-button__label { position: relative; display: block; height: 20px; overflow: hidden; font-size: 14px; font-weight: 500; line-height: 20px; letter-spacing: -.01em; }
+.fd-button__track { display: flex !important; flex-direction: column; gap: 8px; transition: transform 360ms cubic-bezier(.22, 1, .36, 1); }
+.fd-button__track > span { display: block; height: 20px; }
+.fd-button--secondary { background: var(--paper); box-shadow: 0 1px 2px rgba(23, 32, 51, .10), 0 6px 14px -13px rgba(23, 32, 51, .24); color: var(--ink); }
+
+.fd-button:hover .fd-button__track, .fd-button:focus-visible .fd-button__track, .fd-button.is-preview-hover .fd-button__track { transform: translateY(-28px); }
+.fd-button:hover, .fd-button:focus-visible, .fd-button.is-preview-hover { color: #fff; box-shadow: 0 2px 3px rgba(23, 32, 51, .12), 0 9px 18px -14px rgba(23, 32, 51, .30), inset 0 1px 2px rgba(255,255,255,.32); transform: translateY(-1px); }
+.fd-button:focus-visible { outline: 3px solid color-mix(in srgb, var(--orange) 35%, transparent); outline-offset: 4px; }
+.fd-button:active, .fd-button.is-pressed { transform: translateY(2px) scale(.985); box-shadow: inset 0 1px 5px rgba(76, 24, 11, .22); }
+.fd-button:disabled { background: #f3f4f6; box-shadow: none; color: #9ba1ad; cursor: not-allowed; }
+.fd-button--secondary:hover, .fd-button--secondary:focus-visible, .fd-button--secondary.is-preview-hover { background: #f4f5f7; color: var(--ink); box-shadow: 0 2px 3px rgba(23, 32, 51, .10), 0 8px 16px -14px rgba(23, 32, 51, .22); }
+
+.states { display: grid; grid-template-columns: .75fr 1.25fr; gap: clamp(32px, 8vw, 100px); margin-top: 96px; padding-top: 24px; border-top: 1px solid var(--line); }
+.states h2 { max-width: 340px; margin: 14px 0 0; font-size: clamp(30px, 3.4vw, 46px); line-height: 1; letter-spacing: -.05em; }
+.state-grid { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); }
+.state-card { min-height: 160px; padding: 20px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.state-card:nth-child(2n) { border-right: 0; }
+.state-card:nth-child(n + 3) { border-bottom: 0; }
+.state-card > p { color: var(--muted); }
+.state-card .fd-button { min-width: 0; margin-top: 21px; padding-inline: 20px; }
+
+.notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; padding: 24px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+.notes p { margin: 0; }
+.notes b { color: var(--ink); }
+
+@media (max-width: 700px) {
+  .lab { width: min(100% - 28px, 1120px); }
+  .button-pair, .states { grid-template-columns: 1fr; }
+  .button-sample { min-height: 0; }
+  .state-grid { grid-template-columns: 1fr; }
+  .state-card, .state-card:nth-child(2n), .state-card:nth-child(n + 3) { border-right: 0; border-bottom: 1px solid var(--line); }
+  .state-card:last-child { border-bottom: 0; }
+  .notes { grid-template-columns: 1fr; gap: 12px; }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .fd-button:hover { transform: none; box-shadow: 0 1px 2px rgba(23, 32, 51, .12), 0 7px 14px -12px rgba(23, 32, 51, .28), inset 0 1px 2px rgba(255, 255, 255, .34); }
+  .fd-button--secondary:hover { background: var(--paper); color: var(--ink); box-shadow: 0 1px 2px rgba(23, 32, 51, .10), 0 6px 14px -13px rgba(23, 32, 51, .24); }
+  .fd-button:hover .fd-button__track { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  .fd-button:hover .fd-button__track, .fd-button:focus-visible .fd-button__track, .fd-button.is-preview-hover .fd-button__track { transform: none; }
+}

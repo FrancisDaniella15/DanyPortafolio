@@ -46,6 +46,37 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+  // ---------- Avatar que sigue el cursor ----------
+
+  const avatar = document.getElementById('hero-avatar');
+  const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (avatar && window.matchMedia('(hover: hover) and (pointer: fine)').matches && !motionQuery.matches) {
+    const pupils = avatar.querySelectorAll('.avatar__pupil');
+    let frame = null;
+    let pointer = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+
+    function lookAtPointer() {
+      frame = null;
+      const box = avatar.getBoundingClientRect();
+      const centerX = box.left + box.width * .5;
+      const centerY = box.top + box.height * .39;
+      const angle = Math.atan2(pointer.y - centerY, pointer.x - centerX);
+      const distance = Math.min(4.2, Math.hypot(pointer.x - centerX, pointer.y - centerY) / 85);
+      const x = Math.cos(angle) * distance;
+      const y = Math.sin(angle) * distance;
+      pupils.forEach(function (pupil) {
+        pupil.style.setProperty('--pupil-x', x.toFixed(2) + 'px');
+        pupil.style.setProperty('--pupil-y', y.toFixed(2) + 'px');
+      });
+    }
+
+    window.addEventListener('pointermove', function (event) {
+      pointer = { x: event.clientX, y: event.clientY };
+      if (!frame) frame = requestAnimationFrame(lookAtPointer);
+    }, { passive: true });
+
+  }
+
   // ---------- Inicio y casos de estudio ----------
 
   function setHash(hash) {

@@ -4,6 +4,10 @@ Portfolio de Francis Daniella (Dany Cova), Product Designer. Lanzamiento objetiv
 
 > **Última actualización:** [ACTUALIZACION.md](ACTUALIZACION.md) resume qué se hizo, cómo probarlo y qué queda pendiente.
 
+**Prototipo de información · 3 de noviembre:** [portada con Brass / Noir](web/prototipo-portfolio/index.html) y [estructura aplicada](contenido/estructura-aplicada.md). Organiza los textos compartidos en seis bloques y conecta los tres casos. Es una prueba independiente; la web con intro HELLO permanece en `web/index.html`.
+
+**Comparativa de propuestas Figma · 9 de noviembre:** [vista de las dos direcciones](web/comparativa-figma/index.html). Aplica ambas composiciones al portfolio actual para evaluarlas antes de elegir una dirección final.
+
 ## Estructura
 
 | Carpeta | Qué contiene |

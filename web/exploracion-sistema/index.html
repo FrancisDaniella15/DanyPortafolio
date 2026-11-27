@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Francis Daniella — Exploración de sistema visual</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="exploracion.css">
+  <script src="exploracion.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#propuestas">Saltar a las propuestas</a>
+
+  <header class="lab-header">
+    <p class="lab-header__label">Francis Daniella · sistema visual</p>
+    <h1>Tres direcciones para elegir una identidad nueva.</h1>
+    <p>Las tres usan el mismo contenido y un fondo blanco para que se comparen por tipo, ritmo, color y comportamiento; no son cambios todavía en el portfolio principal.</p>
+    <nav class="lab-switcher" aria-label="Ir a una propuesta">
+      <a href="#editorial">01 Editorial táctil</a>
+      <a href="#precision">02 Precisión suave</a>
+      <a href="#senal">03 Señal gráfica</a>
+    </nav>
+  </header>
+
+  <main id="propuestas">
+    <article class="proposal proposal--editorial" id="editorial" aria-labelledby="editorial-title">
+      <header class="proposal-intro">
+        <p class="proposal-number">01 / Recomendación</p>
+        <div>
+          <h2 id="editorial-title">Editorial táctil</h2>
+          <p>Una serif humana para las ideas y una sans precisa para el oficio. La más personal sin perder autoridad como Product Designer.</p>
+        </div>
+        <dl class="tokens" aria-label="Resumen de la propuesta Editorial táctil">
+          <div><dt>Tipo</dt><dd>Fraunces + Manrope</dd></div>
+          <div><dt>Acento</dt><dd>Coral mineral</dd></div>
+          <div><dt>Ritmo</dt><dd>Amplio y sereno</dd></div>
+        </dl>
+      </header>
+
+      <section class="portfolio-preview" aria-label="Muestra Editorial táctil">
+        <header class="preview-nav magnetic-header">
+          <a class="wordmark" href="#editorial" aria-label="Francis Daniella, inicio">Francis<br>Daniella<span>.</span></a>
+          <nav aria-label="Navegación de ejemplo">
+            <a href="#work-editorial">Proyectos</a>
+            <a href="#editorial">Perfil</a>
+            <a href="#contact-editorial">Contacto</a>
+          </nav>
+          <a class="nav-contact" href="mailto:cova.francis15@gmail.com">Hablemos <span aria-hidden="true">↗</span></a>
+        </header>
+
+        <div class="preview-hero">
+          <p class="eyebrow">Product Designer · Caracas / Remoto</p>
+          <h3>Diseño productos digitales que las personas <em>entienden</em> y los equipos pueden construir.</h3>
+          <p class="hero-copy">Conecto estrategia, sistemas de diseño y detalle visual para convertir problemas complejos en experiencias claras.</p>
+          <div class="preview-actions">
+            <a class="button button--primary" href="#work-editorial">Ver proyectos <span aria-hidden="true">↓</span></a>
+            <a class="button button--secondary" href="mailto:cova.francis15@gmail.com">Contactarme <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+        <a class="project-card" id="work-editorial" href="#editorial">
+          <div class="project-card__image"><img src="../assets/hero/escritorio-claro-1200.webp" alt="Escritorio de trabajo de Francis Daniella"></div>
+          <div class="project-card__content">
+            <p class="card-kicker">Caso destacado · 2026</p>
+            <h4>IntentX → Carbon</h4>
+            <p>Una plataforma de trading DeFi que convirtió flujos densos en decisiones más claras.</p>
+            <span class="card-link">Ver caso <b aria-hidden="true">↗</b></span>
+          </div>
+        </a>
+        <p class="touch-note" id="contact-editorial">En pantallas táctiles, la navegación y las acciones permanecen visibles: ningún contenido depende del hover.</p>
+      </section>
+    </article>
+
+    <article class="proposal proposal--precision" id="precision" aria-labelledby="precision-title">
+      <header class="proposal-intro">
+        <p class="proposal-number">02 / Alternativa</p>
+        <div>
+          <h2 id="precision-title">Precisión suave</h2>
+          <p>Una dirección sobria y tecnológica: grilla estricta, tipografía limpia y un azul con suficiente carácter para no caer en lo corporativo.</p>
+        </div>
+        <dl class="tokens" aria-label="Resumen de la propuesta Precisión suave">
+          <div><dt>Tipo</dt><dd>Manrope + DM Mono</dd></div>
+          <div><dt>Acento</dt><dd>Azul iris</dd></div>
+          <div><dt>Ritmo</dt><dd>Modular y claro</dd></div>
+        </dl>
+      </header>
+
+      <section class="portfolio-preview" aria-label="Muestra Precisión suave">
+        <header class="preview-nav leo-header">
+          <a class="wordmark" href="#precision" aria-label="Francis Daniella, inicio">FD<span>/</span></a>
+          <nav aria-label="Navegación de ejemplo">
+            <a href="#work-precision" data-roll>Work</a>
+            <a href="#precision" data-roll>Info</a>
+            <a href="#contact-precision" data-roll>Contacto</a>
+          </nav>
+          <a class="nav-contact" href="mailto:cova.francis15@gmail.com"><span class="status-dot" aria-hidden="true"></span><span data-roll>Disponible</span></a>
+        </header>
+
+        <div class="preview-hero">
+          <p class="eyebrow">Francis Daniella / Product Designer</p>
+          <h3>Diseño sistemas y experiencias que hacen que lo complejo se sienta <strong>simple.</strong></h3>
+          <p class="hero-copy">Investigación, estructura y una capa visual nítida para productos digitales que necesitan avanzar con intención.</p>
+          <div class="preview-actions">
+            <a class="button button--primary leo-button" href="#work-precision"><span data-roll>Ver proyectos</span></a>
+            <a class="button button--secondary leo-button" href="mailto:cova.francis15@gmail.com"><span data-roll>Contactarme</span></a>
+          </div>
+        </div>
+
+        <a class="project-card" id="work-precision" href="#precision">
+          <div class="project-card__image"><img src="../assets/hero/escritorio-claro-1200.webp" alt="Escritorio de trabajo de Francis Daniella"></div>
+          <div class="project-card__content">
+            <p class="card-kicker">01 — Producto financiero</p>
+            <h4>IntentX → Carbon</h4>
+            <p>Rediseñé flujos, patrones y herramientas de decisión para una plataforma DeFi en evolución.</p>
+            <span class="card-link"><span data-roll>Abrir proyecto</span></span>
+          </div>
+        </a>
+        <p class="touch-note" id="contact-precision">La diferencia de los estados hover también aparece con foco de teclado; en móvil se conserva el contraste sin animación adicional.</p>
+      </section>
+    </article>
+
+    <article class="proposal proposal--signal" id="senal" aria-labelledby="signal-title">
+      <header class="proposal-intro">
+        <p class="proposal-number">03 / Alternativa</p>
+        <div>
+          <h2 id="signal-title">Señal gráfica</h2>
+          <p>Más directa y memorable: gran tipografía, acento ácido controlado y gestos inspirados en señalética, no en tendencias decorativas.</p>
+        </div>
+        <dl class="tokens" aria-label="Resumen de la propuesta Señal gráfica">
+          <div><dt>Tipo</dt><dd>Space Grotesk + DM Mono</dd></div>
+          <div><dt>Acento</dt><dd>Verde señal</dd></div>
+          <div><dt>Ritmo</dt><dd>Contraste y tensión</dd></div>
+        </dl>
+      </header>
+
+      <section class="portfolio-preview" aria-label="Muestra Señal gráfica">
+        <header class="preview-nav magnetic-header">
+          <a class="wordmark" href="#senal" aria-label="Francis Daniella, inicio">FRANCIS<br>DANIELLA</a>
+          <nav aria-label="Navegación de ejemplo">
+            <a href="#work-signal">Proyectos <i>03</i></a>
+            <a href="#senal">Perfil <i>02</i></a>
+            <a href="#contact-signal">Contacto <i>01</i></a>
+          </nav>
+          <a class="nav-contact" href="mailto:cova.francis15@gmail.com">Escribirme <span aria-hidden="true">↗</span></a>
+        </header>
+
+        <div class="preview-hero">
+          <p class="eyebrow">Diseño de producto / IA / sistemas</p>
+          <h3><span>Diseño</span> para que los equipos avancen <strong>con dirección.</strong></h3>
+          <p class="hero-copy">Convierto productos ambiguos en experiencias con estructura, utilidad y una voz visual propia.</p>
+          <div class="preview-actions">
+            <a class="button button--primary" href="#work-signal">Ver proyectos <span aria-hidden="true">↘</span></a>
+            <a class="button button--secondary" href="mailto:cova.francis15@gmail.com">Contactarme <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+        <a class="project-card" id="work-signal" href="#senal">
+          <div class="project-card__image"><img src="../assets/hero/escritorio-claro-1200.webp" alt="Escritorio de trabajo de Francis Daniella"></div>
+          <div class="project-card__content">
+            <p class="card-kicker">[01] DeFi / Sistema de diseño</p>
+            <h4>IntentX → Carbon</h4>
+            <p>Una capa visual y de producto para operar con foco, sin esconder la complejidad.</p>
+            <span class="card-link">Explorar caso <b aria-hidden="true">↗</b></span>
+          </div>
+        </a>
+        <p class="touch-note" id="contact-signal">En móvil, los números se convierten en jerarquía estática y los estados se expresan con color, borde y foco, no solo con el cursor.</p>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

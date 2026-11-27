@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Francis Daniella — Botones de contacto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="botones.css">
+  <script src="botones.js" defer></script>
+</head>
+<body>
+  <main class="lab">
+    <a class="back" href="../exploracion-sistema/#precision">← Volver a Precisión suave</a>
+
+    <header class="intro">
+      <p class="eyebrow">Francis Daniella / Componentes</p>
+      <h1>Botones de contacto,<br><span>con movimiento preciso.</span></h1>
+      <p class="intro__copy">Dos jerarquías del mismo componente sobre fondo blanco. La interacción toma como punto de partida el cambio vertical de etiqueta observado en Halaska, adaptado al naranja de Francis Daniella.</p>
+    </header>
+
+    <section class="comparison" aria-labelledby="comparison-title">
+      <div class="comparison__topline">
+        <p id="comparison-title">Comparación interactiva</p>
+        <p>Hover, teclado y táctil</p>
+      </div>
+
+      <div class="button-pair">
+        <div class="button-sample">
+          <p class="sample-label">Primaria / acción principal</p>
+          <button class="fd-button fd-button--primary" type="button" data-button-demo>
+            <span class="fd-button__label" data-label>Contactarme</span>
+          </button>
+          <p>Fondo naranja profundo y texto blanco: mayor énfasis para la acción principal de una sección.</p>
+        </div>
+
+        <div class="button-sample">
+          <p class="sample-label">Secundaria / acción alternativa</p>
+          <button class="fd-button fd-button--secondary" type="button" data-button-demo>
+            <span class="fd-button__label" data-label>Ver proyectos</span>
+          </button>
+          <p>Fondo blanco, borde gris suave y texto tinta. Misma altura, tipo y ritmo con una prioridad más discreta.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="states" aria-labelledby="states-title">
+      <div>
+        <p class="eyebrow">Sistema de estados</p>
+        <h2 id="states-title">El efecto no es solo para el cursor.</h2>
+      </div>
+      <div class="state-grid">
+        <div class="state-card">
+          <p>Normal</p>
+          <button class="fd-button fd-button--primary" type="button"><span class="fd-button__label" data-label>Contactarme</span></button>
+        </div>
+        <div class="state-card">
+          <p>Hover / foco</p>
+          <button class="fd-button fd-button--secondary is-preview-hover" type="button"><span class="fd-button__label" data-label>Ver proyectos</span></button>
+        </div>
+        <div class="state-card">
+          <p>Pulsado</p>
+          <button class="fd-button fd-button--primary is-pressed" type="button"><span class="fd-button__label" data-label>Contactarme</span></button>
+        </div>
+        <div class="state-card">
+          <p>Deshabilitado</p>
+          <button class="fd-button fd-button--secondary" type="button" disabled><span class="fd-button__label" data-label>No disponible</span></button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="notes" aria-label="Notas de accesibilidad">
+      <p><b>Teclado:</b> usa Tab para activar el mismo estado que el hover.</p>
+      <p><b>Táctil:</b> el texto y la jerarquía se mantienen sin requerir hover.</p>
+      <p><b>Movimiento reducido:</b> conserva el cambio de color y elimina el desplazamiento vertical.</p>
+    </aside>
+  </main>
+</body>
+</html>

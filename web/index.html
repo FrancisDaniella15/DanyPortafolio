@@ -22,11 +22,11 @@
   })();
 </script>
 <link rel="preload" href="assets/fonts/InstrumentSans.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="site.css?v=20261101-12">
-<script src="content.js?v=20261101-12" defer></script>
-<script src="desk.js?v=20261101-12" defer></script>
-<script src="scroll-fx.js?v=20261101-12" defer></script>
-<script src="site.js?v=20261101-12" defer></script>
+<link rel="stylesheet" href="site.css?v=20261102-1">
+<script src="content.js?v=20261101-7" defer></script>
+<script src="desk.js?v=20261101-7" defer></script>
+<script src="scroll-fx.js?v=20261102-1" defer></script>
+<script src="site.js?v=20261102-2" defer></script>
 </head>
 <body>
 
@@ -59,8 +59,8 @@
 </header>
 
 <main id="home">
-  <!-- Escena fija del hero: un gesto de scroll acerca la cámara al espacio vacío de la
-       alfombrilla y ahí aparecen los proyectos (solo en el diseño de escritorio). -->
+  <!-- Escena fija del hero: el scroll acerca la cámara al espacio vacío de la alfombrilla;
+       los proyectos hacen una breve pausa antes de continuar (solo en escritorio). -->
   <div class="scrolly" id="scrolly">
     <div class="scrolly__sticky">
       <section class="hero" id="inicio" tabindex="-1" aria-labelledby="hero-title">
@@ -78,13 +78,52 @@
           <div class="desk__stage" id="desk-stage">
             <img class="desk__photo desk__photo--calido" src="assets/hero/escritorio-calido-1920.webp?v=2" srcset="assets/hero/escritorio-calido-1200.webp?v=2 1200w, assets/hero/escritorio-calido-1920.webp?v=2 1920w, assets/hero/escritorio-calido-3072.webp?v=2 3072w" sizes="(max-width: 600px) 265vw, (max-width: 1099px) 130vw, 100vw" width="1536" height="1024" alt="" fetchpriority="high">
             <img class="desk__photo desk__photo--claro" src="assets/hero/escritorio-claro-1920.webp?v=2" srcset="assets/hero/escritorio-claro-1200.webp?v=2 1200w, assets/hero/escritorio-claro-1920.webp?v=2 1920w, assets/hero/escritorio-claro-3072.webp?v=2 3072w" sizes="(max-width: 600px) 265vw, (max-width: 1099px) 130vw, 100vw" width="1536" height="1024" alt="">
-            <span class="desk__edge desk__edge--calido" aria-hidden="true"></span>
-            <span class="desk__edge desk__edge--claro" aria-hidden="true"></span>
             <span class="desk__key" data-key="h" style="left:780px; top:736px"></span>
             <span class="desk__key" data-key="e" style="left:625.5px; top:688px"></span>
             <span class="desk__key" data-key="l" style="left:920.5px; top:735.5px"></span>
             <span class="desk__key" data-key="o" style="left:907px; top:687px"></span>
           </div>
+        </div>
+
+        <div class="hero-avatar" id="hero-avatar" role="img" aria-label="Ilustración de Francis Daniella">
+          <span class="hero-avatar__hint" aria-hidden="true">mis ojos siguen tu cursor</span>
+          <svg viewBox="0 0 320 380" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="avatar-shirt" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0" stop-color="#a970d8"></stop>
+                <stop offset="1" stop-color="#70439e"></stop>
+              </linearGradient>
+              <filter id="avatar-shadow" x="-25%" y="-25%" width="150%" height="150%">
+                <feDropShadow dx="0" dy="7" stdDeviation="5" flood-color="#24191d" flood-opacity=".16"></feDropShadow>
+              </filter>
+              <clipPath id="avatar-eye-left"><ellipse cx="121" cy="150" rx="16" ry="20"></ellipse></clipPath>
+              <clipPath id="avatar-eye-right"><ellipse cx="198" cy="150" rx="16" ry="20"></ellipse></clipPath>
+            </defs>
+            <g filter="url(#avatar-shadow)">
+              <path class="avatar__hair avatar__hair--back" d="M65 256c-18-18-20-66-5-115 13-42 38-72 72-82 42-13 92 1 115 39 20 34 20 78 3 121l-5 83c-14 20-31 27-48 28H99c-17-2-29-8-39-26l5-48Z"></path>
+              <path class="avatar__neck" d="M129 258h62l3 47h-68l3-47Z"></path>
+              <path class="avatar__shirt" d="M82 380v-41c0-33 25-59 59-59h39c35 0 61 26 61 59v41H82Z"></path>
+              <path class="avatar__shirt-line" d="M125 281c0 22 13 34 35 34 21 0 34-12 34-34"></path>
+              <circle class="avatar__ear" cx="76" cy="176" r="27"></circle>
+              <circle class="avatar__ear" cx="244" cy="176" r="27"></circle>
+              <path class="avatar__hoop" d="M78 201c-18 0-24 28-5 34 20 6 29-25 11-33"></path>
+              <path class="avatar__hoop" d="M242 201c18 0 24 28 5 34-20 6-29-25-11-33"></path>
+              <path class="avatar__face" d="M77 130c3-51 41-89 84-89 46 0 80 37 83 89v58c0 51-32 86-83 86-50 0-84-35-84-86v-58Z"></path>
+              <path class="avatar__hair" d="M75 151c-2-53 29-101 86-106 49-4 84 32 86 91-20-11-42-32-52-54-15 31-46 52-85 56l-13 29c-8-4-15-9-22-16Z"></path>
+              <path class="avatar__hair-part" d="M163 48c-22 17-35 42-45 73"></path>
+              <path class="avatar__brow" d="M103 124c9-8 21-8 30 0"></path>
+              <path class="avatar__brow" d="M185 124c10-8 22-8 31 0"></path>
+              <ellipse class="avatar__eye" cx="121" cy="150" rx="16" ry="20"></ellipse>
+              <ellipse class="avatar__eye" cx="198" cy="150" rx="16" ry="20"></ellipse>
+              <g class="avatar__pupil avatar__pupil--left" clip-path="url(#avatar-eye-left)"><ellipse cx="121" cy="150" rx="9" ry="12"></ellipse></g>
+              <g class="avatar__pupil avatar__pupil--right" clip-path="url(#avatar-eye-right)"><ellipse cx="198" cy="150" rx="9" ry="12"></ellipse></g>
+              <ellipse class="avatar__cheek" cx="102" cy="190" rx="23" ry="16"></ellipse>
+              <ellipse class="avatar__cheek" cx="218" cy="190" rx="23" ry="16"></ellipse>
+              <path class="avatar__nose" d="M164 160c8 8 10 17 1 22-4 2-8 2-12 0"></path>
+              <path class="avatar__smile" d="M129 214c15 19 46 19 62 0"></path>
+              <path class="avatar__ear-detail" d="M67 176c5-10 16-11 19 0m-9 1 7 8"></path>
+            </g>
+          </svg>
         </div>
       </section>
       <div class="zoom-fill" id="zoom-fill" aria-hidden="true"></div>

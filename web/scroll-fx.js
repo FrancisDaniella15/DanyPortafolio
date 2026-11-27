@@ -1,10 +1,8 @@
-// Del hero a Proyectos al hacer scroll (variante «3 · Pausa» de pruebas-scroll).
-// La escena sigue al scroll con inercia: el texto del hero se va, la cámara se acerca al
-// espacio vacío de la alfombrilla, la mesa se funde con el fondo y la sección de proyectos
-// aparece en su sitio, de difuminada a nítida. Ya nítida, se queda fija un tramo para
-// absorber la inercia y después sigue con el scroll normal.
-// Solo con la escena completa (escritorio y tablet en horizontal) y sin «reducir
-// movimiento»; en el diseño compacto la página es normal.
+// Del hero a Proyectos con la variante «3 · Pausa» de pruebas-scroll.
+// La cámara sigue el scroll hasta el espacio vacío de la alfombrilla. Los proyectos
+// terminan de enfocarse antes de que acabe el recorrido y se quedan fijos un tramo,
+// absorbiendo la inercia, antes de volver al desplazamiento normal.
+// Solo en el diseño de escritorio y sin «reducir movimiento»; si no, la página es normal.
 (function () {
   'use strict';
 
@@ -13,22 +11,18 @@
   const hero = document.getElementById('inicio');
   const home = document.getElementById('home');
   if (!scrolly || !hero || !window.DanyDesk) return;
+
   const desk = hero.querySelector('.desk');
   const content = hero.querySelector('.hero__content');
+  const avatar = hero.querySelector('.hero-avatar');
   const fill = document.getElementById('zoom-fill');
   const projects = document.getElementById('proyectos');
-  // Espacio vacío de la alfombrilla en la foto (px): entre el monitor y el teclado.
   const EMPTY = { x: 720, y: 385, width: 760, height: 420 };
-  // Tramos del recorrido (0 a 1): acercamiento, aparición de proyectos y pausa.
-  const ZOOM_END = .6;
-  const REVEAL = { start: .55, end: .75 };
   const reduceQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   let active = false;
   let geo = null;
-  let target = 0;
-  let current = 0;
-  let frame = null;
+  const follow = { target: 0, current: 0, frame: null };
 
   const clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
   const lerp = function (a, b, t) { return a + (b - a) * t; };
@@ -42,11 +36,11 @@
     geo = {
       W: W,
       H: H,
-      // Centro del espacio vacío en pantalla y zoom con el que llena el visor.
       E: { x: view.tx + EMPTY.x * view.s, y: view.ty + EMPTY.y * view.s },
       Zf: Math.max(W / (EMPTY.width * view.s), H / (EMPTY.height * view.s)),
-      // Scroll en el que la escena se suelta: ahí empieza la sección de proyectos.
-      release: scrolly.offsetTop + scrolly.offsetHeight - H
+      // Aquí termina la escena fija y los proyectos recuperan su posición natural.
+      release: scrolly.offsetTop + scrolly.offsetHeight - H,
+      start: scrolly.offsetTop
     };
   }
 
@@ -63,82 +57,110 @@
     const t = phase(z, 0, .18);
     content.style.opacity = t ? (1 - t).toFixed(3) : '';
     content.style.transform = t ? 'translateY(' + (-40 * t).toFixed(2) + 'px)' : '';
+    if (avatar) {
+      const avatarFade = phase(z, .08, .3);
+      avatar.style.opacity = avatarFade ? (1 - avatarFade).toFixed(3) : '';
+      avatar.style.transform = avatarFade ? 'translateX(' + (48 * avatarFade).toFixed(2) + 'px) translateY(' + (20 * avatarFade).toFixed(2) + 'px)' : '';
+    }
     const r = easeInOut(clamp(c, 0, 1));
     projects.style.opacity = r.toFixed(3);
     projects.style.filter = r >= 1 ? '' : 'blur(' + (14 * (1 - r)).toFixed(2) + 'px)';
     projects.style.pointerEvents = r > .5 ? '' : 'none';
   }
 
-  function renderAt(p) {
-    render(p / ZOOM_END, (p - REVEAL.start) / (REVEAL.end - REVEAL.start));
-  }
-
-  // Mientras la escena está fija, la sección de proyectos se mantiene quieta arriba; al
-  // soltarse la escena, su posición natural coincide y sigue con el scroll normal.
-  function pin() {
+  // Mientras dura la escena, los proyectos se fijan arriba. Al llegar al final del
+  // recorrido, su posición natural coincide y vuelven a seguir el scroll.
+  function pinProjects() {
     const natural = projects.offsetTop - window.scrollY;
     projects.style.transform = natural > 0 ? 'translateY(' + (-natural) + 'px)' : '';
   }
 
+  function scrollProgress() {
+    const length = Math.max(1, geo.release - geo.start);
+    return clamp((window.scrollY - geo.start) / length, 0, 1);
+  }
+
+  function drawPause(progress) {
+    // A 60 % la cámara ya llenó el visor; de 75 % a 100 % los proyectos quedan
+    // nítidos y quietos para crear la pausa antes de liberar la página.
+    render(progress / .6, (progress - .55) / .2);
+  }
+
+  function followTick() {
+    follow.current += (follow.target - follow.current) * .1;
+    if (Math.abs(follow.target - follow.current) < .0004) follow.current = follow.target;
+    drawPause(follow.current);
+    follow.frame = follow.current === follow.target ? null : requestAnimationFrame(followTick);
+  }
+
+  function updateFromScroll(immediate) {
+    if (!active || !geo) return;
+    pinProjects();
+    follow.target = scrollProgress();
+    if (immediate) {
+      if (follow.frame) cancelAnimationFrame(follow.frame);
+      follow.frame = null;
+      follow.current = follow.target;
+      drawPause(follow.current);
+    } else if (!follow.frame) {
+      follow.frame = requestAnimationFrame(followTick);
+    }
+  }
+
   function clearStyles() {
-    [desk, fill, projects].forEach(function (el) {
+    [desk, content, fill, projects, avatar].filter(Boolean).forEach(function (el) {
       el.style.transform = '';
       el.style.opacity = '';
       el.style.filter = '';
       el.style.pointerEvents = '';
     });
-    content.style.opacity = '';
-    content.style.transform = '';
-  }
-
-  function progress() {
-    return clamp(window.scrollY / geo.release, 0, 1);
-  }
-
-  function tick() {
-    // La cámara persigue la posición del scroll con suavizado: los saltos de la rueda
-    // del ratón se convierten en un movimiento continuo.
-    current += (target - current) * .1;
-    if (Math.abs(target - current) < .0004) current = target;
-    renderAt(current);
-    frame = current === target ? null : requestAnimationFrame(tick);
-  }
-
-  function onScroll() {
-    if (!active) return;
-    pin();
-    target = progress();
-    if (!frame) frame = requestAnimationFrame(tick);
   }
 
   function setActive(on) {
+    if (follow.frame) cancelAnimationFrame(follow.frame);
+    follow.frame = null;
     active = on;
     root.classList.toggle('scroll-fx', on);
     window.DanyDesk.fit();
     if (!on) { clearStyles(); return; }
     measure();
-    target = current = progress();
-    renderAt(current);
-    pin();
+    updateFromScroll(true);
   }
 
   function update() {
     const on = !reduceQuery.matches && !root.classList.contains('desk-compact');
     if (on !== active) setActive(on);
-    else if (on) { window.DanyDesk.fit(); measure(); pin(); target = current = progress(); renderAt(current); }
+    else if (on) {
+      window.DanyDesk.fit();
+      measure();
+      updateFromScroll(true);
+    }
   }
 
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', update);
+  function blocked() {
+    return !active || Boolean(root.dataset.intro) || home.hidden;
+  }
 
-  // Navegación interna (site.js): Proyectos lleva al final de la pausa (proyectos nítidos y
-  // listos para leer) y la transición se ve al pasar; Inicio vuelve al hero.
+  window.addEventListener('scroll', function () {
+    if (!blocked()) updateFromScroll(false);
+  }, { passive: true });
+  window.addEventListener('resize', update);
+  reduceQuery.addEventListener('change', update);
+
+  // Navegación interna: recorre la misma transición al ir a Proyectos o al inicio.
   window.DanyScroll = {
     go: function (id, instant) {
-      if (!active || home.hidden) return false;
-      const behavior = instant ? 'instant' : 'smooth';
-      if (id === 'proyectos') { window.scrollTo({ top: geo.release, behavior: behavior }); return true; }
-      if (id === 'inicio') { window.scrollTo({ top: 0, behavior: behavior }); return true; }
+      if (!active) return false;
+      if (id === 'proyectos') {
+        window.scrollTo({ top: geo.release, behavior: instant ? 'instant' : 'smooth' });
+        if (instant) updateFromScroll(true);
+        return true;
+      }
+      if (id === 'inicio') {
+        window.scrollTo({ top: 0, behavior: instant ? 'instant' : 'smooth' });
+        if (instant) updateFromScroll(true);
+        return true;
+      }
       return false;
     }
   };

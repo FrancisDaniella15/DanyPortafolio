@@ -1,4 +1,12 @@
-# Actualización · 1 de noviembre de 2026
+# Actualización · 3 de noviembre de 2026
+
+## Estructura de información con el sistema actual
+
+Se completó [el prototipo Brass / Noir](web/prototipo-portfolio/index.html) con seis bloques: inicio, proyectos, apps con apoyo de IA, perfil y trayectoria, herramientas y contacto. Los tres proyectos abren su caso, la trayectoria se despliega y el correo se puede copiar. El selector visual conserva el caso abierto. Se mantienen los textos y aportaciones confirmados; no se añadieron capturas, métricas ni lanzamientos inventados.
+
+La [estructura aplicada](contenido/estructura-aplicada.md) relaciona secciones, contenido, componentes y fuentes. La [guía del prototipo](web/prototipo-portfolio/LEEME.md) recoge cinco pruebas de lógica superadas y la revisión visual pendiente. La web principal con intro HELLO no se modificó.
+
+## Historial · 1 de noviembre de 2026
 
 Resumen de lo que se hizo en esta sesión, cómo probarlo y qué queda pendiente. Para el detalle de cada parte, ver [web/LEEME.md](web/LEEME.md).
 
