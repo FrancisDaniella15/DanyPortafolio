@@ -2,6 +2,14 @@
 
 27 de noviembre de 2026. Estado: **pendiente de aprobación de Roiner**. Nada de esto está construido.
 
+> **Corrección del 27 de noviembre, tras ver el prototipo.** Roiner rechazó el aspecto: la ilustración plana dibujada con código se ve escolar y las transiciones no tienen peso. Cambia lo siguiente y manda sobre la sección 5:
+>
+> - **Imagen:** el inicio usa una imagen generada de nivel profesional (campo de girasoles con tepuyes), en el estilo del valle de flores de Dany y separada en capas. Instrucciones en `referencias/sendero/LEEME.md`. La ilustración plana queda descartada.
+> - **Transiciones:** se permiten dos escenas que retienen el scroll un momento: el paso del valle a los proyectos (la cámara entra al paisaje) y la secuencia de proyectos. Dany ya había elegido una transición de este tipo («Pausa»). Con «reducir movimiento» siguen apagadas.
+> - **Quién construye lo visual:** el trabajo de diseño y animación no se delega a un modelo más barato.
+>
+> El recorrido, el contenido, el código por piezas y el kit de Codex no cambian.
+
 ## 1. Qué se quiere y por qué
 
 El portfolio de Francis Daniella (Dany Cova) sirve para conseguir empleo remoto como Senior Product Designer. Quien lo visita es un responsable de diseño o producto, o una persona de selección con poco tiempo.

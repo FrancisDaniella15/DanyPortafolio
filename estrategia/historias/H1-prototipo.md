@@ -1,6 +1,6 @@
 # H1 · Prototipo del sendero
 
-Talla: **M** · Entorno: **solo local** · Estado: **en curso** · Plan: [H1-prototipo-plan.md](H1-prototipo-plan.md)
+Talla: **M** · Entorno: **solo local** · Estado: **en curso (se rehace lo visual)** · Plan: [H1-prototipo-plan.md](H1-prototipo-plan.md)
 
 ## Qué pasa hoy
 
@@ -29,6 +29,10 @@ Mirador, trayectoria, refugio, tramos ilustrados, los casos de Sozialens y Porta
 | H1-9 | Con JavaScript apagado, todos los textos y las imágenes se leen (en inglés). |
 | H1-10 | A 390 px de ancho no hay scroll horizontal, el botón principal se ve sin bajar y el mini mapa no tapa contenido. |
 | H1-11 | Las carpetas antiguas (`web/`, `_descartado/` y demás) no tienen ningún cambio. |
+
+## Revisión del 27 de noviembre
+
+La primera versión quedó construida y funcionando, pero Roiner rechazó el aspecto: ilustración plana de nivel escolar y transiciones sin peso. No se verificó ni se informó. Se rehacen el valle, el paso a proyectos y la cumbre cuando estén las imágenes de `referencias/sendero/`. Los criterios H1-1, H1-2, H1-4 y H1-6 se reescriben con el plan nuevo; la estructura de `sitio/`, el idioma, el mini mapa y la transición al caso se conservan.
 
 ## Informe
 
