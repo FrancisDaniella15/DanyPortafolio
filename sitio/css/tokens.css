@@ -100,3 +100,20 @@
     --page-gutter: 5%;
   }
 }
+
+/* Ilustración del sendero */
+:root {
+  --cielo: #f1ecfd;
+  --cielo-cumbre: #fffbef;
+  --sol: #f2df85;
+  --tepuy-lejos: #dcd6f6;
+  --tepuy-medio: #b9b0ea;
+  --tepuy-sombra: #a79fe0;
+  --roca: #8e84cf;
+  --colina-lejos: #a5cf88;
+  --colina-cerca: #7fb572;
+  --camino: #e8dcb8;
+  --girasol: #f4c430;
+  --girasol-centro: #6b4423;
+  --tallo: #3f7d5a;
+}
