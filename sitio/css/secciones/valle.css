@@ -74,6 +74,10 @@
   background: var(--text-heading);
 }
 
+@media (min-width: 1024px) {
+  .valle__texto { padding-left: calc(var(--page-gutter) + 40px); }
+}
+
 @media (max-width: 700px) {
   .valle__escena { top: auto; height: 56%; }
   .valle__capa { object-position: 82% bottom; }
