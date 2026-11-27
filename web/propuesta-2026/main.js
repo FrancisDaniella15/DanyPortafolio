@@ -43,6 +43,9 @@ if (orbitSection && !window.matchMedia('(prefers-reduced-motion: reduce)').match
   const stage = orbitSection.querySelector('.feature__orbit');
   const cards = [...orbitSection.querySelectorAll('.orbit-card')];
   let orbitFrame = 0;
+  // La onda de fondo (onda.js) lee por dónde va el giro y puede pedir un redibujo.
+  const orbitState = { journey: 0, count: cards.length, redraw: null };
+  window.portfolioOrbit = orbitState;
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
   const drawOrbit = () => {
@@ -59,6 +62,7 @@ if (orbitSection && !window.matchMedia('(prefers-reduced-motion: reduce)').match
     const mobile = window.matchMedia('(max-width: 700px)').matches;
     const radius = bounds.width * (mobile ? .58 : .53);
     const journey = -1.85 + clamp((progress - .14) / .82, 0, 1) * (cards.length + 2.7);
+    orbitState.journey = journey;
 
     cards.forEach((card, index) => {
       const angle = (journey - index) * .65;
@@ -81,6 +85,7 @@ if (orbitSection && !window.matchMedia('(prefers-reduced-motion: reduce)').match
   const requestOrbitFrame = () => {
     if (!orbitFrame) orbitFrame = requestAnimationFrame(drawOrbit);
   };
+  orbitState.redraw = requestOrbitFrame;
   window.addEventListener('scroll', requestOrbitFrame, { passive: true });
   window.addEventListener('resize', requestOrbitFrame, { passive: true });
   drawOrbit();
