@@ -1,0 +1,80 @@
+/* Valle: el inicio. El paisaje lo pone el mundo (css/secciones/mundo.css), que queda fijo
+   detrás; aquí solo va el texto, sobre el cielo. Con movimiento, valle.js hace la entrada
+   y, al bajar, el texto se va mientras la cámara empieza a avanzar por el sendero. */
+
+.valle {
+  position: relative;
+  min-height: 100svh;
+  color: var(--text-heading);
+}
+
+/* Texto: vive en el cielo. Los tamaños ceden en pantallas bajas para no pisar las colinas. */
+.valle__texto {
+  position: relative;
+  max-width: 1080px;
+  padding: clamp(104px, 15svh, 172px) var(--page-gutter) 0;
+}
+.valle__presentacion {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0 0 clamp(12px, 2svh, 20px);
+  font-size: var(--type-body);
+  font-weight: 500;
+}
+.valle__rol::before { content: "·"; margin-right: 12px; }
+.valle h1 {
+  max-width: 15.4em;
+  font-size: clamp(38px, min(4.7vw, 8.2svh), 70px);
+  line-height: 1.03;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+.valle__descripcion {
+  max-width: 54ch;
+  margin: clamp(14px, 2.4svh, 24px) 0 clamp(12px, 2svh, 18px);
+  color: var(--text-heading);
+  text-wrap: pretty;
+}
+.valle__datos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin: 0 0 clamp(18px, 3.2svh, 30px);
+  padding: 0;
+  list-style: none;
+  font: 500 var(--type-caption)/1.4 var(--font-label);
+}
+.valle__datos li { display: flex; align-items: center; }
+.valle__datos li:not(:last-child)::after {
+  content: "";
+  width: 4px;
+  height: 4px;
+  margin-left: 20px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.valle__boton { width: fit-content; }
+.valle__boton:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 10px; }
+
+/* Palabras del titular: cada una sube desde su propia máscara al entrar. */
+.pal { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .14em; margin-bottom: -.14em; }
+.pal__in { display: inline-block; }
+
+/* Mientras se prepara la entrada, el texto espera oculto (ver el script del <head>). */
+.preparando .valle__texto > *,
+.preparando .topbar { opacity: 0; }
+
+@media (min-width: 1024px) {
+  .valle__texto { padding-left: calc(var(--page-gutter) + 40px); }
+}
+
+/* Teléfono en vertical: el texto necesita más cielo (el mundo baja más el paisaje). */
+@media (max-width: 700px) and (orientation: portrait) {
+  .valle__texto { padding: 156px 5% 0; }
+  .valle__presentacion { flex-direction: column; gap: 0; margin-bottom: 10px; }
+  .valle__rol::before { content: none; }
+  .valle h1 { font-size: clamp(32px, 9vw, 42px); }
+  .valle__descripcion { margin-block: 12px 10px; font-size: 15px; line-height: 1.5; }
+  .valle__datos { max-width: 64%; margin-bottom: 16px; }
+}

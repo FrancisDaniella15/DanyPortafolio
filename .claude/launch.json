@@ -4,8 +4,26 @@
     {
       "name": "portfolio-web",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "4173", "--directory", "web"],
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4173",
+        "--directory",
+        "web"
+      ],
       "port": 4173
+    },
+    {
+      "name": "sitio",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4180",
+        "--directory",
+        "sitio"
+      ],
+      "port": 4180
     }
   ]
 }

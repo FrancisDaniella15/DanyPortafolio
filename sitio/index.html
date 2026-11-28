@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Francis Daniella — Product Designer crafting thoughtful digital experiences.">
+  <meta name="theme-color" content="#7fbcf8">
+  <title>Francis Daniella — Product Designer</title>
+  <link rel="preload" href="fuentes/manrope-500.ttf" as="font" type="font/ttf" crossorigin>
+  <script>
+    // Marca que hay JavaScript y, si la persona acepta movimiento, oculta el texto del inicio
+    // hasta que arranca la entrada. A los 3 s se muestra pase lo que pase.
+    (function (d) {
+      d.classList.add('js');
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        d.classList.add('preparando');
+        setTimeout(function () { d.classList.remove('preparando'); }, 3000);
+      }
+    })(document.documentElement);
+  </script>
+  <link rel="stylesheet" href="css/base.css?v=sendero-8">
+  <link rel="stylesheet" href="css/componentes.css?v=sendero-8">
+  <link rel="stylesheet" href="css/secciones/mundo.css?v=sendero-8">
+  <link rel="stylesheet" href="css/secciones/valle.css?v=sendero-8">
+  <link rel="stylesheet" href="css/secciones/mapa.css?v=sendero-8">
+  <link rel="stylesheet" href="css/secciones/paradas.css?v=sendero-8">
+  <link rel="stylesheet" href="css/secciones/aro.css?v=sendero-8">
+  <link rel="stylesheet" href="css/secciones/cumbre.css?v=sendero-8">
+</head>
+<body>
+  <a class="sr-only" href="#proyectos"><span data-locale="en" lang="en">Skip to work</span><span data-locale="es" lang="es">Saltar a los proyectos</span></a>
+  <header class="topbar">
+    <a class="wordmark" href="#top">francis <span aria-hidden="true">★</span> daniella</a>
+    <div class="header-controls">
+      <nav class="nav-pill" aria-label="Main navigation" data-label-es="Navegación principal">
+        <a href="#proyectos"><span data-locale="en" lang="en">Work</span><span data-locale="es" lang="es">Proyectos</span></a>
+        <a href="#sobre-mi"><span data-locale="en" lang="en">About</span><span data-locale="es" lang="es">Sobre mí</span></a>
+        <span class="resume-pending" aria-disabled="true" data-label-es="Currículum — PDF próximamente" aria-label="Curriculum — PDF coming soon"><span class="nav-label-full"><span data-locale="en" lang="en">Curriculum</span><span data-locale="es" lang="es">Currículum</span></span><span class="nav-label-short" aria-hidden="true">CV</span></span>
+      </nav>
+      <div class="language"><button class="language-switch" type="button" role="switch" aria-checked="false" aria-label="Spanish language" data-label-es="Idioma español" data-language-switch><span class="language-switch__option language-switch__option--en" aria-hidden="true">EN</span><span class="language-switch__option language-switch__option--es" aria-hidden="true">ES</span></button></div>
+    </div>
+  </header>
+  <nav class="mapa" aria-label="Trail" data-label-es="Recorrido">
+    <span class="mapa__sol" aria-hidden="true"></span>
+    <ol>
+      <li><a href="#valle"><span class="mapa__punto" aria-hidden="true"></span><span class="mapa__nombre"><span data-locale="en" lang="en">Valley</span><span data-locale="es" lang="es">Valle</span></span></a></li>
+      <li><a href="#proyectos"><span class="mapa__punto" aria-hidden="true"></span><span class="mapa__nombre"><span data-locale="en" lang="en">Work</span><span data-locale="es" lang="es">Proyectos</span></span></a></li>
+      <li><a href="#trayectoria"><span class="mapa__punto" aria-hidden="true"></span><span class="mapa__nombre"><span data-locale="en" lang="en">Experience</span><span data-locale="es" lang="es">Trayectoria</span></span></a></li>
+      <li><a href="#sobre-mi"><span class="mapa__punto" aria-hidden="true"></span><span class="mapa__nombre"><span data-locale="en" lang="en">About</span><span data-locale="es" lang="es">Sobre mí</span></span></a></li>
+      <li><a href="#cumbre"><span class="mapa__punto" aria-hidden="true"></span><span class="mapa__nombre"><span data-locale="en" lang="en">Summit</span><span data-locale="es" lang="es">Cumbre</span></span></a></li>
+    </ol>
+  </nav>
+  <!-- El mundo: el paisaje que queda fijo detrás de toda la página. Los pósters son el primer
+       fotograma de cada tramo; los videos se cargan y se mueven desde js/sendero/mundo.js. -->
+  <div class="mundo" data-mundo aria-hidden="true">
+    <div class="mundo__lienzo">
+      <img class="mundo__poster is-shown" src="imagenes/sendero/poster-valle-1920.webp" srcset="imagenes/sendero/poster-valle-1280.webp 1280w, imagenes/sendero/poster-valle-1920.webp 1920w" sizes="max(100vw, 178vh)" alt="" fetchpriority="high" decoding="async">
+      <img class="mundo__poster" src="imagenes/sendero/poster-media-subida-1920.webp" srcset="imagenes/sendero/poster-media-subida-1280.webp 1280w, imagenes/sendero/poster-media-subida-1920.webp 1920w" sizes="max(100vw, 178vh)" alt="" loading="lazy" decoding="async">
+      <img class="mundo__poster" src="imagenes/sendero/poster-frente-al-tepuy-1920.webp" srcset="imagenes/sendero/poster-frente-al-tepuy-1280.webp 1280w, imagenes/sendero/poster-frente-al-tepuy-1920.webp 1920w" sizes="max(100vw, 178vh)" alt="" loading="lazy" decoding="async">
+      <img class="mundo__poster" src="imagenes/sendero/poster-cumbre-1920.webp" srcset="imagenes/sendero/poster-cumbre-1280.webp 1280w, imagenes/sendero/poster-cumbre-1920.webp 1920w" sizes="max(100vw, 178vh)" alt="" loading="lazy" decoding="async">
+      <video class="mundo__clip" data-clip="tramo-1" muted playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1"></video>
+      <video class="mundo__clip" data-clip="tramo-2" muted playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1"></video>
+      <video class="mundo__clip" data-clip="tramo-3" muted playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1"></video>
+      <video class="mundo__clip mundo__clip--bucle" data-clip="inicio-bucle" muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback tabindex="-1"></video>
+    </div>
+  </div>
+  <main id="top">
+    <section class="valle" id="valle" aria-labelledby="valle-titulo">
+        <div class="valle__texto">
+          <p class="valle__presentacion"><span class="valle__saludo"><span data-locale="en" lang="en">Hey, I’m Francis Daniella 👋</span><span data-locale="es" lang="es">Hola, soy Francis Daniella 👋</span></span><span class="valle__rol"><span data-locale="en" lang="en">Product Designer</span><span data-locale="es" lang="es">Diseñadora de producto</span></span></p>
+          <h1 id="valle-titulo"><span data-locale="en" lang="en">I turn complex ideas into clear product experiences.</span><span data-locale="es" lang="es">Convierto ideas complejas en experiencias de producto claras.</span></h1>
+          <p class="valle__descripcion"><span data-locale="en" lang="en">I design fintech products, creator platforms, and consumer apps. I use AI to move from brief to flows and screens faster when building apps from scratch. I also build design systems and collaborate with developers through implementation.</span><span data-locale="es" lang="es">Diseño productos fintech, plataformas para creadores y apps de consumo. Al crear una app desde cero, uso IA para pasar del brief a los flujos y las pantallas en menos tiempo. También creo sistemas de diseño y colaboro con desarrollo durante la implementación.</span></p>
+          <ul class="valle__datos">
+          <li><span data-locale="en" lang="en">6+ years</span><span data-locale="es" lang="es">6+ años</span></li>
+          <li><span data-locale="en" lang="en">Fintech &amp; DeFi</span><span data-locale="es" lang="es">Fintech y DeFi</span></li>
+          <li><span data-locale="en" lang="en">Design systems</span><span data-locale="es" lang="es">Sistemas de diseño</span></li>
+        </ul>
+          <a class="button-pair valle__boton" href="#proyectos"><span class="valle__boton-label"><span data-locale="en" lang="en">Explore my work</span><span data-locale="es" lang="es">Explora mi trabajo</span></span><b class="button-pair__icon" aria-hidden="true"><span class="action-icon action-icon--arrow-right" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></b></a>
+        </div>
+    </section>
+    <!-- Primer tramo: mientras la cámara avanza por el sendero, la frase se enciende sobre el cielo. -->
+    <div class="tramo tramo--1">
+      <p class="lema"><span data-locale="en" lang="en">Products for the complex and the everyday.</span><span data-locale="es" lang="es">Productos para lo complejo y lo cotidiano.</span></p>
+    </div>
+    <!-- Proyectos: un aro que gira con el scroll, como en la versión anterior de Dany. La
+         tarjeta que pasa al frente manda: su nombre aparece arriba, sobre el cielo. Mientras
+         gira, la cámara sigue avanzando por el sendero. Lo mueve js/secciones/aro.js. -->
+    <section class="paradas" id="proyectos" aria-labelledby="proyectos-titulo" data-aro>
+      <div class="aro__escenario">
+        <h2 class="sr-only" id="proyectos-titulo"><span data-locale="en" lang="en">Selected Work</span><span data-locale="es" lang="es">Proyectos seleccionados</span></h2>
+        <div class="aro__nombres">
+          <div class="aro__nombre" data-proyecto="0">
+            <p class="parada__cuenta" aria-hidden="true">1 / 4</p>
+            <h3 id="project-carbon-title">Carbon Terminal</h3>
+            <ul class="parada__etiquetas" aria-label="Expertise" data-label-es="Áreas de trabajo"><li><span data-locale="en" lang="en">DeFi</span><span data-locale="es" lang="es">DeFi</span></li><li><span data-locale="en" lang="en">Trading UX/UI</span><span data-locale="es" lang="es">UX/UI de trading</span></li><li><span data-locale="en" lang="en">Design system</span><span data-locale="es" lang="es">Sistema de diseño</span></li></ul>
+          </div>
+          <div class="aro__nombre" data-proyecto="1">
+            <p class="parada__cuenta" aria-hidden="true">2 / 4</p>
+            <h3 id="project-sozialens-title">Sozialens</h3>
+            <ul class="parada__etiquetas" aria-label="Expertise" data-label-es="Áreas de trabajo"><li><span data-locale="en" lang="en">SaaS</span><span data-locale="es" lang="es">SaaS</span></li><li><span data-locale="en" lang="en">User flows</span><span data-locale="es" lang="es">Flujos de usuario</span></li><li><span data-locale="en" lang="en">Design system</span><span data-locale="es" lang="es">Sistema de diseño</span></li></ul>
+          </div>
+          <div class="aro__nombre" data-proyecto="2">
+            <p class="parada__cuenta" aria-hidden="true">3 / 4</p>
+            <h3 id="project-portalfi-title">PortalFi</h3>
+            <ul class="parada__etiquetas" aria-label="Expertise" data-label-es="Áreas de trabajo"><li><span data-locale="en" lang="en">DeFi</span><span data-locale="es" lang="es">DeFi</span></li><li><span data-locale="en" lang="en">Prototyping</span><span data-locale="es" lang="es">Prototipado</span></li><li><span data-locale="en" lang="en">Design QA</span><span data-locale="es" lang="es">Design QA</span></li></ul>
+          </div>
+          <div class="aro__nombre" data-proyecto="3">
+            <p class="parada__cuenta" aria-hidden="true">4 / 4</p>
+            <h3 id="project-lode-title">Lode</h3>
+            <ul class="parada__etiquetas" aria-label="Expertise" data-label-es="Áreas de trabajo"><li><span data-locale="en" lang="en">Trading UX/UI</span><span data-locale="es" lang="es">UX/UI de trading</span></li><li><span data-locale="en" lang="en">User flows</span><span data-locale="es" lang="es">Flujos de usuario</span></li><li><span data-locale="en" lang="en">Components</span><span data-locale="es" lang="es">Componentes</span></li></ul>
+          </div>
+        </div>
+        <div class="aro__anillo">
+          <a class="work-card aro__tarjeta" data-proyecto="0" href="casos/carbon-terminal.html" aria-labelledby="project-carbon-title"><div class="project-preview project-preview--carbon"><img src="imagenes/carbon-selected-1440.jpg" srcset="imagenes/carbon-selected-768.jpg 768w, imagenes/carbon-selected-1440.jpg 1440w" sizes="(max-width: 700px) 62vw, 30vw" alt="" decoding="async"></div><span class="parada__abrir" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a>
+          <div class="work-card aro__tarjeta" data-proyecto="1"><div class="project-preview project-preview--sozialens"><img src="imagenes/sozialens-selected-1440.jpg" srcset="imagenes/sozialens-selected-768.jpg 768w, imagenes/sozialens-selected-1440.jpg 1440w" sizes="(max-width: 700px) 62vw, 30vw" alt="" decoding="async"></div></div>
+          <div class="work-card aro__tarjeta" data-proyecto="2"><div class="project-preview project-preview--portalfi"><img src="imagenes/portalfi-selected-1440.jpg" srcset="imagenes/portalfi-selected-768.jpg 768w, imagenes/portalfi-selected-1440.jpg 1440w" sizes="(max-width: 700px) 62vw, 30vw" alt="" decoding="async"></div></div>
+          <div class="work-card aro__tarjeta" data-proyecto="3"><div class="project-preview project-preview--lode"><img src="imagenes/lode-selected-1440.jpg" srcset="imagenes/lode-selected-768.jpg 768w, imagenes/lode-selected-1440.jpg 1440w" sizes="(max-width: 700px) 62vw, 30vw" alt="" decoding="async"></div></div>
+        </div>
+      </div>
+    </section>
+    <!-- Trayectoria: durante el vuelo hacia el tepuy. El panel de vidrio se queda fijo mientras la cámara avanza. -->
+    <section class="parada parada--vuelo" id="trayectoria" aria-labelledby="trayectoria-titulo">
+      <div class="parada__contenido vidrio">
+        <h2 id="trayectoria-titulo"><span data-locale="en" lang="en">My experience</span><span data-locale="es" lang="es">Mi trayectoria</span></h2>
+        <p><span data-locale="en" lang="en">I have over 6 years of experience designing digital products, from consumer apps to fintech and DeFi platforms. My work spans user flows, design systems in Figma, and reviewing implementation alongside developers.</span><span data-locale="es" lang="es">Tengo más de 6 años de experiencia diseñando productos digitales, desde apps de consumo hasta plataformas fintech y DeFi. Mi trabajo abarca los flujos de usuario, los sistemas de diseño en Figma y la revisión de la implementación junto a desarrollo.</span></p>
+        <ol class="trayecto">
+          <li><span class="trayecto__periodo">2023–2026</span><div><h3>Esthetiqo Studio</h3><p>Lead Product Designer &amp; UX/UI Systems</p></div></li>
+          <li><span class="trayecto__periodo">2021–2023</span><div><h3><span data-locale="en" lang="en">International projects</span><span data-locale="es" lang="es">Proyectos internacionales</span></h3><p>Product Designer</p></div></li>
+        </ol>
+      </div>
+    </section>
+    <!-- Sobre mí: durante la subida por la cascada. -->
+    <section class="parada parada--vuelo" id="sobre-mi" aria-labelledby="sobre-mi-titulo">
+      <div class="parada__contenido vidrio">
+        <p class="parada__ceja"><span data-locale="en" lang="en">About me</span><span data-locale="es" lang="es">Sobre mí</span></p>
+        <h2 id="sobre-mi-titulo"><span data-locale="en" lang="en">I’m drawn to what happens between screens.</span><span data-locale="es" lang="es">Me interesa lo que pasa entre una pantalla y otra.</span></h2>
+        <p><span data-locale="en" lang="en">I studied law and taught myself design. I started in visual design. When I moved into product design, I began paying attention to what people need to understand at each step and what helps them move forward.</span><span data-locale="es" lang="es">Estudié Derecho y me formé en diseño de manera autodidacta. Empecé en diseño visual. Cuando pasé a diseñar productos, empecé a fijarme en qué necesita entender una persona en cada paso y cómo ayudarla a avanzar.</span></p>
+        <p><span data-locale="en" lang="en">Outside of work, I enjoy spending time in nature and listening to music. And I love anything full of color.</span><span data-locale="es" lang="es">Fuera del trabajo, disfruto pasar tiempo en la naturaleza y escuchar música. Y me encanta todo lo que tenga mucho color.</span></p>
+      </div>
+    </section>
+    <section class="cumbre" id="cumbre" aria-labelledby="cumbre-titulo">
+      <div class="cumbre__marco">
+        <img class="cumbre__imagen" src="imagenes/sendero/cumbre-1536.webp" srcset="imagenes/sendero/cumbre-1536.webp 1536w, imagenes/sendero/cumbre-2400.webp 2400w" sizes="max(100vw, 150vh)" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <div class="cumbre__contenido contact">
+        <p class="cumbre__estado"><i></i> <span data-locale="en" lang="en">OPEN TO WORK</span><span data-locale="es" lang="es">DISPONIBLE PARA TRABAJAR</span></p><div class="contact-row"><h2 id="cumbre-titulo"><span data-locale="en" lang="en">Let’s Elevate incredible work together.</span><span data-locale="es" lang="es">Hagamos un gran trabajo juntos.</span></h2><div><a href="mailto:cova.francis15@gmail.com"><span data-locale="en" lang="en">Start a project</span><span data-locale="es" lang="es">Iniciar un proyecto</span><span class="action-icon action-icon--mail" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span></a><a href="mailto:cova.francis15@gmail.com"><span data-locale="en" lang="en">Email me</span><span data-locale="es" lang="es">Escríbeme</span><span class="action-icon action-icon--mail" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span></a></div></div>
+        <a class="small-button cumbre__linkedin" href="https://www.linkedin.com/in/danycovadesign/" target="_blank" rel="noreferrer"><span data-locale="en" lang="en">View LinkedIn profile </span><span data-locale="es" lang="es">Ver perfil en LinkedIn </span><span class="action-icon action-icon--arrow-up-right" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a>
+      </div>
+      </div>
+    </section>
+  </main>
+  <footer><a class="wordmark" href="#top">francis <span aria-hidden="true">★</span> daniella</a><small><span data-locale="en" lang="en">© 2026 Francis Cova — Designed with care, crafted to last.</span><span data-locale="es" lang="es">© 2026 Francis Cova — Diseñado con cuidado para perdurar.</span></small><div class="social"><a href="https://www.linkedin.com/in/danycovadesign" aria-label="LinkedIn"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 10v7m4 0v-7m0 3c0-4 6-4 6 0v4"/><path d="M7 7h.01"/></svg></a><a href="#cumbre" aria-label="Contact" data-label-es="Contacto"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a><a href="#top" aria-label="Back to top" data-label-es="Volver arriba"><span class="action-icon action-icon--arrow-up" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20V4m-6 6 6-6 6 6"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></span></a></div></footer>
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script type="module" src="js/main.js?v=sendero-8"></script>
+</body>
+</html>
