@@ -1,6 +1,21 @@
-# Actualización · 3 de noviembre de 2026
+# Actualización · 27 de noviembre de 2026
 
-## Estructura de información con el sistema actual
+## La onda: el portfolio pasa al tema de música (rama `portfolio-musica`)
+
+La dirección ya no es la naturaleza sino la música. El diseño está en [estrategia/diseno-musica-2026-11-27.md](estrategia/diseno-musica-2026-11-27.md) y el avance por historias en [estrategia/historias/](estrategia/historias/README.md).
+
+**Hecho (historia M1)** en `web/propuesta-2026/`:
+- La onda de vidrio lavanda dejó de ser solo del inicio: es un fondo fijo para toda la portada (`onda.js`, que reemplaza a `hero-wave.js`).
+- Entre el inicio y el aro de proyectos hay un crescendo: el inicio se queda quieto, la onda crece hasta cubrir la pantalla y al bajar deja ver el aro.
+- En el aro, la onda marca un pulso cada vez que un proyecto pasa por el centro. El giro no cambió.
+- Se quitaron la mariposa y el destello que aparecían al cargar.
+- Sin JavaScript o con «reducir movimiento» la portada queda como antes: imagen fija en el inicio.
+
+**Cómo verlo:** abrir `web/propuesta-2026/index.html` en el navegador y bajar despacio. Los números que se afinan a ojo (cuánto sube, cuánto se oscurece, la fuerza del pulso) están con nombre al inicio de `onda.js`.
+
+**Pendiente:** M2 (el resto del recorrido, con los otros dos crescendos y el color coral) y M3 (móvil, teclado y fluidez).
+
+## 3 de noviembre de 2026 · Estructura de información con el sistema actual
 
 Se completó [el prototipo Brass / Noir](web/prototipo-portfolio/index.html) con seis bloques: inicio, proyectos, apps con apoyo de IA, perfil y trayectoria, herramientas y contacto. Los tres proyectos abren su caso, la trayectoria se despliega y el correo se puede copiar. El selector visual conserva el caso abierto. Se mantienen los textos y aportaciones confirmados; no se añadieron capturas, métricas ni lanzamientos inventados.
 

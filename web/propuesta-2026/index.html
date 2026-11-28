@@ -7,10 +7,11 @@
   <meta name="theme-color" content="#ffffff">
   <title>Francis Daniella — Product Designer</title>
   <link rel="preload" href="design-system/fonts/anek-bangla-400.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="style.css?v=papel-blanco">
+  <link rel="stylesheet" href="style.css?v=onda-2">
   <link rel="stylesheet" href="design-system/components.css?v=d07b73c4">
 </head>
 <body>
+  <div class="onda" aria-hidden="true"><canvas class="onda__lienzo" data-image="assets/vidrio-lavanda.jpg"></canvas></div>
   <header class="topbar">
     <a class="wordmark" href="#top">francis <span aria-hidden="true">★</span> daniella</a>
     <div class="header-controls">
@@ -23,20 +24,22 @@
     </div>
   </header>
   <main id="top">
+    <div class="escena-inicio" data-escena="inicio">
     <section class="hero hero--editorial" aria-labelledby="hero-title">
-      <div class="hero-art" aria-hidden="true">
-        <canvas class="hero-wave" data-image="assets/vidrio-lavanda.jpg"></canvas>
-        <span class="hero-glint"></span>
-        <span class="hero-flight"><i class="hero-butterfly"></i></span>
-      </div>
+      <div class="hero-art" aria-hidden="true"></div>
       <div class="hero-copy">
-        <p class="hero-greeting"><span data-locale="en" lang="en">Hey, I’m Francis Daniella 👋</span><span data-locale="es" lang="es">Hola, soy Francis Daniella 👋</span></p>
-        <p class="hero-specialty"><span data-locale="en" lang="en">Product Designer</span><span data-locale="es" lang="es">Diseñadora de producto</span></p>
-        <h1 id="hero-title"><span data-locale="en" lang="en">I turn complex ideas into clear product experiences.</span><span data-locale="es" lang="es">Convierto ideas complejas en experiencias de producto claras.</span></h1>
-        <p class="hero-description"><span data-locale="en" lang="en">I design fintech products, creator platforms, and consumer apps. I use AI to move from brief to flows and screens faster when building apps from scratch. I also build design systems and collaborate with developers through implementation.</span><span data-locale="es" lang="es">Diseño productos fintech, plataformas para creadores y apps de consumo. Al crear una app desde cero, uso IA para pasar del brief a los flujos y las pantallas en menos tiempo. También creo sistemas de diseño y colaboro con desarrollo durante la implementación.</span></p>
-        <a class="button-pair hero-cta" href="#work"><span class="hero-cta-label"><span data-locale="en" lang="en">Explore my work</span><span data-locale="es" lang="es">Explora mi trabajo</span></span><b class="button-pair__icon" aria-hidden="true"><span class="action-icon action-icon--arrow-right" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></b></a>
+        <div class="hero-intro">
+          <p class="hero-greeting"><span data-locale="en" lang="en">Hey, I’m Francis Daniella 👋</span><span data-locale="es" lang="es">Hola, soy Francis Daniella 👋</span></p>
+          <p class="hero-specialty"><span data-locale="en" lang="en">Product Designer</span><span data-locale="es" lang="es">Diseñadora de producto</span></p>
+          <h1 id="hero-title"><span data-locale="en" lang="en">I turn complex ideas into clear product experiences.</span><span data-locale="es" lang="es">Convierto ideas complejas en experiencias de producto claras.</span></h1>
+        </div>
+        <div class="hero-summary">
+          <p class="hero-description"><span data-locale="en" lang="en">I design fintech products, creator platforms, and consumer apps. I use AI to move from brief to flows and screens faster when building apps from scratch. I also build design systems and collaborate with developers through implementation.</span><span data-locale="es" lang="es">Diseño productos fintech, plataformas para creadores y apps de consumo. Al crear una app desde cero, uso IA para pasar del brief a los flujos y las pantallas en menos tiempo. También creo sistemas de diseño y colaboro con desarrollo durante la implementación.</span></p>
+          <a class="button-pair hero-cta" href="#work"><span class="hero-cta-label"><span data-locale="en" lang="en">Explore my work</span><span data-locale="es" lang="es">Explora mi trabajo</span></span><b class="button-pair__icon" aria-hidden="true"><span class="action-icon action-icon--arrow-right" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></b></a>
+        </div>
       </div>
     </section>
+    </div>
     <section class="feature" aria-labelledby="feature-title" data-orbit>
       <div class="feature__stage">
         <div class="feature__message">
@@ -110,7 +113,7 @@
     <section class="contact section" id="contact"><p><i></i> <span data-locale="en" lang="en">OPEN TO WORK</span><span data-locale="es" lang="es">DISPONIBLE PARA TRABAJAR</span></p><div class="contact-row"><h2><span data-locale="en" lang="en">Let’s Elevate incredible work together.</span><span data-locale="es" lang="es">Hagamos un gran trabajo juntos.</span></h2><div><a href="mailto:cova.francis15@gmail.com"><span data-locale="en" lang="en">Start a project</span><span data-locale="es" lang="es">Iniciar un proyecto</span><span class="action-icon action-icon--mail" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span></a><a href="mailto:cova.francis15@gmail.com"><span data-locale="en" lang="en">Email me</span><span data-locale="es" lang="es">Escríbeme</span><span class="action-icon action-icon--mail" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span></a></div></div></section>
   </main>
   <footer><a class="wordmark" href="#top">francis <span aria-hidden="true">★</span> daniella</a><small><span data-locale="en" lang="en">© 2026 Francis Cova — Designed with care, crafted to last.</span><span data-locale="es" lang="es">© 2026 Francis Cova — Diseñado con cuidado para perdurar.</span></small><div class="social"><a href="https://www.linkedin.com/in/danycovadesign" aria-label="LinkedIn"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 10v7m4 0v-7m0 3c0-4 6-4 6 0v4"/><path d="M7 7h.01"/></svg></a><a href="#contact" aria-label="Contact" data-label-es="Contacto"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a><a href="#top" aria-label="Back to top" data-label-es="Volver arriba"><span class="action-icon action-icon--arrow-up" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20V4m-6 6 6-6 6 6"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></span></a></div></footer>
-  <script src="main.js?v=7dbcfa49"></script>
-  <script src="hero-wave.js?v=onda-lavanda-1"></script>
+  <script src="main.js?v=onda-2"></script>
+  <script src="onda.js?v=onda-2"></script>
 </body>
 </html>

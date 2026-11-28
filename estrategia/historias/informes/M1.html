@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informe de cierre · M1 · La onda de fondo y el primer crescendo</title>
+<style>
+  :root { --tinta: #1c1c1c; --suave: #5c5c5c; --linea: #dedede; --papel: #ffffff; --fondo: #f6f6f4; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--tinta); font: 16px/1.55 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width: 1080px; margin: 0 auto; padding: 40px 24px 80px; }
+  h1 { font-size: 28px; line-height: 1.2; margin: 0 0 6px; text-wrap: balance; }
+  h2 { font-size: 20px; margin: 40px 0 12px; }
+  h3 { font-size: 16px; margin: 20px 0 6px; }
+  p { margin: 0 0 12px; }
+  .meta { color: var(--suave); font-size: 14px; margin-bottom: 24px; }
+  .veredicto { border-radius: 12px; padding: 18px 22px; font-size: 18px; font-weight: 600; }
+  .veredicto small { display: block; font-size: 14px; font-weight: 400; margin-top: 4px; }
+  .veredicto--verde { background: #e3f3e7; color: #14532d; }
+  .veredicto--amarillo { background: #fdf1cf; color: #5a4300; }
+  .bloque { background: var(--papel); border: 1px solid var(--linea); border-radius: 12px; padding: 18px 22px; margin-top: 16px; }
+  ul, ol { margin: 0 0 12px; padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  .ver { color: var(--suave); }
+  table { width: 100%; border-collapse: collapse; background: var(--papel); border: 1px solid var(--linea); border-radius: 12px; overflow: hidden; font-size: 15px; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--linea); }
+  tr:last-child td { border-bottom: 0; }
+  th { font-size: 13px; color: var(--suave); font-weight: 600; }
+  td:first-child { white-space: nowrap; font-weight: 600; }
+  .etiqueta { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; font-size: 13px; font-weight: 600; padding: 3px 10px; border: 1px solid var(--linea); border-radius: 999px; background: var(--papel); }
+  .etiqueta::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #8a8a8a; }
+  .etiqueta--cumple::before { background: #1b7a3a; }
+  .etiqueta--no::before { background: #c62828; }
+  figure { margin: 12px 0 0; }
+  figure img { display: block; width: 100%; height: auto; border: 1px solid var(--linea); border-radius: 8px; background: var(--papel); }
+  figcaption { font-size: 14px; color: var(--suave); margin-top: 6px; }
+  details { background: var(--papel); border: 1px solid var(--linea); border-radius: 12px; padding: 14px 22px; margin-top: 40px; font-size: 14px; }
+  summary { cursor: pointer; font-weight: 600; font-size: 16px; }
+  code { font: 13px/1.5 ui-monospace, Menlo, monospace; background: #efefec; padding: 1px 5px; border-radius: 4px; }
+  ::selection { background: #d9ccfb; }
+  a { color: inherit; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--tinta); outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Informe de cierre · M1 · La onda de fondo y el primer crescendo</h1>
+  <p class="meta">Portfolio de Dany · rama <code>portfolio-musica</code> · entorno: solo local · 27 de noviembre de 2026</p>
+
+  <div class="veredicto veredicto--verde">Veredicto: 7 de 7 cumplen. Listo para aprobar<small>Verificado en local, en Ego Lite a 1440 × 900, por un verificador aparte que no vio el código. Dos rondas: la segunda, después de corregir lo que encontró la primera.</small></div>
+
+  <h2>Lo que tienes que mirar</h2>
+  <div class="bloque">
+    <h3>Bloqueantes</h3>
+    <p>Ninguno.</p>
+    <h3>A mejorar</h3>
+    <ul>
+      <li><strong>La fluidez real no está medida.</strong> En Ego la pestaña corre en segundo plano y no sirve para medirla. Bájala en tu laptop y dime si el crescendo se siente suave. Es criterio de M3.</li>
+      <li><strong>El logo y el menú se van con el scroll mientras el titular se queda quieto.</strong> Es consecuencia de dejar fijo el inicio. Míralo: si molesta, lo apago junto con el titular.</li>
+      <li><strong>Después del aro la onda queda casi invisible</strong> (10 %). Es a propósito, para no bajar el contraste del texto, hasta que M2 le dé su lugar en cada sección.</li>
+    </ul>
+    <h3>Aparte</h3>
+    <ul>
+      <li>En móvil funciona, pero su pulido es de M3.</li>
+      <li>Quedó en <code>style.css</code> algo de CSS viejo del prado que ya no se usa (<code>meadow-breeze</code> y la imagen <code>valle-escritorio.jpg</code> en la regla base del inicio). No lo toqué porque no se ve; se puede limpiar en M3.</li>
+      <li>Receta de prueba nueva: «portada con la onda» (borrador).</li>
+    </ul>
+  </div>
+
+  <h2>Pruébalo tú</h2>
+  <div class="bloque">
+    <ol>
+      <li>Abre en Ego el archivo <code>web/propuesta-2026/index.html</code> (arrástralo a una pestaña). <span class="ver">→ Deberías ver: el inicio como siempre, con la onda lavanda moviéndose y sin mariposa.</span></li>
+      <li>Baja despacio con el trackpad. <span class="ver">→ Deberías ver: el titular se queda quieto y se apaga mientras la onda crece hasta cubrir la pantalla de violeta.</span></li>
+      <li>Sigue bajando. <span class="ver">→ Deberías ver: la onda baja, aparece la frase «Productos para lo complejo y lo cotidiano.» y entran las tarjetas.</span></li>
+      <li>Sigue girando el aro. <span class="ver">→ Deberías ver: cada vez que una tarjeta queda al centro, el color se intensifica detrás de ella y luego se calma.</span></li>
+      <li>Sube de golpe hasta arriba. <span class="ver">→ Deberías ver: todo vuelve a estar como al cargar.</span></li>
+      <li>Arriba, haz clic en «Explora mi trabajo». <span class="ver">→ Deberías ver: Proyectos seleccionados con la pantalla limpia.</span></li>
+    </ol>
+  </div>
+
+  <h2>Criterio por criterio</h2>
+  <table>
+    <thead><tr><th>N.º</th><th>Criterio</th><th>Resultado</th><th>Qué se vio</th></tr></thead>
+    <tbody>
+      <tr><td>M1-1</td><td>Al cargar la portada en 1440 × 900, la onda lavanda se ve en el inicio con la misma imagen y el mismo movimiento que hoy, y el texto del inicio se lee completo.</td><td><span class="etiqueta etiqueta--cumple">Cumple</span></td><td>Dos capturas separadas 1,5 s cambian solo en la onda; el texto es idéntico y se lee completo.</td></tr>
+      <tr><td>M1-2</td><td>Al bajar, la onda sigue visible detrás del contenido: no hay corte ni franja blanca entre el inicio y el aro de proyectos.</td><td><span class="etiqueta etiqueta--cumple">Cumple</span></td><td>Barrido de 0 a 1100 px en pasos de 110: ninguna franja blanca ni corte.</td></tr>
+      <tr><td>M1-3</td><td>Entre el inicio y el aro hay un crescendo: la onda crece hasta cubrir toda la pantalla y, al seguir bajando, deja ver el aro. Al subir ocurre al revés.</td><td><span class="etiqueta etiqueta--cumple">Cumple</span></td><td>Crece, cubre toda la pantalla y baja hasta dejar ver el aro. Al subir, los mismos estados en orden inverso.</td></tr>
+      <tr><td>M1-4</td><td>En el aro, cada vez que una tarjeta pasa por el centro la onda marca un pulso visible detrás de ella. El aro gira igual que hoy.</td><td><span class="etiqueta etiqueta--cumple">Cumple</span></td><td>Color claramente más intenso con la tarjeta al centro que entre tarjetas. Las tarjetas ocupan la misma posición y tamaño que en la versión anterior en 7 puntos medidos.</td></tr>
+      <tr><td>M1-5</td><td>El enlace «Proyectos» del menú y el botón «Explora mi trabajo» llevan a Proyectos seleccionados y la pantalla queda limpia, sin la onda cubriéndola.</td><td><span class="etiqueta etiqueta--cumple">Cumple</span></td><td>Los dos, probados por separado desde arriba, dejan Proyectos seleccionados arriba y la onda casi invisible.</td></tr>
+      <tr><td>M1-6</td><td>Al cargar ya no aparecen la mariposa ni el destello.</td><td><span class="etiqueta etiqueta--cumple">Cumple</span></td><td>Capturas a 1,2 s, 2,5 s, 4 s y 6 s: no aparecen.</td></tr>
+      <tr><td>M1-7</td><td>Con «reducir movimiento» la onda es una imagen fija, no hay crescendo y todo el contenido se lee.</td><td><span class="etiqueta etiqueta--cumple">Cumple</span></td><td>Dos capturas del inicio sin diferencia de píxeles, sin crescendo, aro en lista y todo legible hasta Proyectos.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>M1-1 y M1-6 · El inicio se ve igual, sin mariposa</h2>
+  <figure><img src="M1/01-inicio.jpg" alt="Inicio antes y ahora: la mariposa que cruzaba al cargar ya no aparece"><figcaption>Misma imagen de vidrio y mismo encuadre. La onda se sigue moviendo.</figcaption></figure>
+
+  <h2>M1-2 · Sin corte entre el inicio y el aro</h2>
+  <figure><img src="M1/02-sin-corte.jpg" alt="Antes el inicio se cortaba en blanco; ahora la onda continúa"><figcaption>El titular ya no se va con el scroll: se queda en su sitio y se apaga mientras la onda sube.</figcaption></figure>
+
+  <h2>M1-3 · El crescendo</h2>
+  <figure><img src="M1/03-crescendo.jpg" alt="Tres momentos del crescendo: cubre la pantalla, baja y queda detrás del aro"><figcaption>Para cubrir, la imagen se estira solo en vertical: las costillas del vidrio no se deforman. Al subir con el scroll ocurre al revés.</figcaption></figure>
+
+  <h2>M1-4 · El pulso del aro</h2>
+  <figure><img src="M1/04-pulso.jpg" alt="El aro antes sobre blanco; ahora con pulso cuando una tarjeta está al centro y en calma entre dos tarjetas"><figcaption>El giro del aro no cambió: mismas posiciones y tamaños que antes.</figcaption></figure>
+
+  <h2>M1-5 · Los enlaces a Proyectos</h2>
+  <figure><img src="M1/05-enlaces.jpg" alt="Proyectos seleccionados tras usar el botón del inicio"><figcaption>El scroll pasa por el crescendo y termina con la onda casi invisible.</figcaption></figure>
+
+  <h2>M1-7 · Con «reducir movimiento»</h2>
+  <figure><img src="M1/07-reducir-movimiento.jpg" alt="Con reducir movimiento el inicio muestra la imagen fija y el aro pasa a lista"><figcaption>Es el mismo comportamiento que había antes para esta preferencia.</figcaption></figure>
+
+  <h2>Aparte · Móvil</h2>
+  <figure><img src="M1/08-movil.jpg" alt="Móvil antes y ahora, crescendo y aro"><figcaption>Funciona en 390 × 844, pero el pulido de móvil es de M3.</figcaption></figure>
+
+  <h2>Decisiones que tomé</h2>
+  <div class="bloque">
+    <ul>
+      <li><strong>Colores.</strong> Dijiste «hazlo» sin pedir un tercer color, así que sigo con las dos imágenes que ya existen. M1 usa solo lavanda; el coral entra en M2.</li>
+      <li><strong>El inicio se queda fijo</strong> durante una pantalla de scroll mientras sube la onda. Si la ventana es más baja que el inicio, no se fija y el crescendo ocurre con scroll normal.</li>
+      <li><strong>La onda baja un poco antes de que aparezca la frase del aro,</strong> para que la frase nunca quede sobre el color intenso. Lo ajusté después de que el verificador la viera casi ilegible por un instante.</li>
+      <li><strong>El inicio, ya apagado, no recibe foco de teclado.</strong> Lo señaló el revisor de código: antes se podía llegar con Tab a un botón invisible.</li>
+      <li><strong>Intensidad de la onda:</strong> completa en el inicio, 72 % detrás del aro y 10 % en el resto de la página, para que el texto gris conserve su contraste (4,6 a 1) hasta que M2 la coreografíe.</li>
+      <li><strong>«Sigue bajando para explorar»</strong> ahora aparece junto con la frase del aro (antes se veía encima del color) y en un gris más oscuro.</li>
+      <li><strong>Sin librerías nuevas.</strong> Todo con el JavaScript propio de la página, como el aro. No hizo falta GSAP.</li>
+      <li><strong>En móvil</strong> el borde de arriba del vidrio se desvanece en lugar de cortarse.</li>
+    </ul>
+  </div>
+
+  <details>
+    <summary>Detalle técnico (para el agente)</summary>
+    <h3>Archivos</h3>
+    <ul>
+      <li><code>web/propuesta-2026/onda.js</code> (nuevo, reemplaza a <code>hero-wave.js</code>, borrado): capa fija, partitura según el scroll, pintado por tiras, pulso.</li>
+      <li><code>web/propuesta-2026/index.html</code>: capa <code>.onda</code>, envoltorio <code>.escena-inicio</code>, sin mariposa ni destello, scripts.</li>
+      <li><code>web/propuesta-2026/style.css</code>: bloque «La onda» al final; fuera las reglas de <code>.hero-wave</code>, mariposa y destello.</li>
+      <li><code>web/propuesta-2026/main.js</code>: el aro publica <code>window.portfolioOrbit = { journey, count, redraw }</code>. Los números del giro no cambiaron.</li>
+      <li>Documentos: diseño, historia, plan, este informe y <code>ACTUALIZACION.md</code>.</li>
+    </ul>
+    <h3>Cómo funciona</h3>
+    <ul>
+      <li>Sin JavaScript o con «reducir movimiento» no se agrega <code>onda-activa</code> a <code>&lt;html&gt;</code> y la portada queda como antes.</li>
+      <li>Cubrir = estirar la imagen solo en vertical alrededor de la franja de color (<code>ESTIRAR</code>), acercar en horizontal (<code>ACERCAR</code>, solo en horizontal apaisado) y multiplicar el lienzo sobre sí mismo (<code>OSCURECER</code>).</li>
+      <li>El inicio queda <code>position: sticky</code> dentro de <code>.escena-inicio</code> (alto 200svh) y el aro se monta con <code>margin-top: -100svh</code>: el alto total de la página no cambia (6383 px a 1440 × 900, igual que antes).</li>
+      <li>Constantes afinables, con nombre, al inicio de <code>onda.js</code>: <code>TRAMO_SUBIDA</code> 0.78, <code>BAJA_ANTES</code> 0.1, <code>BAJA_DESPUES</code> 0.07, <code>ESTIRAR</code> 2.7, <code>ACERCAR</code> 0.4, <code>FOCO_X</code> 0.8, <code>FOCO_Y</code> 0.56, <code>OSCURECER</code> 0.92, <code>OPACIDAD_ARO</code> 0.72, <code>OPACIDAD_RESTO</code> 0.1, <code>PULSO_*</code>.</li>
+    </ul>
+    <h3>Verificación</h3>
+    <ul>
+      <li>Verificador: subagente Sonnet sin acceso al código, con la receta <code>~/.claude/desarrollo/recetas/dany-portafolio/portada-onda.md</code>. Ronda 1: 7 de 7, con duda sobre «gira igual». Ronda 2 (tras las correcciones): 7 de 7.</li>
+      <li>«Gira igual»: comparación contra una copia de <code>HEAD</code> (<code>git archive</code>). Mías: <code>transform</code>, opacidad y <code>z-index</code> de las 5 tarjetas idénticos en 8 posiciones (950 a 1930). Del verificador: <code>getBoundingClientRect</code> idéntico en 7 posiciones.</li>
+      <li>Pulso a 1440 × 900: tarjeta al centro en scrollY 1249, 1359, 1469, 1580 y 1690. Mis capturas a ese tamaño muestran el pulso en 1469 y la calma en 1414. El verificador midió saturación 53–57 con tarjeta al centro contra 16–32 entre tarjetas, pero en 1304, 1414, 1524 y 1635: esos puntos son los que corresponden a una ventana de 1710 × 939, el tamaño al que Ego le restablecía la ventana tras recargar (deducción mía a partir de las cifras; él confirmó a ojo que el pulso coincide con la tarjeta centrada).</li>
+      <li>Enlaces: <code>scrollY</code> 2883 y <code>#work</code> en <code>top</code> 0 con los dos; opacidad del lienzo 0.1.</li>
+      <li>Teclado: logo → Proyectos → Sobre mí → EN/ES → «Explora mi trabajo» → Carbon Terminal. Con el inicio cubierto, <code>.hero</code> tiene <code>visibility: hidden</code>.</li>
+      <li>Estabilidad: 3 recargas, <code>#work</code> en 2883 y alto 6383 en las tres.</li>
+      <li>Fluidez: no medible en Ego (<code>requestAnimationFrame</code> a 1/s en reposo y a 30/s con scroll programado, con onda y sin ella). Sin tareas largas (&gt;50 ms) durante el crescendo.</li>
+      <li>Capturas crudas del verificador: carpeta temporal de la sesión (<code>scratchpad/m1/verif/</code>), no versionadas.</li>
+    </ul>
+    <h3>Revisión del código (subagente Sonnet, solo lectura)</h3>
+    <ul>
+      <li>Sin hallazgos de ejecución, de maquetación ni en las otras páginas que cargan <code>style.css</code> y <code>main.js</code>.</li>
+      <li>Cinco casos borde, todos corregidos: foco en el inicio oculto; <code>is-fija</code> sin recalcular al cambiar el alto del inicio; salto de contenido y aro sin redibujar al activarse la onda; «reducir movimiento» apagado en vivo; primer cuadro con la pestaña en segundo plano.</li>
+    </ul>
+    <h3>Entrega</h3>
+    <p>Commit local en <code>portfolio-musica</code>. Sin push ni PR.</p>
+  </details>
+</main>
+</body>
+</html>
