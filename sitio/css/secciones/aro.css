@@ -1,0 +1,83 @@
+/* Aro de proyectos (ver js/secciones/aro.js).
+   Por defecto (sin JavaScript o con «reducir movimiento») es una lista: cada proyecto con
+   su nombre, sus áreas y su imagen, dentro de un panel de vidrio.
+   Con movimiento, aro.js añade .aro--vivo: la sección se alarga, el escenario se queda fijo
+   una pantalla y las tarjetas giran; arriba, sobre el cielo, se lee el proyecto del frente. */
+
+.paradas { position: relative; padding: 40px var(--page-gutter); color: var(--text-heading); }
+.aro__escenario {
+  display: grid;
+  gap: 28px;
+  max-width: 560px;
+  padding: 28px;
+  background: color-mix(in oklab, var(--paper) 48%, transparent);
+  -webkit-backdrop-filter: blur(22px) saturate(1.2);
+  backdrop-filter: blur(22px) saturate(1.2);
+  border: 1px solid rgb(255 255 255 / .55);
+  border-radius: 24px;
+}
+.aro__nombres, .aro__anillo { display: contents; }
+.aro__nombre h3 { font-size: clamp(30px, 3.2vw, 44px); line-height: 1.02; letter-spacing: -.035em; }
+.aro__tarjeta { position: relative; display: block; border-radius: 18px; text-decoration: none; }
+/* En lista, cada imagen va justo debajo de su nombre. */
+.aro__nombre[data-proyecto="0"] { order: 1; } .aro__tarjeta[data-proyecto="0"] { order: 2; }
+.aro__nombre[data-proyecto="1"] { order: 3; } .aro__tarjeta[data-proyecto="1"] { order: 4; }
+.aro__nombre[data-proyecto="2"] { order: 5; } .aro__tarjeta[data-proyecto="2"] { order: 6; }
+.aro__nombre[data-proyecto="3"] { order: 7; } .aro__tarjeta[data-proyecto="3"] { order: 8; }
+a.aro__tarjeta:focus-visible { outline: 2px solid var(--control-focus); outline-offset: 4px; }
+
+/* Con movimiento */
+.aro--vivo { height: 420svh; padding: 0; }
+.aro--vivo .aro__escenario {
+  position: sticky;
+  top: 0;
+  display: block;
+  max-width: none;
+  height: 100svh;
+  min-height: 560px;
+  padding: 0;
+  overflow: hidden;
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: 0;
+  border-radius: 0;
+}
+.aro--vivo .aro__nombres { display: block; }
+.aro--vivo .aro__nombre {
+  position: absolute;
+  top: clamp(96px, 13svh, 140px);
+  left: 0;
+  width: 100%;
+  padding-inline: var(--page-gutter);
+  text-align: center;
+  opacity: 0;
+  translate: 0 14px;
+  transition: opacity .35s var(--ease-control), translate .5s var(--ease-control);
+}
+.aro--vivo .aro__nombre.is-activa { opacity: 1; translate: 0 0; transition-delay: .12s; }
+.aro--vivo .aro__nombre h3 { font-size: clamp(40px, 6.2vw, 92px); line-height: 1; letter-spacing: -.04em; }
+.aro--vivo .parada__etiquetas { justify-content: center; }
+/* El anillo ocupa la mitad de abajo; sus bordes se desvanecen para que las tarjetas entren y salgan suave. */
+.aro--vivo .aro__anillo {
+  display: block;
+  position: absolute;
+  inset: 34% 4% 2%;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%);
+}
+.aro--vivo .aro__tarjeta {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(34vw, 560px);
+  box-shadow: var(--shadow-card);
+  will-change: transform, opacity;
+}
+@media (max-width: 700px) {
+  .aro--vivo { height: 380svh; }
+  .aro--vivo .aro__nombre { top: 104px; }
+  .aro--vivo .aro__nombre h3 { font-size: clamp(36px, 11vw, 48px); }
+  .aro--vivo .aro__anillo { inset: 36% 0 6%; }
+  .aro--vivo .aro__tarjeta { width: 66vw; }
+}

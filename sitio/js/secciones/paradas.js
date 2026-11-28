@@ -1,46 +1,11 @@
-import { conMovimiento } from '../movimiento.js';
-
-// Proyectos. La imagen de cada parada sube y se descubre de abajo hacia arriba una sola
-// vez, al entrar en pantalla. Después se desliza apenas dentro de su marco al pasar.
-conMovimiento(() => {
-  const tarjetas = gsap.utils.toArray('.work-card');
-  if (!tarjetas.length) return;
-
-  tarjetas.forEach((tarjeta) => {
-    const marco = tarjeta.querySelector('.project-preview');
-    const imagen = marco.querySelector('img');
-    gsap.set(marco, { clipPath: 'inset(100% 0% 0% 0% round 18px)' });
-    gsap.set(imagen, { scale: 1.3 });
-    gsap.set(tarjeta, { autoAlpha: 0, y: 46 });
-
-    // Paralaje interior: necesita que la imagen sobre un poco (escala 1,1 en reposo).
-    gsap.fromTo(imagen, { yPercent: -4 }, {
-      yPercent: 4,
-      ease: 'none',
-      scrollTrigger: { trigger: tarjeta, start: 'top bottom', end: 'bottom top', scrub: true },
-    });
-  });
-
-  ScrollTrigger.batch(tarjetas, {
-    once: true,
-    start: 'top 82%',
-    onEnter: (lote) => {
-      lote.forEach((tarjeta, indice) => {
-        const marco = tarjeta.querySelector('.project-preview');
-        const espera = indice * 0.14;
-        gsap.to(marco, { clipPath: 'inset(0% 0% 0% 0% round 18px)', duration: 1.25, ease: 'expo.out', delay: espera + 0.12 });
-        gsap.to(marco.querySelector('img'), { scale: 1.1, duration: 1.7, ease: 'expo.out', delay: espera });
-        gsap.to(tarjeta, { autoAlpha: 1, y: 0, duration: 1.1, ease: 'expo.out', delay: espera });
-      });
-    },
-  });
-});
+// El giro de los proyectos está en aro.js. Aquí queda solo el viaje de la imagen y el nombre
+// del proyecto hasta la página de su caso.
 
 // Transición compartida: la imagen y el nombre de la tarjeta viajan al caso (y vuelven).
 const CLAVE = 'sendero:caso';
 const nombrar = (tarjeta, activo) => {
   const imagen = tarjeta.querySelector('img');
-  const titulo = tarjeta.closest('.parada')?.querySelector('h3');
+  const titulo = document.querySelector(`.aro__nombre[data-proyecto="${tarjeta.dataset.proyecto}"] h3`);
   if (imagen) imagen.style.viewTransitionName = activo ? 'caso-imagen' : '';
   if (titulo) titulo.style.viewTransitionName = activo ? 'caso-titulo' : '';
 };

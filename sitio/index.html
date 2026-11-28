@@ -18,13 +18,14 @@
       }
     })(document.documentElement);
   </script>
-  <link rel="stylesheet" href="css/base.css?v=sendero-7">
-  <link rel="stylesheet" href="css/componentes.css?v=sendero-7">
-  <link rel="stylesheet" href="css/secciones/mundo.css?v=sendero-7">
-  <link rel="stylesheet" href="css/secciones/valle.css?v=sendero-7">
-  <link rel="stylesheet" href="css/secciones/mapa.css?v=sendero-7">
-  <link rel="stylesheet" href="css/secciones/paradas.css?v=sendero-7">
-  <link rel="stylesheet" href="css/secciones/cumbre.css?v=sendero-7">
+  <link rel="stylesheet" href="css/base.css?v=sendero-8">
+  <link rel="stylesheet" href="css/componentes.css?v=sendero-8">
+  <link rel="stylesheet" href="css/secciones/mundo.css?v=sendero-8">
+  <link rel="stylesheet" href="css/secciones/valle.css?v=sendero-8">
+  <link rel="stylesheet" href="css/secciones/mapa.css?v=sendero-8">
+  <link rel="stylesheet" href="css/secciones/paradas.css?v=sendero-8">
+  <link rel="stylesheet" href="css/secciones/aro.css?v=sendero-8">
+  <link rel="stylesheet" href="css/secciones/cumbre.css?v=sendero-8">
 </head>
 <body>
   <a class="sr-only" href="#proyectos"><span data-locale="en" lang="en">Skip to work</span><span data-locale="es" lang="es">Saltar a los proyectos</span></a>
@@ -81,42 +82,41 @@
     <div class="tramo tramo--1">
       <p class="lema"><span data-locale="en" lang="en">Products for the complex and the everyday.</span><span data-locale="es" lang="es">Productos para lo complejo y lo cotidiano.</span></p>
     </div>
-    <!-- Proyectos: cada uno es una parada del sendero. El nombre va sobre el cielo y la imagen
-         flota sola; al bajar, la cámara avanza un trecho y llega el siguiente. -->
-    <section class="paradas" id="proyectos" aria-labelledby="proyectos-titulo">
-      <h2 class="sr-only" id="proyectos-titulo"><span data-locale="en" lang="en">Selected Work</span><span data-locale="es" lang="es">Proyectos seleccionados</span></h2>
-      <article class="parada parada--proyecto" aria-labelledby="project-carbon-title">
-        <div class="parada__contenido">
-          <p class="parada__cuenta" aria-hidden="true">1 / 4</p>
-          <h3 id="project-carbon-title">Carbon Terminal</h3>
-          <ul class="parada__etiquetas" aria-label="Expertise" data-label-es="Áreas de trabajo"><li><span data-locale="en" lang="en">DeFi</span><span data-locale="es" lang="es">DeFi</span></li><li><span data-locale="en" lang="en">Trading UX/UI</span><span data-locale="es" lang="es">UX/UI de trading</span></li><li><span data-locale="en" lang="en">Design system</span><span data-locale="es" lang="es">Sistema de diseño</span></li></ul>
-          <a class="work-card parada__imagen" href="casos/carbon-terminal.html" aria-labelledby="project-carbon-title"><div class="project-preview project-preview--carbon"><img src="imagenes/carbon-selected-1440.jpg" srcset="imagenes/carbon-selected-768.jpg 768w, imagenes/carbon-selected-1440.jpg 1440w" sizes="(max-width: 700px) 90vw, 520px" alt="" loading="lazy" decoding="async"></div><span class="parada__abrir" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a>
+    <!-- Proyectos: un aro que gira con el scroll, como en la versión anterior de Dany. La
+         tarjeta que pasa al frente manda: su nombre aparece arriba, sobre el cielo. Mientras
+         gira, la cámara sigue avanzando por el sendero. Lo mueve js/secciones/aro.js. -->
+    <section class="paradas" id="proyectos" aria-labelledby="proyectos-titulo" data-aro>
+      <div class="aro__escenario">
+        <h2 class="sr-only" id="proyectos-titulo"><span data-locale="en" lang="en">Selected Work</span><span data-locale="es" lang="es">Proyectos seleccionados</span></h2>
+        <div class="aro__nombres">
+          <div class="aro__nombre" data-proyecto="0">
+            <p class="parada__cuenta" aria-hidden="true">1 / 4</p>
+            <h3 id="project-carbon-title">Carbon Terminal</h3>
+            <ul class="parada__etiquetas" aria-label="Expertise" data-label-es="Áreas de trabajo"><li><span data-locale="en" lang="en">DeFi</span><span data-locale="es" lang="es">DeFi</span></li><li><span data-locale="en" lang="en">Trading UX/UI</span><span data-locale="es" lang="es">UX/UI de trading</span></li><li><span data-locale="en" lang="en">Design system</span><span data-locale="es" lang="es">Sistema de diseño</span></li></ul>
+          </div>
+          <div class="aro__nombre" data-proyecto="1">
+            <p class="parada__cuenta" aria-hidden="true">2 / 4</p>
+            <h3 id="project-sozialens-title">Sozialens</h3>
+            <ul class="parada__etiquetas" aria-label="Expertise" data-label-es="Áreas de trabajo"><li><span data-locale="en" lang="en">SaaS</span><span data-locale="es" lang="es">SaaS</span></li><li><span data-locale="en" lang="en">User flows</span><span data-locale="es" lang="es">Flujos de usuario</span></li><li><span data-locale="en" lang="en">Design system</span><span data-locale="es" lang="es">Sistema de diseño</span></li></ul>
+          </div>
+          <div class="aro__nombre" data-proyecto="2">
+            <p class="parada__cuenta" aria-hidden="true">3 / 4</p>
+            <h3 id="project-portalfi-title">PortalFi</h3>
+            <ul class="parada__etiquetas" aria-label="Expertise" data-label-es="Áreas de trabajo"><li><span data-locale="en" lang="en">DeFi</span><span data-locale="es" lang="es">DeFi</span></li><li><span data-locale="en" lang="en">Prototyping</span><span data-locale="es" lang="es">Prototipado</span></li><li><span data-locale="en" lang="en">Design QA</span><span data-locale="es" lang="es">Design QA</span></li></ul>
+          </div>
+          <div class="aro__nombre" data-proyecto="3">
+            <p class="parada__cuenta" aria-hidden="true">4 / 4</p>
+            <h3 id="project-lode-title">Lode</h3>
+            <ul class="parada__etiquetas" aria-label="Expertise" data-label-es="Áreas de trabajo"><li><span data-locale="en" lang="en">Trading UX/UI</span><span data-locale="es" lang="es">UX/UI de trading</span></li><li><span data-locale="en" lang="en">User flows</span><span data-locale="es" lang="es">Flujos de usuario</span></li><li><span data-locale="en" lang="en">Components</span><span data-locale="es" lang="es">Componentes</span></li></ul>
+          </div>
         </div>
-      </article>
-      <article class="parada parada--proyecto" aria-labelledby="project-sozialens-title">
-        <div class="parada__contenido">
-          <p class="parada__cuenta" aria-hidden="true">2 / 4</p>
-          <h3 id="project-sozialens-title">Sozialens</h3>
-          <ul class="parada__etiquetas" aria-label="Expertise" data-label-es="Áreas de trabajo"><li><span data-locale="en" lang="en">SaaS</span><span data-locale="es" lang="es">SaaS</span></li><li><span data-locale="en" lang="en">User flows</span><span data-locale="es" lang="es">Flujos de usuario</span></li><li><span data-locale="en" lang="en">Design system</span><span data-locale="es" lang="es">Sistema de diseño</span></li></ul>
-          <div class="work-card parada__imagen"><div class="project-preview project-preview--sozialens"><img src="imagenes/sozialens-selected-1440.jpg" srcset="imagenes/sozialens-selected-768.jpg 768w, imagenes/sozialens-selected-1440.jpg 1440w" sizes="(max-width: 700px) 90vw, 520px" alt="" loading="lazy" decoding="async"></div></div>
+        <div class="aro__anillo">
+          <a class="work-card aro__tarjeta" data-proyecto="0" href="casos/carbon-terminal.html" aria-labelledby="project-carbon-title"><div class="project-preview project-preview--carbon"><img src="imagenes/carbon-selected-1440.jpg" srcset="imagenes/carbon-selected-768.jpg 768w, imagenes/carbon-selected-1440.jpg 1440w" sizes="(max-width: 700px) 62vw, 30vw" alt="" decoding="async"></div><span class="parada__abrir" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a>
+          <div class="work-card aro__tarjeta" data-proyecto="1"><div class="project-preview project-preview--sozialens"><img src="imagenes/sozialens-selected-1440.jpg" srcset="imagenes/sozialens-selected-768.jpg 768w, imagenes/sozialens-selected-1440.jpg 1440w" sizes="(max-width: 700px) 62vw, 30vw" alt="" decoding="async"></div></div>
+          <div class="work-card aro__tarjeta" data-proyecto="2"><div class="project-preview project-preview--portalfi"><img src="imagenes/portalfi-selected-1440.jpg" srcset="imagenes/portalfi-selected-768.jpg 768w, imagenes/portalfi-selected-1440.jpg 1440w" sizes="(max-width: 700px) 62vw, 30vw" alt="" decoding="async"></div></div>
+          <div class="work-card aro__tarjeta" data-proyecto="3"><div class="project-preview project-preview--lode"><img src="imagenes/lode-selected-1440.jpg" srcset="imagenes/lode-selected-768.jpg 768w, imagenes/lode-selected-1440.jpg 1440w" sizes="(max-width: 700px) 62vw, 30vw" alt="" decoding="async"></div></div>
         </div>
-      </article>
-      <article class="parada parada--proyecto" aria-labelledby="project-portalfi-title">
-        <div class="parada__contenido">
-          <p class="parada__cuenta" aria-hidden="true">3 / 4</p>
-          <h3 id="project-portalfi-title">PortalFi</h3>
-          <ul class="parada__etiquetas" aria-label="Expertise" data-label-es="Áreas de trabajo"><li><span data-locale="en" lang="en">DeFi</span><span data-locale="es" lang="es">DeFi</span></li><li><span data-locale="en" lang="en">Prototyping</span><span data-locale="es" lang="es">Prototipado</span></li><li><span data-locale="en" lang="en">Design QA</span><span data-locale="es" lang="es">Design QA</span></li></ul>
-          <div class="work-card parada__imagen"><div class="project-preview project-preview--portalfi"><img src="imagenes/portalfi-selected-1440.jpg" srcset="imagenes/portalfi-selected-768.jpg 768w, imagenes/portalfi-selected-1440.jpg 1440w" sizes="(max-width: 700px) 90vw, 520px" alt="" loading="lazy" decoding="async"></div></div>
-        </div>
-      </article>
-      <article class="parada parada--proyecto" aria-labelledby="project-lode-title">
-        <div class="parada__contenido">
-          <p class="parada__cuenta" aria-hidden="true">4 / 4</p>
-          <h3 id="project-lode-title">Lode</h3>
-          <ul class="parada__etiquetas" aria-label="Expertise" data-label-es="Áreas de trabajo"><li><span data-locale="en" lang="en">Trading UX/UI</span><span data-locale="es" lang="es">UX/UI de trading</span></li><li><span data-locale="en" lang="en">User flows</span><span data-locale="es" lang="es">Flujos de usuario</span></li><li><span data-locale="en" lang="en">Components</span><span data-locale="es" lang="es">Componentes</span></li></ul>
-          <div class="work-card parada__imagen"><div class="project-preview project-preview--lode"><img src="imagenes/lode-selected-1440.jpg" srcset="imagenes/lode-selected-768.jpg 768w, imagenes/lode-selected-1440.jpg 1440w" sizes="(max-width: 700px) 90vw, 520px" alt="" loading="lazy" decoding="async"></div></div>
-        </div>
-      </article>
+      </div>
     </section>
     <!-- Trayectoria: durante el vuelo hacia el tepuy. El panel de vidrio se queda fijo mientras la cámara avanza. -->
     <section class="parada parada--vuelo" id="trayectoria" aria-labelledby="trayectoria-titulo">
@@ -151,6 +151,6 @@
   <footer><a class="wordmark" href="#top">francis <span aria-hidden="true">★</span> daniella</a><small><span data-locale="en" lang="en">© 2026 Francis Cova — Designed with care, crafted to last.</span><span data-locale="es" lang="es">© 2026 Francis Cova — Diseñado con cuidado para perdurar.</span></small><div class="social"><a href="https://www.linkedin.com/in/danycovadesign" aria-label="LinkedIn"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 10v7m4 0v-7m0 3c0-4 6-4 6 0v4"/><path d="M7 7h.01"/></svg></a><a href="#cumbre" aria-label="Contact" data-label-es="Contacto"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a><a href="#top" aria-label="Back to top" data-label-es="Volver arriba"><span class="action-icon action-icon--arrow-up" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20V4m-6 6 6-6 6 6"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></span></a></div></footer>
   <script src="vendor/gsap.min.js"></script>
   <script src="vendor/ScrollTrigger.min.js"></script>
-  <script type="module" src="js/main.js?v=sendero-7"></script>
+  <script type="module" src="js/main.js?v=sendero-8"></script>
 </body>
 </html>

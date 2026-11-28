@@ -18,16 +18,8 @@
 .parada { position: relative; padding-inline: var(--page-gutter); color: var(--text-heading); }
 .parada__contenido { max-width: 540px; }
 
-/* Proyectos */
-.parada--proyecto { padding-block: 40px; }
-.parada--proyecto .parada__contenido { padding: 28px; }
+/* Proyectos: nombre, áreas e imagen. Cómo se colocan (aro o lista) está en aro.css. */
 .parada__cuenta { margin-bottom: 6px; font: 500 var(--type-caption)/1.4 var(--font-label); }
-.parada--proyecto h3 {
-  font-size: clamp(40px, 6.2vw, 92px);
-  line-height: 1;
-  letter-spacing: -.04em;
-  text-wrap: balance;
-}
 .parada__etiquetas {
   display: flex;
   flex-wrap: wrap;
@@ -45,15 +37,6 @@
   margin-inline: 12px;
   border-radius: 50%;
   background: currentColor;
-}
-.parada__imagen {
-  position: relative;
-  display: block;
-  width: min(100%, 520px);
-  margin-top: clamp(20px, 3.4svh, 36px);
-  border-radius: 18px;
-  box-shadow: var(--shadow-card);
-  text-decoration: none;
 }
 .project-preview { display: block; aspect-ratio: var(--work-image-ratio); overflow: hidden; border-radius: 18px; background: var(--border-soft); }
 .project-preview img {
@@ -78,9 +61,8 @@
 }
 .parada__abrir .icon { width: 20px; height: 20px; }
 @media (hover: hover) and (pointer: fine) {
-  a.parada__imagen:hover .project-preview img { scale: 1.03; }
+  a.aro__tarjeta:hover .project-preview img { scale: 1.03; }
 }
-a.parada__imagen:focus-visible { outline: 2px solid var(--control-focus); outline-offset: 4px; }
 
 /* Trayectoria y sobre mí */
 .parada--vuelo { padding-block: 40px; }
@@ -100,20 +82,8 @@ a.parada__imagen:focus-visible { outline: 2px solid var(--control-focus); outlin
 .trayecto h3 { font-size: 17px; line-height: 1.3; }
 .trayecto p { font-size: var(--type-caption); color: var(--ink); }
 
-/* Sin escena de video: los proyectos también van en vidrio, para leerse sobre el paisaje quieto. */
-html:not(.cine) .parada--proyecto .parada__contenido {
-  background: color-mix(in oklab, var(--paper) 48%, transparent);
-  -webkit-backdrop-filter: blur(22px) saturate(1.2);
-  backdrop-filter: blur(22px) saturate(1.2);
-  border: 1px solid rgb(255 255 255 / .55);
-  border-radius: 24px;
-}
-html:not(.cine) .parada--proyecto h3 { font-size: clamp(32px, 3.4vw, 48px); }
-
-/* Con la escena: cada proyecto ocupa una pantalla; los paneles de vidrio se quedan fijos
-   mientras la cámara vuela (por eso sus secciones son más altas que la pantalla). */
-.cine .parada--proyecto { min-height: 105svh; padding-block: clamp(96px, 13svh, 150px) 0; }
-.cine .parada--proyecto .parada__contenido { padding: 0; }
+/* Con la escena: los paneles de vidrio se quedan fijos mientras la cámara vuela (por eso
+   sus secciones son más altas que la pantalla). */
 .cine .parada--vuelo { min-height: 190svh; padding-block: 0 30svh; }
 .cine .parada--vuelo .parada__contenido { position: sticky; top: clamp(104px, 17svh, 180px); }
 @media (min-width: 1024px) {
@@ -121,13 +91,10 @@ html:not(.cine) .parada--proyecto h3 { font-size: clamp(32px, 3.4vw, 48px); }
 }
 
 @media (max-width: 700px) {
-  .parada--proyecto h3 { font-size: clamp(36px, 11vw, 48px); }
-  .parada__imagen { width: 100%; }
-  .cine .parada--proyecto { padding-top: 108px; }
   .cine .parada--vuelo { min-height: 170svh; }
   .cine .parada--vuelo .parada__contenido { top: 96px; }
   .trayecto li { grid-template-columns: 84px 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
-  a.parada__imagen:hover .project-preview img { scale: none; }
+  a.aro__tarjeta:hover .project-preview img { scale: none; }
 }

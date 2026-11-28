@@ -39,7 +39,7 @@ if (mundo) {
 
   conMovimiento(() => {
     const valle = document.querySelector('.valle');
-    const ultimoProyecto = document.querySelector('.parada--proyecto:last-of-type');
+    const ultimoProyecto = document.querySelector('.paradas');
     const vuelo = document.querySelector('#trayectoria');
     const cumbre = document.querySelector('.cumbre');
     if (!valle || !ultimoProyecto || !vuelo || !cumbre) return undefined;
@@ -126,7 +126,7 @@ if (mundo) {
 
     const tramo1 = gsap.to(avance, {
       p1: 1, ease: 'none', onUpdate: pintar,
-      scrollTrigger: { trigger: valle, start: 'top top', endTrigger: ultimoProyecto, end: 'top 25%', scrub: 0.6 },
+      scrollTrigger: { trigger: valle, start: 'top top', endTrigger: ultimoProyecto, end: 'bottom bottom', scrub: 0.6 },
     });
     const tramo2 = gsap.to(avance, {
       p2: 2, ease: 'none', onUpdate: pintar,
