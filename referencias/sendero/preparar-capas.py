@@ -4,7 +4,7 @@ Uso (desde la raíz del repo):
     python3 referencias/sendero/preparar-capas.py
 
 Necesita Pillow y numpy. Lee los PNG de referencias/sendero/ y escribe WebP en
-sitio/imagenes/sendero/. Si se cambia una imagen fuente, se vuelve a correr y listo.
+propuesta-sendero/imagenes/sendero/. Si se cambia una imagen fuente, se vuelve a correr y listo.
 
 Qué hace:
   1. Separa el fondo (02) en dos capas: «lejos» (cielo, tepuyes y bruma) y «colinas»
@@ -22,7 +22,7 @@ import numpy as np
 from PIL import Image, ImageFilter
 
 FUENTE = Path(__file__).resolve().parent
-DESTINO = FUENTE.parents[1] / "sitio" / "imagenes" / "sendero"
+DESTINO = FUENTE.parents[1] / "propuesta-sendero" / "imagenes" / "sendero"
 VISTA = len(sys.argv) > 1 and sys.argv[1] == "--vista"   # guarda una imagen de control de la máscara
 
 

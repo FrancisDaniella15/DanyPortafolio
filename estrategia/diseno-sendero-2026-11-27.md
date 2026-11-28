@@ -18,7 +18,7 @@
 
 El portfolio de Francis Daniella (Dany Cova) sirve para conseguir empleo remoto como Senior Product Designer. Quien lo visita es un responsable de diseño o producto, o una persona de selección con poco tiempo.
 
-Hoy la versión vigente (`web/propuesta-2026/`) tiene buen contenido y un sistema visual definido, pero no cuenta una historia: el movimiento vive arriba y el resto queda quieto. Además el repo tiene unas cinco versiones de la web conviviendo, lo que confunde a cualquier IA que lo abra.
+Hoy la versión vigente (`propuesta-musica/`) tiene buen contenido y un sistema visual definido, pero no cuenta una historia: el movimiento vive arriba y el resto queda quieto. Además el repo tiene unas cinco versiones de la web conviviendo, lo que confunde a cualquier IA que lo abra.
 
 Se piden dos cosas:
 
@@ -107,7 +107,7 @@ Decisiones de Claude, a corregir si no convencen:
 
 ## 6. Cómo se construye
 
-- **Carpeta nueva `sitio/`** en la raíz: será la única web viva. Parte de las piezas de `web/propuesta-2026/` (textos, casos, imágenes, tokens, componentes). Las carpetas antiguas no se tocan; `AGENTS.md` las marca como archivo que no se lee.
+- **Carpeta nueva `propuesta-sendero/`** en la raíz: será la única web viva. Parte de las piezas de `propuesta-musica/` (textos, casos, imágenes, tokens, componentes). Las carpetas antiguas no se tocan; `AGENTS.md` las marca como archivo que no se lee.
 - **Sin framework ni paso de compilación:** HTML, CSS y JavaScript en módulos. Se abre con un servidor local de un comando.
 - **GSAP con ScrollTrigger** para lo que sigue al scroll, guardado dentro del repo (sin depender de internet). La transición al abrir un caso usa la función nativa del navegador; donde no exista, el caso abre normal.
 - **Los textos viven en el HTML**, en español e inglés uno junto al otro como hoy, pero con un elemento por línea para que se puedan editar con precisión. Así la página se lee aunque falle el JavaScript. (Antes se habló de separar los textos en otro archivo; se descarta por esa razón.)
@@ -116,7 +116,7 @@ Decisiones de Claude, a corregir si no convencen:
 Estructura prevista:
 
 ```text
-sitio/
+propuesta-sendero/
   index.html
   casos/            carbon-terminal.html · sozialens.html · portalfi.html
   css/              tokens.css · base.css · componentes.css · secciones/*.css
@@ -159,7 +159,7 @@ Límites conocidos: el aviso es una instrucción, no un bloqueo; Codex no sabe c
 ## 8. Orden de trabajo
 
 1. **Prototipo:** valle, mini mapa, una parada (Carbon) con su transición al caso, y cumbre. Sirve para que Dany reaccione antes de seguir.
-2. **Sitio completo** en `sitio/`, con los tres casos.
+2. **Sitio completo** en `propuesta-sendero/`, con los tres casos.
 3. **Kit:** `AGENTS.md`, `DESIGN.md`, skill de sesión, bitácora y guía.
 4. **Prueba del kit:** una sesión real en Codex con una tarea de cada nivel. Esta prueba la tiene que correr Roiner o Dany; Claude no puede manejar Codex.
 

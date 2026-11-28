@@ -24,14 +24,14 @@
       "port": 4173
     },
     {
-      "name": "sitio",
+      "name": "propuesta-sendero",
       "runtimeExecutable": "python3",
       "runtimeArgs": [
         "-m",
         "http.server",
         "4180",
         "--directory",
-        "sitio"
+        "propuesta-sendero"
       ],
       "port": 4180
     }

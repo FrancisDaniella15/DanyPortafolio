@@ -1,6 +1,6 @@
 import { conMovimiento } from '../movimiento.js';
 
-// El aro de proyectos. Viene de la versión anterior del portfolio (web/propuesta-2026):
+// El aro de proyectos. Viene de la versión anterior del portfolio (propuesta-musica):
 // las tarjetas giran alrededor de un eje vertical al ritmo del scroll, y solo se ve la
 // mitad de adelante del aro. La que pasa al frente es la «activa»: su nombre y sus áreas
 // se muestran arriba, sobre el cielo.

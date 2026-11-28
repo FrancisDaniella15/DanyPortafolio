@@ -2,7 +2,7 @@
 
 Plan hecho en: `claude-fable-5-2` · Ejecutado en el mismo chat (lo visual no se delega) · Base: `origin/portfolio-musica` (`ff7c23a`)
 
-Todo ocurre en `web/propuesta-2026/`. Sin librerías nuevas: el aro ya usa JS propio con `requestAnimationFrame` y la onda sigue ese patrón.
+Todo ocurre en `propuesta-musica/`. Sin librerías nuevas: el aro ya usa JS propio con `requestAnimationFrame` y la onda sigue ese patrón.
 
 ## Idea técnica
 

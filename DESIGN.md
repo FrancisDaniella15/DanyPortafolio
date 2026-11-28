@@ -1,6 +1,6 @@
 # Diseño del portfolio
 
-Reglas visuales para las dos propuestas. Los valores exactos viven en un solo archivo por propuesta: `sitio/css/tokens.css` (El sendero) y `web/propuesta-2026/design-system/tokens.css` (La onda). **Usa siempre esas variables; no escribas colores ni medidas sueltas.** Los nuevos valores se agregan ahí; los existentes no se cambian sin que Dany lo pida.
+Reglas visuales para las dos propuestas. Los valores exactos viven en un solo archivo por propuesta: `propuesta-sendero/css/tokens.css` (El sendero) y `propuesta-musica/design-system/tokens.css` (La onda). **Usa siempre esas variables; no escribas colores ni medidas sueltas.** Los nuevos valores se agregan ahí; los existentes no se cambian sin que Dany lo pida.
 
 ## Carácter
 
@@ -33,7 +33,7 @@ El texto oscuro va sobre fondos claros. Antes de poner texto sobre una imagen, c
 - **Menú flotante** (`.nav-pill`) y **cambio de idioma** (`.language-switch`).
 - **Panel de vidrio** (`.vidrio`, en el sendero): translúcido, para párrafos encima del paisaje.
 - **Etiquetas con punto** (`.parada__etiquetas`): áreas de un proyecto, en texto, separadas por un punto.
-- **Aro de proyectos**: `sitio/js/secciones/aro.js` y `web/propuesta-2026/main.js`.
+- **Aro de proyectos**: `propuesta-sendero/js/secciones/aro.js` y `propuesta-musica/main.js`.
 
 Radios: 10 px en controles, 12 px en menú, 18–24 px en imágenes y paneles. Sombra de tarjetas: `--shadow-card`.
 

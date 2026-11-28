@@ -19,8 +19,8 @@ Hay dos versiones del portfolio y Dany todavía no elige. No mezcles una con otr
 
 | Propuesta | Carpeta | Idea |
 | --- | --- | --- |
-| A · El sendero | `sitio/` | Subida del valle a la cumbre. Un video de fondo avanza con el scroll. |
-| B · La onda | `web/propuesta-2026/` | Una onda de color acompaña la página y crece entre secciones. |
+| A · El sendero | `propuesta-sendero/` | Subida del valle a la cumbre. Un video de fondo avanza con el scroll. |
+| B · La onda | `propuesta-musica/` | Una onda de color acompaña la página y crece entre secciones. |
 
 `index.html` (en la raíz, con su imagen en `portada/`) es solo la portada de trabajo para entrar a cada una. Si Dany dice «la página» sin aclarar, pregunta cuál.
 
@@ -30,23 +30,23 @@ Hay dos versiones del portfolio y Dany todavía no elige. No mezcles una con otr
 python3 -m http.server 4190
 ```
 
-Portada: `http://localhost:4190/` · Sendero: `http://localhost:4190/sitio/` · Onda: `http://localhost:4190/web/propuesta-2026/`. Añade `?idioma=es` para verla en español. No hay instalación, compilación ni pruebas automáticas: es HTML, CSS y JavaScript a mano.
+Portada: `http://localhost:4190/` · Sendero: `http://localhost:4190/propuesta-sendero/` · Onda: `http://localhost:4190/propuesta-musica/`. Añade `?idioma=es` para verla en español. No hay instalación, compilación ni pruebas automáticas: es HTML, CSS y JavaScript a mano.
 
 ## Mapa (lee solo lo que la tarea necesita)
 
-**El sendero, `sitio/`**
+**El sendero, `propuesta-sendero/`**
 - `index.html`: todo el contenido de la portada. `casos/`: una página por caso de estudio.
 - `css/tokens.css`: colores, tipografías y medidas. `css/secciones/`: un archivo por sección (`valle`, `mundo`, `aro`, `paradas`, `cumbre`, `mapa`, `caso`).
 - `js/sendero/mundo.js`: el video de fondo que sigue al scroll. `js/secciones/aro.js`: el aro de proyectos. `js/idioma.js`: inglés/español.
 - `video/` e `imagenes/sendero/`: clips y pósters del paisaje. **No se editan a mano**; salen de `referencias/sendero/` (ver su `LEEME.md`).
 - Cómo está construido y por qué: `estrategia/historias/H1-prototipo-notas.md`.
 
-**La onda, `web/propuesta-2026/`**
+**La onda, `propuesta-musica/`**
 - `index.html` y las páginas de caso (`carbon-terminal.html`, `sozialens.html`, `portalfi.html`).
 - `design-system/tokens.css`: colores y tipografías. `style.css`: estilos. `onda.js`: la onda. `main.js`: el aro de proyectos.
 - Diseño: `estrategia/diseno-musica-2026-11-27.md`.
 
-**Archivo: no leer ni tocar** salvo que Dany lo pida por nombre: `_descartado/`, `exploracion-hero/`, `identidad/`, `referencias/` (menos `referencias/sendero/`), y dentro de `web/` todo lo que no sea `propuesta-2026/`. Son versiones viejas y pesan mucho.
+**Archivo: no leer ni tocar** salvo que Dany lo pida por nombre: `_descartado/`, `exploracion-hero/`, `identidad/`, `referencias/` (menos `referencias/sendero/`) y toda la carpeta `web/`. Son versiones viejas y pesan mucho.
 
 ## Reglas del contenido
 
@@ -65,7 +65,7 @@ Lee `DESIGN.md` antes de tocar estilos. Lo esencial: usa los colores y medidas d
 3. Si tocaste movimiento, pruébalo también con «reducir movimiento».
 4. Cuéntale a Dany qué viste. Si no pudiste abrir el navegador, dilo.
 
-Si cambiaste un `.css` o `.js` del sendero, sube el número de `?v=sendero-N` en `sitio/index.html` y en `sitio/js/main.js` (el mismo en los dos), o el navegador seguirá mostrando lo anterior.
+Si cambiaste un `.css` o `.js` del sendero, sube el número de `?v=sendero-N` en `propuesta-sendero/index.html` y en `propuesta-sendero/js/main.js` (el mismo en los dos), o el navegador seguirá mostrando lo anterior.
 
 ## Cuidar el gasto
 
@@ -85,10 +85,10 @@ Si cambiaste un `.css` o `.js` del sendero, sube el número de `?v=sendero-N` en
 | Dany pide | Dónde | Modelo |
 | --- | --- | --- |
 | Cambiar un texto o una traducción | `index.html` de la propuesta (los dos idiomas) | Luna |
-| Cambiar la imagen de un proyecto | `sitio/imagenes/` o `web/propuesta-2026/assets/`, mismo nombre y proporción | Luna |
+| Cambiar la imagen de un proyecto | `propuesta-sendero/imagenes/` o `propuesta-musica/assets/`, mismo nombre y proporción | Luna |
 | Actualizar la trayectoria o el contacto | `index.html` de la propuesta | Luna |
-| Agregar o quitar un proyecto | Sendero: bloque del aro en `sitio/index.html` (un `.aro__nombre` y un `.aro__tarjeta` con el mismo `data-proyecto`) y la regla de orden en `css/secciones/aro.css` | Sol |
+| Agregar o quitar un proyecto | Sendero: bloque del aro en `propuesta-sendero/index.html` (un `.aro__nombre` y un `.aro__tarjeta` con el mismo `data-proyecto`) y la regla de orden en `css/secciones/aro.css` | Sol |
 | Ajustar cómo se ve algo en el teléfono | El `.css` de esa sección | Sol |
-| Agregar una sección al recorrido del sendero | `sitio/index.html`, `css/secciones/paradas.css` y los puntos de `mundo.js` | Sol |
+| Agregar una sección al recorrido del sendero | `propuesta-sendero/index.html`, `css/secciones/paradas.css` y los puntos de `mundo.js` | Sol |
 | Una animación nueva o cambiar el recorrido | `js/sendero/`, `js/secciones/` | Astra |
 | Cambiar el paisaje o un video del sendero | `referencias/sendero/LEEME.md` (se generan fuera, en Google Flow) | Astra, y avisar que requiere generar video |

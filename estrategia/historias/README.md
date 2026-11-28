@@ -4,7 +4,7 @@ Hay dos propuestas de portfolio en juego. Dany decide con cuál se queda; mientr
 
 Estados: `por hacer` · `en curso` · `en revisión` · `aprobada`. Tallas: S, M, L.
 
-## Propuesta «El sendero» (`sitio/`)
+## Propuesta «El sendero» (`propuesta-sendero/`)
 
 Diseño: [diseno-sendero-2026-11-27.md](../diseno-sendero-2026-11-27.md). Notas de cómo está construido: [H1-prototipo-notas.md](H1-prototipo-notas.md).
 
@@ -17,7 +17,7 @@ Diseño: [diseno-sendero-2026-11-27.md](../diseno-sendero-2026-11-27.md). Notas 
 | H5 · Kit para Codex | M | `AGENTS.md`, `DESIGN.md`, skill de sesión, bitácora y guía de Dany. | por hacer |
 | H6 · Prueba del kit | S | Una sesión real en Codex con una tarea de cada nivel. La corre Roiner o Dany. | por hacer |
 
-## Propuesta «La onda» (`web/propuesta-2026/`)
+## Propuesta «La onda» (`propuesta-musica/`)
 
 Diseño: [diseno-musica-2026-11-27.md](../diseno-musica-2026-11-27.md).
 

@@ -10,14 +10,14 @@ Ejecución: sesión nueva, Sonnet 5.5 esfuerzo medio, rama `sendero`, un commit 
 
 1. Leer `~/.agents/skills/impeccable/SKILL.md`, `reference/craft-floor.md` y `reference/animate.md`.
 2. Leer las cuatro skills de `.agents/skills/` (GSAP y `accessible-animation`).
-3. Reglas fijas: sin franjas ni bordes de color de acento, sin gradientes decorativos ni glow, colores planos. No se edita nada fuera de `sitio/`, `estrategia/historias/` y `.claude/launch.json`.
+3. Reglas fijas: sin franjas ni bordes de color de acento, sin gradientes decorativos ni glow, colores planos. No se edita nada fuera de `propuesta-sendero/`, `estrategia/historias/` y `.claude/launch.json`.
 
-Fuente de todo lo que se copia: `web/propuesta-2026/` (abajo, «origen»). Su `style.css` tiene reglas viejas pisadas por otras más abajo: **vale siempre la última regla de cada selector**.
+Fuente de todo lo que se copia: `propuesta-musica/` (abajo, «origen»). Su `style.css` tiene reglas viejas pisadas por otras más abajo: **vale siempre la última regla de cada selector**.
 
 ## Estructura que se crea
 
 ```text
-sitio/
+propuesta-sendero/
   index.html
   casos/carbon-terminal.html
   css/tokens.css  fuentes.css  base.css  componentes.css
@@ -34,17 +34,17 @@ sitio/
 
 | Destino | Origen | Cambio |
 | --- | --- | --- |
-| `sitio/css/tokens.css` | `design-system/tokens.css` | Copia íntegra. Al final se agrega un bloque `/* Ilustración del sendero */` con tokens nuevos (ver paso 3). No se modifica ningún token existente. |
-| `sitio/css/fuentes.css` | `design-system/fonts.css` | Rutas `fonts/…` pasan a `../fuentes/…`. |
-| `sitio/fuentes/` | `design-system/fonts/` | Los 10 `.ttf` y los 2 `OFL.txt`. |
-| `sitio/css/componentes.css` | `design-system/components.css` | Copia íntegra. |
-| `sitio/imagenes/` | `assets/imagenes-web/` | Solo: `carbon-selected-*`, `sozialens-selected-*`, `portalfi-selected-*`, `lode-selected-*`, `carbon-detail-desktop-*`, `carbon-detail-mobile-*`, `carbon-laptop-mountains-*` (768 y 1440 de cada una). |
-| `sitio/vendor/gsap.min.js`, `ScrollTrigger.min.js` | paquete `gsap` de npm | En el scratchpad: `npm pack gsap`, descomprimir y copiar `dist/gsap.min.js` y `dist/ScrollTrigger.min.js`. Crear `vendor/LEEME.md` con la versión y la fecha. Es la única descarga del plan. |
+| `propuesta-sendero/css/tokens.css` | `design-system/tokens.css` | Copia íntegra. Al final se agrega un bloque `/* Ilustración del sendero */` con tokens nuevos (ver paso 3). No se modifica ningún token existente. |
+| `propuesta-sendero/css/fuentes.css` | `design-system/fonts.css` | Rutas `fonts/…` pasan a `../fuentes/…`. |
+| `propuesta-sendero/fuentes/` | `design-system/fonts/` | Los 10 `.ttf` y los 2 `OFL.txt`. |
+| `propuesta-sendero/css/componentes.css` | `design-system/components.css` | Copia íntegra. |
+| `propuesta-sendero/imagenes/` | `assets/imagenes-web/` | Solo: `carbon-selected-*`, `sozialens-selected-*`, `portalfi-selected-*`, `lode-selected-*`, `carbon-detail-desktop-*`, `carbon-detail-mobile-*`, `carbon-laptop-mountains-*` (768 y 1440 de cada una). |
+| `propuesta-sendero/vendor/gsap.min.js`, `ScrollTrigger.min.js` | paquete `gsap` de npm | En el scratchpad: `npm pack gsap`, descomprimir y copiar `dist/gsap.min.js` y `dist/ScrollTrigger.min.js`. Crear `vendor/LEEME.md` con la versión y la fecha. Es la única descarga del plan. |
 
 Agregar a `.claude/launch.json` una segunda configuración, sin tocar la existente:
 
 ```json
-{ "name": "sitio", "runtimeExecutable": "python3", "runtimeArgs": ["-m", "http.server", "4180", "--directory", "sitio"], "port": 4180 }
+{ "name": "propuesta-sendero", "runtimeExecutable": "python3", "runtimeArgs": ["-m", "http.server", "4180", "--directory", "sitio"], "port": 4180 }
 ```
 
 Hecho cuando: `http://localhost:4180/css/tokens.css` y una fuente responden 200.
@@ -175,21 +175,21 @@ Hecho cuando: criterio H1-6.
 
 - 1440 × 900 y 390 × 844, con y sin «reducir movimiento», y con JavaScript apagado (criterios H1-8, H1-9 y H1-10).
 - Consola sin errores. `ScrollTrigger` sin `markers`.
-- Buscar en `sitio/css` `border-top|border-left|border-inline-start` con color de acento y `gradient`: no debe haber ninguno decorativo.
-- `git status`: solo cambian `sitio/`, `estrategia/historias/` y `.claude/launch.json` (criterio H1-11).
+- Buscar en `propuesta-sendero/css` `border-top|border-left|border-inline-start` con color de acento y `gradient`: no debe haber ninguno decorativo.
+- `git status`: solo cambian `propuesta-sendero/`, `estrategia/historias/` y `.claude/launch.json` (criterio H1-11).
 
 ## Barrido de impacto
 
 Hecho con el código delante el 27 de noviembre.
 
-1. **¿Quién más lee lo que cambia?** Nadie. `sitio/` es nuevo y todo lo demás se copia, no se mueve. `web/propuesta-2026/` sigue funcionando igual.
-2. **¿Hay otro camino que haga lo mismo?** Sí: `web/index.html` (versión del escritorio) y `web/propuesta-2026/`. Siguen ahí como archivo; el kit de H5 les dirá a los agentes que no las lean.
+1. **¿Quién más lee lo que cambia?** Nadie. `propuesta-sendero/` es nuevo y todo lo demás se copia, no se mueve. `propuesta-musica/` sigue funcionando igual.
+2. **¿Hay otro camino que haga lo mismo?** Sí: `web/index.html` (versión del escritorio) y `propuesta-musica/`. Siguen ahí como archivo; el kit de H5 les dirá a los agentes que no las lean.
 3. **¿Qué guardó el visitante que se retira?** Nada. El idioma viaja en la dirección (`?idioma=es`), como hoy; la variante `?frase=b` se retira y un enlace viejo con ella simplemente la ignora.
 4. **¿Qué disparaba lo que se quita?** La órbita y la onda del inicio se disparaban con el scroll en el origen; no se copian, así que no queda código colgado.
 5. **Producción:** no aplica, no hay despliegue.
 6. **Lo que escribe:** solo archivos del repo.
 
-Hallazgo que entra al plan: las imágenes se duplican entre `web/propuesta-2026/assets/imagenes-web/` y `sitio/imagenes/` (unos 6 MB al terminar H2). Se acepta; limpiar el archivo viejo es decisión aparte de Roiner.
+Hallazgo que entra al plan: las imágenes se duplican entre `propuesta-musica/assets/imagenes-web/` y `propuesta-sendero/imagenes/` (unos 6 MB al terminar H2). Se acepta; limpiar el archivo viejo es decisión aparte de Roiner.
 
 ## Se decide al construir
 

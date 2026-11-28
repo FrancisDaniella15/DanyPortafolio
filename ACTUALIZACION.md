@@ -4,14 +4,14 @@
 
 La dirección ya no es la naturaleza sino la música. El diseño está en [estrategia/diseno-musica-2026-11-27.md](estrategia/diseno-musica-2026-11-27.md) y el avance por historias en [estrategia/historias/](estrategia/historias/README.md).
 
-**Hecho (historia M1)** en `web/propuesta-2026/`:
+**Hecho (historia M1)** en `propuesta-musica/`:
 - La onda de vidrio lavanda dejó de ser solo del inicio: es un fondo fijo para toda la portada (`onda.js`, que reemplaza a `hero-wave.js`).
 - Entre el inicio y el aro de proyectos hay un crescendo: el inicio se queda quieto, la onda crece hasta cubrir la pantalla y al bajar deja ver el aro.
 - En el aro, la onda marca un pulso cada vez que un proyecto pasa por el centro. El giro no cambió.
 - Se quitaron la mariposa y el destello que aparecían al cargar.
 - Sin JavaScript o con «reducir movimiento» la portada queda como antes: imagen fija en el inicio.
 
-**Cómo verlo:** abrir `web/propuesta-2026/index.html` en el navegador y bajar despacio. Los números que se afinan a ojo (cuánto sube, cuánto se oscurece, la fuerza del pulso) están con nombre al inicio de `onda.js`.
+**Cómo verlo:** abrir `propuesta-musica/index.html` en el navegador y bajar despacio. Los números que se afinan a ojo (cuánto sube, cuánto se oscurece, la fuerza del pulso) están con nombre al inicio de `onda.js`.
 
 **Pendiente:** M2 (el resto del recorrido, con los otros dos crescendos y el color coral) y M3 (móvil, teclado y fluidez).
 

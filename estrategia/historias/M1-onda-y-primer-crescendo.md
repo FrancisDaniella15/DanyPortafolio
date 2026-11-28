@@ -28,4 +28,4 @@ Los crescendos 2 y 3, el color coral, la onda baja en trayectoria y Sobre mí, y
 
 ## Cómo se prueba
 
-En Ego Lite, abriendo `web/propuesta-2026/index.html?idioma=es` directo del disco, a 1440 × 900. M1-7 con la preferencia «reducir movimiento» emulada.
+En Ego Lite, abriendo `propuesta-musica/index.html?idioma=es` directo del disco, a 1440 × 900. M1-7 con la preferencia «reducir movimiento» emulada.

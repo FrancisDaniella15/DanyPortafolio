@@ -6,8 +6,8 @@ Portfolio de Francis Daniella (Dany Cova), Product Designer. Lanzamiento objetiv
 >
 > | Propuesta | Carpeta | Idea |
 > | --- | --- | --- |
-> | A · El sendero | [`sitio/`](sitio/index.html) | Subida del valle a la cumbre; un video de fondo avanza con el scroll. |
-> | B · La onda | [`web/propuesta-2026/`](web/propuesta-2026/index.html) | Una onda de color acompaña la página y crece entre secciones. |
+> | A · El sendero | [`propuesta-sendero/`](propuesta-sendero/index.html) | Subida del valle a la cumbre; un video de fondo avanza con el scroll. |
+> | B · La onda | [`propuesta-musica/`](propuesta-musica/index.html) | Una onda de color acompaña la página y crece entre secciones. |
 >
 > **Para trabajar con Codex:** [GUIA-DANY.md](GUIA-DANY.md) (cómo pedir cambios), [AGENTS.md](AGENTS.md) (lo que lee Codex), [DESIGN.md](DESIGN.md) (reglas visuales) y [BITACORA.md](BITACORA.md) (qué se hizo en cada sesión).
 

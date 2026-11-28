@@ -2,15 +2,15 @@
 # Prepara los clips del recorrido para la web. Se ejecuta desde la raíz del repo:
 #   bash referencias/sendero/preparar-video.sh
 # Entrada: referencias/sendero/video/*.mp4 (masters 1080p de Google Flow).
-# Salida:  sitio/video/*.mp4 (dos tamaños) y sitio/imagenes/sendero/poster-*.webp.
+# Salida:  propuesta-sendero/video/*.mp4 (dos tamaños) y propuesta-sendero/imagenes/sendero/poster-*.webp.
 #
 # Los tramos que mueve el scroll llevan un fotograma completo cada 6 (-g 6): así el
 # navegador puede saltar a cualquier punto sin trabarse. El color va marcado como BT.709
 # para que el video y su póster se vean idénticos.
 set -euo pipefail
 ORIGEN=referencias/sendero/video
-VIDEO=sitio/video
-IMAGEN=sitio/imagenes/sendero
+VIDEO=propuesta-sendero/video
+IMAGEN=propuesta-sendero/imagenes/sendero
 COLOR="-pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv"
 
 # Bucle del inicio. El clip de Flow tiembla aunque se pidió con la cámara quieta, así que no

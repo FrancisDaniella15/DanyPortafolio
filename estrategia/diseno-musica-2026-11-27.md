@@ -1,6 +1,6 @@
 # Diseño · «La onda» (portfolio con tema de música)
 
-Fecha: 27 de noviembre de 2026 · Rama: `portfolio-musica` · Web: `web/propuesta-2026/`
+Fecha: 27 de noviembre de 2026 · Rama: `portfolio-musica` · Web: `propuesta-musica/`
 Estado: **pendiente de aprobación de Roiner**. Reemplaza a «El sendero» (rama local `sendero`, abandonada).
 
 ## Para qué

@@ -28,7 +28,7 @@ Falta que Dany las vea y diga si son su mundo: tepuyes, cascada lejana y tono ge
 ## Antes de empezar
 
 - Hazlo todo en **una sola conversación** de ChatGPT, en orden. Así las capas salen de la misma escena.
-- Adjunta en el primer mensaje la imagen de estilo: `web/propuesta-2026/assets/paisaje-hero-mejorado.png`.
+- Adjunta en el primer mensaje la imagen de estilo: `propuesta-musica/assets/paisaje-hero-mejorado.png`.
 - Genera dos o tres variantes de la imagen 1 y elige la mejor antes de seguir. Esa elección es de Dany: es su identidad.
 - Descarga cada imagen con el botón de descarga (PNG original, no captura de pantalla) y cópiala directo a esta carpeta con el nombre indicado. No las pegues en un chat: en este proyecto ya hubo imágenes que llegaron cortadas por ese camino.
 
@@ -119,7 +119,7 @@ Roiner pasó como referencia el video de midudev «Crea una Landing ESPECTACULAR
 | `video/3-subida-a-la-cima.mp4` | Llega a la pared, sube junto a la cascada, cruza el borde y se asienta en la cima | Veo 3.1 Fast | inicio: `2b-frente-al-tepuy`, fin: `3-cumbre` |
 | `video/vista-previa.mp4` | Los cuatro seguidos, para revisar | — | — |
 
-La carpeta `video/` no está en el repo (pesa 45 MB y está en `.gitignore`): los masters se vuelven a bajar del proyecto de Flow, cada clip en «1080p · Resolución mejorada». Para llevarlos a la web: `bash referencias/sendero/preparar-video.sh`, que escribe `sitio/video/` y los pósters de `sitio/imagenes/sendero/`.
+La carpeta `video/` no está en el repo (pesa 45 MB y está en `.gitignore`): los masters se vuelven a bajar del proyecto de Flow, cada clip en «1080p · Resolución mejorada». Para llevarlos a la web: `bash referencias/sendero/preparar-video.sh`, que escribe `propuesta-sendero/video/` y los pósters de `propuesta-sendero/imagenes/sendero/`.
 
 Lo aprendido al generarlos:
 
