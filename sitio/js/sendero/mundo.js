@@ -27,7 +27,7 @@ const TRAMOS = [
 ];
 
 // Cambiar este número cuando se reemplace algún video: obliga al navegador a bajarlo de nuevo.
-const VERSION_VIDEO = 2;
+const VERSION_VIDEO = 3;
 
 const suave = (x) => { const t = Math.min(1, Math.max(0, x)); return t * t * (3 - 2 * t); };
 

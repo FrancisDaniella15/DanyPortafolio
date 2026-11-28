@@ -13,24 +13,16 @@ VIDEO=sitio/video
 IMAGEN=sitio/imagenes/sendero
 COLOR="-pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv"
 
-# Bucle del inicio. El clip de Flow trae un temblor leve en todo el cuadro (el tepuy se corre
-# menos de un píxel y parpadea) y el pasto se agita muy rápido. Por eso aquí:
-#   1. Lo lejano queda quieto: de la mitad hacia arriba se usa el primer fotograma, fijo;
-#      de ahí hacia abajo se va mezclando con el video. Solo se mueve el pasto.
-#   2. Va a la mitad de velocidad, con fotogramas intermedios mezclados, y un suavizado
-#      entre fotogramas vecinos que apaga el parpadeo.
-#   3. El final se funde con el principio para que no se note la vuelta.
+# Bucle del inicio. El clip de Flow tiembla aunque se pidió con la cámara quieta, así que no
+# se usa tal cual: preparar-bucle.py deja fijos el cielo, los tepuyes y el sendero, y pasa
+# el pasto a un vaivén lento y sin saltos (ahí está explicado). Aquí solo se codifica.
 bucle() {
+  python3 referencias/sendero/preparar-bucle.py "$ORIGEN/0-inicio-bucle.mp4" /tmp/bucle-limpio.mp4
   for ancho in 1920 1280; do
-    ffmpeg -v error -y -i "$ORIGEN/0-inicio-bucle.mp4" -an -filter_complex \
-      "[0:v]scale=$ancho:-2:flags=lanczos,split[a][b];\
-       [a]minterpolate=fps=48:mi_mode=blend,setpts=2*PTS,fps=24,tmix=frames=3:weights='1 2 1'[lento];\
-       [b]trim=end_frame=1,loop=loop=-1:size=1:start=0,setpts=N/24/TB[fijo];\
-       [fijo][lento]blend=all_expr='A+(B-A)*clip((Y/H-0.50)/0.10\\,0\\,1)':shortest=1,split[c][d];\
-       [c]trim=1.2:15.6,setpts=PTS-STARTPTS[cuerpo];[d]trim=0:1.2,setpts=PTS-STARTPTS[cabeza];\
-       [cuerpo][cabeza]xfade=transition=fade:duration=1.2:offset=13.2[v]" \
-      -map "[v]" -c:v libx264 -preset slow -crf 27 $COLOR -movflags +faststart "$VIDEO/inicio-bucle-$ancho.mp4"
+    ffmpeg -v error -y -i /tmp/bucle-limpio.mp4 -an -vf "scale=$ancho:-2:flags=lanczos" \
+      -c:v libx264 -preset slow -crf 26 $COLOR -movflags +faststart "$VIDEO/inicio-bucle-$ancho.mp4"
   done
+  rm /tmp/bucle-limpio.mp4
 }
 
 tramo() { # nombre de entrada, nombre de salida
