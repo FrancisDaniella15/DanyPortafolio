@@ -10,6 +10,29 @@ Esta guía es para ti, Dany. No necesitas saber programar: tú dices qué quiere
    - **A · El sendero:** la página es una subida del valle a la cumbre.
    - **B · La onda:** una onda de color acompaña toda la página.
 
+## La primera vez (solo una)
+
+Abre Codex en la carpeta del proyecto, elige el modelo **Sol** y pega este mensaje tal cual. Codex trae la última versión, deja todo instalado y te explica cómo se trabaja.
+
+```text
+Hola. Soy Dany, diseñadora; no programo. Este es mi portfolio y quiero dejarlo listo para trabajar contigo. Háblame en español, corto y sin jerga.
+
+Haz esto en orden y cuéntame cada paso en una línea:
+
+1. Trae la última versión del proyecto desde GitHub (rama main). Si en mi computador hay cambios sin guardar, NO los borres: dime cuáles son y espera mi respuesta.
+2. Lee AGENTS.md, GUIA-DANY.md y la nota más reciente de BITACORA.md. A partir de ahora sigue esas reglas y usa la skill «sesion» en cada sesión.
+3. Comprueba que tengo lo necesario y prepáralo:
+   - Python 3 (para abrir la página). Si falta, dime cómo instalarlo paso a paso.
+   - graphify, el mapa del proyecto: «pip3 install --user graphifyy» y luego «graphify install --platform codex». Si algo falla, sigue sin él y avísame.
+4. Enciende la página con «python3 -m http.server 4190» y ábreme http://localhost:4190/ en el navegador. Confirma que abren la portada y las dos propuestas (propuesta-sendero y propuesta-musica).
+5. Explícame en máximo 12 líneas cómo vamos a trabajar: las dos propuestas, una sesión por objetivo, qué modelo usar para qué (Luna, Sol, Astra), cómo te pido un cambio, cómo reviso el resultado y para qué sirve la bitácora.
+6. Termina preguntándome con cuál propuesta quiero empezar y cuál sería mi primer objetivo.
+
+En esta sesión no cambies nada del portfolio: solo deja todo listo. Al cerrar, deja la nota en BITACORA.md.
+```
+
+Las siguientes veces no hace falta: abre una sesión nueva y di tu objetivo.
+
 ## La regla de oro: una sesión, un objetivo
 
 Cada vez que abras una conversación nueva, pide **una sola cosa**. Cuando esté lista, cierra y abre otra para lo siguiente. Así Codex no se confunde y gastas menos.
