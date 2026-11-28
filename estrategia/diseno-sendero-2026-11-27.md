@@ -10,6 +10,8 @@
 >
 > - **Una sola escena (segunda corrección, mismo día):** el paisaje no desaparece en blanco. El fondo de toda la página es el cielo de la imagen: el paisaje baja, los proyectos van sobre el cielo como hojas blancas y la cumbre emerge de ese mismo cielo. Sin girasoles en el inicio.
 >
+> - **Recorrido en video (tercera corrección, 28 de noviembre):** el paisaje ya no son capas que se deslizan. Es un video generado con IA entre el valle y la cumbre, y el scroll lo hace avanzar y retroceder (referencia de Roiner: el video de midudev, `youtube A4QYEDQCnaQ`). El inicio se mueve solo en bucle. Detalle en `historias/H1-prototipo-notas.md`.
+>
 > El recorrido, el contenido, el código por piezas y el kit de Codex no cambian.
 
 ## 1. Qué se quiere y por qué

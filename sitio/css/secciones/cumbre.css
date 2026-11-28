@@ -1,6 +1,6 @@
-/* Cumbre: el contacto, sobre la vista desde la cima. El borde superior de la imagen es
-   transparente y se funde con el cielo de la página: la cumbre emerge del mismo cielo por
-   el que se subió. Con movimiento, cumbre.js hace que la vista suba y se asiente al llegar. */
+/* Cumbre: el contacto, sobre la vista desde la cima. Con JavaScript la vista la pone el
+   mundo (el último fotograma del recorrido) y esta sección solo lleva el contenido. Sin
+   JavaScript la sección trae su propia imagen. */
 
 .cumbre { position: relative; }
 .cumbre__marco {
@@ -15,7 +15,8 @@
   isolation: isolate;
   background: var(--cielo);
 }
-.cine .cumbre__marco { background: transparent; }
+.js .cumbre__marco { background: transparent; }
+.js .cumbre__imagen { display: none; }
 .cumbre__imagen {
   position: absolute;
   z-index: -1;

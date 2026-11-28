@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Francis Daniella — Product Designer crafting thoughtful digital experiences.">
-  <meta name="theme-color" content="#62abf9">
+  <meta name="theme-color" content="#7fbcf8">
   <title>Francis Daniella — Product Designer</title>
   <link rel="preload" href="fuentes/manrope-500.ttf" as="font" type="font/ttf" crossorigin>
   <script>
@@ -18,12 +18,13 @@
       }
     })(document.documentElement);
   </script>
-  <link rel="stylesheet" href="css/base.css?v=sendero-3">
-  <link rel="stylesheet" href="css/componentes.css?v=sendero-3">
-  <link rel="stylesheet" href="css/secciones/valle.css?v=sendero-3">
-  <link rel="stylesheet" href="css/secciones/mapa.css?v=sendero-3">
-  <link rel="stylesheet" href="css/secciones/paradas.css?v=sendero-3">
-  <link rel="stylesheet" href="css/secciones/cumbre.css?v=sendero-3">
+  <link rel="stylesheet" href="css/base.css?v=sendero-4">
+  <link rel="stylesheet" href="css/componentes.css?v=sendero-4">
+  <link rel="stylesheet" href="css/secciones/mundo.css?v=sendero-4">
+  <link rel="stylesheet" href="css/secciones/valle.css?v=sendero-4">
+  <link rel="stylesheet" href="css/secciones/mapa.css?v=sendero-4">
+  <link rel="stylesheet" href="css/secciones/paradas.css?v=sendero-4">
+  <link rel="stylesheet" href="css/secciones/cumbre.css?v=sendero-4">
 </head>
 <body>
   <a class="sr-only" href="#proyectos"><span data-locale="en" lang="en">Skip to work</span><span data-locale="es" lang="es">Saltar a los proyectos</span></a>
@@ -46,19 +47,22 @@
       <li><a href="#cumbre"><span class="mapa__punto" aria-hidden="true"></span><span class="mapa__nombre"><span data-locale="en" lang="en">Summit</span><span data-locale="es" lang="es">Cumbre</span></span></a></li>
     </ol>
   </nav>
+  <!-- El mundo: el paisaje que queda fijo detrás de toda la página. Los pósters son el primer
+       fotograma de cada tramo; los videos se cargan y se mueven desde js/sendero/mundo.js. -->
+  <div class="mundo" data-mundo aria-hidden="true">
+    <div class="mundo__lienzo">
+      <img class="mundo__poster is-shown" src="imagenes/sendero/poster-valle-1920.webp" srcset="imagenes/sendero/poster-valle-1280.webp 1280w, imagenes/sendero/poster-valle-1920.webp 1920w" sizes="max(100vw, 178vh)" alt="" fetchpriority="high" decoding="async">
+      <img class="mundo__poster" src="imagenes/sendero/poster-media-subida-1920.webp" srcset="imagenes/sendero/poster-media-subida-1280.webp 1280w, imagenes/sendero/poster-media-subida-1920.webp 1920w" sizes="max(100vw, 178vh)" alt="" loading="lazy" decoding="async">
+      <img class="mundo__poster" src="imagenes/sendero/poster-frente-al-tepuy-1920.webp" srcset="imagenes/sendero/poster-frente-al-tepuy-1280.webp 1280w, imagenes/sendero/poster-frente-al-tepuy-1920.webp 1920w" sizes="max(100vw, 178vh)" alt="" loading="lazy" decoding="async">
+      <img class="mundo__poster" src="imagenes/sendero/poster-cumbre-1920.webp" srcset="imagenes/sendero/poster-cumbre-1280.webp 1280w, imagenes/sendero/poster-cumbre-1920.webp 1920w" sizes="max(100vw, 178vh)" alt="" loading="lazy" decoding="async">
+      <video class="mundo__clip" data-clip="tramo-1" muted playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1"></video>
+      <video class="mundo__clip" data-clip="tramo-2" muted playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1"></video>
+      <video class="mundo__clip" data-clip="tramo-3" muted playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1"></video>
+      <video class="mundo__clip mundo__clip--bucle" data-clip="inicio-bucle" muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback tabindex="-1"></video>
+    </div>
+  </div>
   <main id="top">
     <section class="valle" id="valle" aria-labelledby="valle-titulo">
-      <div class="valle__marco">
-        <div class="valle__escena" aria-hidden="true">
-          <picture>
-            <source media="(max-width: 700px) and (orientation: portrait)" srcset="imagenes/sendero/fondo-vertical-800.webp 800w, imagenes/sendero/fondo-vertical-1280.webp 1280w" sizes="max(110vw, 74vh)">
-            <img class="valle__capa valle__capa--lejos" src="imagenes/sendero/lejos-1536.webp" srcset="imagenes/sendero/lejos-1536.webp 1536w, imagenes/sendero/lejos-2400.webp 2400w" sizes="max(116vw, 174vh)" alt="" fetchpriority="high" decoding="async">
-          </picture>
-          <picture>
-            <source media="(max-width: 700px) and (orientation: portrait)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
-            <img class="valle__capa valle__capa--colinas" src="imagenes/sendero/colinas-1536.webp" srcset="imagenes/sendero/colinas-1536.webp 1536w, imagenes/sendero/colinas-2400.webp 2400w" sizes="max(116vw, 174vh)" alt="" decoding="async">
-          </picture>
-        </div>
         <div class="valle__texto">
           <p class="valle__presentacion"><span class="valle__saludo"><span data-locale="en" lang="en">Hey, I’m Francis Daniella 👋</span><span data-locale="es" lang="es">Hola, soy Francis Daniella 👋</span></span><span class="valle__rol"><span data-locale="en" lang="en">Product Designer</span><span data-locale="es" lang="es">Diseñadora de producto</span></span></p>
           <h1 id="valle-titulo"><span data-locale="en" lang="en">I turn complex ideas into clear product experiences.</span><span data-locale="es" lang="es">Convierto ideas complejas en experiencias de producto claras.</span></h1>
@@ -70,10 +74,12 @@
         </ul>
           <a class="button-pair valle__boton" href="#proyectos"><span class="valle__boton-label"><span data-locale="en" lang="en">Explore my work</span><span data-locale="es" lang="es">Explora mi trabajo</span></span><b class="button-pair__icon" aria-hidden="true"><span class="action-icon action-icon--arrow-right" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></b></a>
         </div>
-      </div>
-      <p class="valle__lema"><span data-locale="en" lang="en">Products for the complex and the everyday.</span><span data-locale="es" lang="es">Productos para lo complejo y lo cotidiano.</span></p>
     </section>
-    <section class="paradas section" id="proyectos" aria-labelledby="proyectos-titulo">
+    <!-- Primer tramo: mientras la cámara avanza por el sendero, la frase se enciende sobre el cielo. -->
+    <div class="tramo tramo--1 velo">
+      <p class="lema"><span data-locale="en" lang="en">Products for the complex and the everyday.</span><span data-locale="es" lang="es">Productos para lo complejo y lo cotidiano.</span></p>
+    </div>
+    <section class="paradas section velo" id="proyectos" aria-labelledby="proyectos-titulo">
       <header class="section-title"><h2 id="proyectos-titulo"><span data-locale="en" lang="en">Selected Work</span><span data-locale="es" lang="es">Proyectos seleccionados</span></h2><p class="work-period">2023–2026</p></header>
       <div class="work-grid">
         <a class="work-card selected-work-card" href="casos/carbon-terminal.html" aria-labelledby="project-carbon-title">
@@ -94,6 +100,8 @@
         </article>
       </div>
     </section>
+    <!-- Segundo tramo: el vuelo hasta el tepuy y la subida a la cima. Solo ocupa espacio de scroll. -->
+    <div class="tramo tramo--2" aria-hidden="true"></div>
     <section class="cumbre" id="cumbre" aria-labelledby="cumbre-titulo">
       <div class="cumbre__marco">
         <img class="cumbre__imagen" src="imagenes/sendero/cumbre-1536.webp" srcset="imagenes/sendero/cumbre-1536.webp 1536w, imagenes/sendero/cumbre-2400.webp 2400w" sizes="max(100vw, 150vh)" alt="" aria-hidden="true" loading="lazy" decoding="async">
@@ -107,6 +115,6 @@
   <footer><a class="wordmark" href="#top">francis <span aria-hidden="true">★</span> daniella</a><small><span data-locale="en" lang="en">© 2026 Francis Cova — Designed with care, crafted to last.</span><span data-locale="es" lang="es">© 2026 Francis Cova — Diseñado con cuidado para perdurar.</span></small><div class="social"><a href="https://www.linkedin.com/in/danycovadesign" aria-label="LinkedIn"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 10v7m4 0v-7m0 3c0-4 6-4 6 0v4"/><path d="M7 7h.01"/></svg></a><a href="#cumbre" aria-label="Contact" data-label-es="Contacto"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a><a href="#top" aria-label="Back to top" data-label-es="Volver arriba"><span class="action-icon action-icon--arrow-up" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20V4m-6 6 6-6 6 6"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></span></a></div></footer>
   <script src="vendor/gsap.min.js"></script>
   <script src="vendor/ScrollTrigger.min.js"></script>
-  <script type="module" src="js/main.js?v=sendero-3"></script>
+  <script type="module" src="js/main.js?v=sendero-4"></script>
 </body>
 </html>

@@ -1,18 +1,22 @@
-# Capas del sendero
+# Imágenes del sendero
 
-Imágenes del valle y de la cumbre. No se editan a mano: se generan desde las imágenes fuente de `referencias/sendero/` con:
-
-```bash
-python3 referencias/sendero/preparar-capas.py
-```
+Pósters del recorrido y la imagen de la cumbre. No se editan a mano.
 
 | Archivo | Qué es | Dónde se usa |
 | --- | --- | --- |
-| `lejos-*.webp` | Cielo, tepuyes y bruma. El borde superior es transparente. | Valle, capa del fondo. |
-| `colinas-*.webp` | Las lomas con el sendero, con transparencia arriba. | Valle, capa media. |
-| `fondo-vertical-*.webp` | La escena completa en vertical. El borde superior es transparente. | Valle en teléfonos. |
-| `cumbre-*.webp` | La vista desde la cima. El borde superior es transparente. | Contacto. |
+| `poster-valle-*.webp` | Primer fotograma del tramo 1. | El mundo, en el inicio. |
+| `poster-media-subida-*.webp` | Primer fotograma del tramo 2. | El mundo, detrás de los proyectos. |
+| `poster-frente-al-tepuy-*.webp` | Primer fotograma del tramo 3. | El mundo, a mitad del vuelo. |
+| `poster-cumbre-*.webp` | Último fotograma del tramo 3. | El mundo, en el contacto. |
+| `cumbre-*.webp` | La vista desde la cima, con el borde superior transparente. | Contacto, solo cuando no hay JavaScript. |
 
-Cada una va en dos anchos; el navegador elige según la pantalla. Para cambiar una imagen: se reemplaza el PNG fuente con el mismo nombre y encuadre, y se vuelve a correr el comando.
+Los pósters salen de los propios videos, para que no se note cuándo el video reemplaza a la imagen:
 
-Los bordes transparentes se funden con el color de cielo de la página (`--cielo` en `css/tokens.css`). Si una imagen nueva trae otro azul arriba, hay que ajustar ese color.
+```bash
+bash referencias/sendero/preparar-video.sh          # videos y pósters
+bash referencias/sendero/preparar-video.sh posters  # solo los pósters
+```
+
+`cumbre-*.webp` sale de `python3 referencias/sendero/preparar-capas.py`. Ese script también vuelve a escribir las capas antiguas del valle (`lejos-*`, `colinas-*`, `fondo-vertical-*`), que ya no se usan: si aparecen, se borran.
+
+Si un video nuevo trae otro azul en el borde superior, hay que ajustar `--cielo-video` en `css/tokens.css`.

@@ -1,28 +1,29 @@
 # H1 · Notas de construcción
 
-Versión rehecha el 27 de noviembre de 2026. El plan original (`H1-prototipo-plan.md`) vale para la estructura de `sitio/`, el idioma, el mini mapa y la transición al caso; su parte de ilustración plana quedó descartada.
+Tercera versión, del 28 de noviembre de 2026: el recorrido es un video que el scroll mueve. El plan original (`H1-prototipo-plan.md`) vale para la estructura de `sitio/`, el idioma, el mini mapa y la transición al caso.
 
 ## Decisiones
 
-- **Una sola escena.** El fondo de toda la página es cielo. `--cielo` (#62abf9) es el azul que comparten la imagen del valle y la de la cumbre; las dos tienen el borde superior transparente y se funden con él. A media subida el cielo se aclara a `--cielo-claro` y vuelve al azul antes de la cumbre (`--altura`, que mueve `valle.js`). Solo el pie es papel blanco.
-- **Imagen.** El valle usa dos capas reales: lejos (cielo y tepuyes) y colinas (recortadas por su silueta). Se preparan con `referencias/sendero/preparar-capas.py`. Las fuentes miden 1536 px y se amplían a 2400 px; no se usó un ampliador con IA.
-- **Sin girasoles en el inicio.** Roiner los pidió fuera. La franja generada queda en `referencias/sendero/` por si se retoma; en el sitio solo hay unos pocos en la imagen de la cumbre.
-- **Encuadre.** La escena es un lienzo 3:2 un 16 % más grande que la pantalla y bajado un 13 %, para que el horizonte quede cerca del 60 % de la altura y el cielo sea del texto. En teléfonos usa el fondo vertical de una sola capa, más grande y más abajo.
-- **Texto del inicio.** Todo va en tinta oscura sobre el cielo. El saludo y el rol comparten línea; los tres datos van antes del botón, porque el botón se lee en cualquier parte y los datos no.
-- **Escena de cámara.** Dura un scroll de 1,35 pantallas (1,15 en teléfonos). La cámara sube: las colinas bajan más rápido que los tepuyes y lo último del horizonte se funde con el cielo. Solo anima posición, escala y opacidad. La frase de cierre es la que antes encabezaba los proyectos.
-- **Proyectos.** Se mantiene la grilla de dos columnas aprobada por Dany, ahora como hojas blancas sobre el cielo claro. Suben por debajo de la frase cuando termina la escena.
-- **Cumbre.** La vista sube un poco más despacio que la página y se asienta. Su alto descuenta el del pie (`--pie-alto`) para que, al llegar al final, el contacto no quede bajo la barra.
-- **Barra superior.** Al bajar no hay barra de lado a lado: la firma y el menú flotan como dos piezas blancas. Sobre el valle y la cumbre la firma va sin fondo.
-- **Mini mapa.** El nombre de cada punto solo aparece al pasar el cursor o con foco, para no tapar contenido.
-- **Sin movimiento o sin JavaScript.** La escena queda quieta y completa, la frase aparece debajo como un bloque normal y el cielo de la página es el claro.
-- **Caché.** Los enlaces a CSS y a `main.js` llevan `?v=`; se cambia el valor cuando se publican estilos nuevos.
+- **El mundo.** Detrás de toda la página hay un paisaje fijo (`.mundo`, en `css/secciones/mundo.css`): un lienzo 16:9 que siempre cubre la pantalla, con cuatro pósters y cuatro videos. El contenido va encima. Solo el pie es papel blanco.
+- **El scroll manda.** `js/sendero/mundo.js` no reproduce los videos: traduce el scroll al segundo de cada clip. Al bajar la cámara avanza; al subir, retrocede. Arriba del todo corre un bucle del valle con viento.
+- **Los tramos.** Tramo 1 (valle → proyectos): la cámara avanza por el sendero. En los proyectos espera quieta. Tramos 2 y 3 (proyectos → cumbre): vuela hacia el tepuy de la cascada, sube por su pared y llega a la cima. Cada tramo empieza en el último fotograma del anterior.
+- **Cómo se hicieron los clips.** En Google Flow, a partir del valle y la cumbre ya aprobados. Las peticiones y lo aprendido están en `referencias/sendero/LEEME.md`. Se preparan para la web con `bash referencias/sendero/preparar-video.sh` (un fotograma completo cada 6, dos anchos, y los pósters salen del propio video para que no se note el cambio).
+- **Los masters no están en el repo.** `referencias/sendero/video/` (45 MB) está en `.gitignore`; se pueden volver a bajar del proyecto «Dany · El sendero» de Flow. Lo que usa la web está en `sitio/video/` (32 MB).
+- **Encuadre del inicio.** El lienzo va bajado (13 % de la pantalla; 30 % en teléfonos) y su borde superior se funde con `--cielo-video`, el azul de arriba de los videos: así el texto tiene más cielo. Al avanzar, el lienzo sube a su sitio.
+- **Teléfono.** El 16:9 se recorta en vertical; `TRAMOS[].foco` en `mundo.js` dice qué parte horizontal se sigue en cada tramo. Carga los clips de 1280 px.
+- **Proyectos.** Las hojas blancas van sobre un velo de vidrio esmerilado de lado a lado (`.velo`): el paisaje sigue detrás, desenfocado. El cambio del clip 1 al 2 ocurre detrás del velo.
+- **Cumbre.** El contenido entra cuando la cámara ya se asentó arriba. Sin JavaScript la sección usa su propia imagen (`cumbre-*.webp`).
+- **Sin movimiento.** Con «reducir movimiento», ahorro de datos o sin GSAP no se carga ningún video: el póster cambia según la sección que se lee y la frase va como bloque normal sobre el velo.
+- **Sin girasoles en el inicio.** Solo aparecen unos pocos en la cima.
+- **Texto del inicio, barra superior, mini mapa y caché (`?v=`).** Sin cambios respecto de la versión anterior.
 
 ## Revisado por quien construyó (no cuenta como verificación)
 
-Capturas en 1440 × 900, 1280 × 720 y 390 × 844, en inglés y español, con movimiento reducido y con JavaScript apagado. Sin scroll horizontal y sin imágenes rotas.
+Capturas con Ego en 1440 × 900 y 390 × 844 de todo el recorrido, con «reducir movimiento» y con JavaScript apagado. Los cuatro clips cargan, el video sigue al scroll en los dos sentidos y no hay scroll horizontal. **No se pudo medir la fluidez**: hay que sentirla en un equipo real, sobre todo el velo encima del video.
 
 ## Pendiente
 
+- Que Roiner lo vea andando y diga si el ritmo y el velo van bien.
 - Verificador independiente e informe de H1.
-- Dany no ha visto las imágenes ni confirmado que sus montañas sean tepuyes.
-- Sozialens y PortalFi siguen sin enlace hasta H2.
+- Dany no ha visto las imágenes ni los videos.
+- Sozialens y PortalFi siguen sin enlace hasta H2. En H2 y H3 las nuevas secciones serían más paradas del mismo recorrido.

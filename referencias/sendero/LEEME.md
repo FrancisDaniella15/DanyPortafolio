@@ -102,3 +102,36 @@ Mismo estilo y mismo mundo que la escena anterior. Imagen horizontal 3:2, en la 
 Con las imágenes 1, 2 y 3 en esta carpeta se rehace el inicio: se amplían, se separan cielo, tepuyes y colinas, se optimizan para web y se arma la escena con sus transiciones. Diferencias pequeñas de posición entre capas no importan; se corrigen al integrarlas.
 
 Pendiente de confirmar con Dany: si sus montañas son tepuyes y si quiere la cascada lejana. Ambas cosas se quitan del texto de la imagen 1 sin afectar el resto.
+
+## Recorrido en video (28 de noviembre de 2026)
+
+Roiner pasó como referencia el video de midudev «Crea una Landing ESPECTACULAR con Claude Code» (código en `midudev/mcp-higgsfield-landing`): el recorrido es un video que el scroll hace avanzar y retroceder. Los clips se generaron en **Google Flow** con la cuenta de Roiner (proyecto «Dany · El sendero»), 720p y 8 s, descargados en 1080p («resolución mejorada», sin costo). Gasto total: 304 puntos, contando los intentos descartados.
+
+| Archivo | Qué es | Modelo | Fotogramas |
+| --- | --- | --- | --- |
+| `fotogramas/1-valle.png` | Valle en 16:9 (recorte de `02-fondo-sin-girasoles.png`) | — | — |
+| `fotogramas/2-media-subida.png` | Último fotograma del tramo 1; parada de proyectos | — | — |
+| `fotogramas/2b-frente-al-tepuy.png` | Último fotograma del tramo 2; el tepuy ya grande en pantalla | — | — |
+| `fotogramas/3-cumbre.png` | Cumbre en 16:9 (recorte de `05-cumbre.png`) | — | — |
+| `video/0-inicio-bucle.mp4` | El valle quieto, con viento en el pasto; empieza y termina igual | Veo 3.1 Fast | inicio y fin: `1-valle` |
+| `video/1-valle-a-media-subida.mp4` | La cámara avanza despacio por el sendero | Omni 1.2 Flash | inicio: `1-valle` |
+| `video/2-vuelo-al-tepuy.mp4` | La cámara despega y vuela hacia el mismo tepuy de la cascada, que crece en pantalla | Veo 3.1 Fast | inicio: `2-media-subida` |
+| `video/3-subida-a-la-cima.mp4` | Llega a la pared, sube junto a la cascada, cruza el borde y se asienta en la cima | Veo 3.1 Fast | inicio: `2b-frente-al-tepuy`, fin: `3-cumbre` |
+| `video/vista-previa.mp4` | Los cuatro seguidos, para revisar | — | — |
+
+La carpeta `video/` no está en el repo (pesa 45 MB y está en `.gitignore`): los masters se vuelven a bajar del proyecto de Flow, cada clip en «1080p · Resolución mejorada». Para llevarlos a la web: `bash referencias/sendero/preparar-video.sh`, que escribe `sitio/video/` y los pósters de `sitio/imagenes/sendero/`.
+
+Lo aprendido al generarlos:
+
+- Si la petición describe cómo termina la toma («al final la cámara está a media subida»), Omni corta a otra toma y cambia el estilo. Funciona describir solo el movimiento: «slow, steady forward dolly… one continuous take… no cuts, no scene change».
+- Para unir dos imágenes distintas, Omni 1.2 Flash funde una con otra; Veo 3.1 Fast sí hace el recorrido de cámara. Veo 3.1 Fast deja de estar disponible en Flow el 5 de diciembre de 2026.
+- Cada tramo arranca en el último fotograma del anterior, por eso las uniones casi no se notan.
+- La primera versión iba de media subida a la cumbre en un solo clip y Roiner la rechazó: a mitad de camino el tepuy se convertía en otro («pareciera que cambia la escena en vez de acercarse más a la cumbre»). Se partió en dos tramos y se le pidió al modelo que la misma montaña se mantenga en cuadro y solo crezca; la pared de roca tapa la vista justo antes de la cima, así el cambio al paisaje del amanecer se siente como llegar arriba.
+- Flow a veces responde «No se ha podido generar este vídeo» y devuelve los puntos; al repetir la misma petición funcionó.
+
+Peticiones usadas (en inglés, tal cual):
+
+- **Bucle:** «Locked-off static camera, no camera movement at all. A calm living landscape: the grass and wildflowers sway very gently in a light breeze, thin mist drifts slowly in front of the distant table mountains, the waterfall shimmers softly. Nothing else changes. The last frame is identical to the first so the shot loops seamlessly. Same painterly illustrated style, same light.»
+- **Tramo 1:** «A slow, steady forward dolly shot along the dirt path. One continuous take from the first frame to the last: the camera simply travels forward, following the path as it curves between the flower-covered hills, getting gradually closer to the table mountain. The landscape, the painterly illustrated style, the colors and the light stay exactly the same for the whole shot. Flowers and grass sway softly. No cuts, no scene change, no transition, no time jump.»
+- **Tramo 2:** «One continuous shot, no cuts. The camera lifts gently off the dirt path and flies straight ahead, low over the flower hills, toward the large table mountain with the waterfall on the horizon. That same mountain stays in the frame for the whole shot, keeps its exact shape and its waterfall, and simply grows steadily larger as the camera gets closer. The meadow hills pass below. Clear blue morning sky with thin mist only at the foot of the mountain. No other mountain appears and the scene never changes. Smooth constant speed. Same painterly illustrated style and same colors as the first frame.»
+- **Tramo 3:** «One continuous shot, no cuts and no dissolves. The camera keeps flying straight toward the same large table mountain with the waterfall. The mountain keeps its shape and grows until its rock wall and the waterfall fill the whole frame. Then the camera rises straight up along the cliff face beside the waterfall, clears the top edge of the mountain, and settles on its flat rocky summit with a few sunflowers, looking out over a sea of low clouds and distant table mountains at golden sunrise. We arrive on top of that same mountain; the scene never switches to a different place. Smooth constant motion. Same painterly illustrated style throughout.»

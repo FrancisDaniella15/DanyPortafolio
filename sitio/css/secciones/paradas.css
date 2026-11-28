@@ -1,6 +1,6 @@
-.paradas { max-width: var(--work-max); }
-/* Con la escena de cámara, los proyectos suben por debajo de la frase cuando termina. */
-.cine .paradas { position: relative; z-index: 1; margin-top: -22svh; padding-top: 40px; }
+/* Los proyectos van sobre el velo (ver .velo en mundo.css): el paisaje sigue detrás,
+   desenfocado. El relleno de arriba y abajo deja sitio a los bordes difusos del velo. */
+.paradas { max-width: var(--work-max); padding-block: clamp(170px, 22svh, 230px); }
 .section-title { text-align: center; margin-bottom: 48px; }
 .section-title h2 { margin: 0 0 16px; }
 .work-period {
@@ -15,7 +15,7 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--work-row-gap) var(--work-column-gap);
 }
-/* Cada proyecto es una hoja de papel que flota sobre el cielo. */
+/* Cada proyecto es una hoja de papel sobre el paisaje. */
 .work-card {
   position: relative;
   display: block;

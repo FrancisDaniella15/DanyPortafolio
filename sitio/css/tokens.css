@@ -101,11 +101,13 @@
   }
 }
 
-/* Sendero. El cielo es el fondo de toda la página: --cielo es el azul que comparten el
-   valle y la cumbre (las imágenes se funden con él); --cielo-claro es el cielo a media
-   subida, donde van los proyectos. */
+/* Sendero. --cielo-video es el azul del borde superior de los videos del recorrido: el
+   mundo lo usa de fondo para que el cielo siga más arriba del cuadro. --cielo-claro tiñe
+   el velo de los proyectos y es el fondo de las páginas de caso. --cielo queda para la
+   cumbre cuando no hay JavaScript. */
 :root {
   --cielo: #62abf9;
+  --cielo-video: #7fbcf8;
   --cielo-claro: #dcebfd;
   --sol: #f2df85;
 }
