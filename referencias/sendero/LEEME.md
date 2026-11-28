@@ -127,6 +127,7 @@ Lo aprendido al generarlos:
 - Para unir dos imágenes distintas, Omni 1.2 Flash funde una con otra; Veo 3.1 Fast sí hace el recorrido de cámara. Veo 3.1 Fast deja de estar disponible en Flow el 5 de diciembre de 2026.
 - Cada tramo arranca en el último fotograma del anterior, por eso las uniones casi no se notan.
 - La primera versión iba de media subida a la cumbre en un solo clip y Roiner la rechazó: a mitad de camino el tepuy se convertía en otro («pareciera que cambia la escena en vez de acercarse más a la cumbre»). Se partió en dos tramos y se le pidió al modelo que la misma montaña se mantenga en cuadro y solo crezca; la pared de roca tapa la vista justo antes de la cima, así el cambio al paisaje del amanecer se siente como llegar arriba.
+- Un clip «con la cámara quieta» no sale quieto de verdad: todo el cuadro tiembla un poco y las texturas parpadean. Se arregla al prepararlo (ver el bloque del bucle en `preparar-video.sh`), no volviendo a generar.
 - Flow a veces responde «No se ha podido generar este vídeo» y devuelve los puntos; al repetir la misma petición funcionó.
 
 Peticiones usadas (en inglés, tal cual):

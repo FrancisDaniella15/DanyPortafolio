@@ -26,6 +26,9 @@ const TRAMOS = [
   { clip: 'tramo-3', foco: [0.52, 0.6] },
 ];
 
+// Cambiar este número cuando se reemplace algún video: obliga al navegador a bajarlo de nuevo.
+const VERSION_VIDEO = 2;
+
 const suave = (x) => { const t = Math.min(1, Math.max(0, x)); return t * t * (3 - 2 * t); };
 
 if (mundo) {
@@ -44,7 +47,7 @@ if (mundo) {
     raiz.classList.add('cine');   // los tramos pasan a ocupar su espacio de scroll
 
     const ancho = window.matchMedia('(max-width: 800px)').matches ? 1280 : 1920;
-    const clip = (nombre) => ({ el: mundo.querySelector(`[data-clip="${nombre}"]`), src: `video/${nombre}-${ancho}.mp4`, listo: false, destino: 0 });
+    const clip = (nombre) => ({ el: mundo.querySelector(`[data-clip="${nombre}"]`), src: `video/${nombre}-${ancho}.mp4?v=${VERSION_VIDEO}`, listo: false, destino: 0 });
     const bucle = clip('inicio-bucle');
     const clips = TRAMOS.map((tramo) => clip(tramo.clip));
 
