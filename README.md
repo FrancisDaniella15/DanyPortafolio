@@ -2,6 +2,15 @@
 
 Portfolio de Francis Daniella (Dany Cova), Product Designer. Lanzamiento objetivo: 20 de noviembre de 2026.
 
+> **Estado al 28 de noviembre de 2026: hay dos propuestas y Dany elige.** Para verlas: `python3 -m http.server 4190` y abrir `http://localhost:4190/`.
+>
+> | Propuesta | Carpeta | Idea |
+> | --- | --- | --- |
+> | A · El sendero | [`sitio/`](sitio/index.html) | Subida del valle a la cumbre; un video de fondo avanza con el scroll. |
+> | B · La onda | [`web/propuesta-2026/`](web/propuesta-2026/index.html) | Una onda de color acompaña la página y crece entre secciones. |
+>
+> **Para trabajar con Codex:** [GUIA-DANY.md](GUIA-DANY.md) (cómo pedir cambios), [AGENTS.md](AGENTS.md) (lo que lee Codex), [DESIGN.md](DESIGN.md) (reglas visuales) y [BITACORA.md](BITACORA.md) (qué se hizo en cada sesión).
+
 > **Última actualización:** [ACTUALIZACION.md](ACTUALIZACION.md) resume qué se hizo, cómo probarlo y qué queda pendiente.
 
 **Prototipo de información · 3 de noviembre:** [portada con Brass / Noir](web/prototipo-portfolio/index.html) y [estructura aplicada](contenido/estructura-aplicada.md). Organiza los textos compartidos en seis bloques y conecta los tres casos. Es una prueba independiente; la web con intro HELLO permanece en `web/index.html`.

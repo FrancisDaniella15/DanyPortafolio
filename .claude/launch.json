@@ -2,6 +2,16 @@
   "version": "0.0.1",
   "configurations": [
     {
+      "name": "portafolio",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4190"
+      ],
+      "port": 4190
+    },
+    {
       "name": "portfolio-web",
       "runtimeExecutable": "python3",
       "runtimeArgs": [

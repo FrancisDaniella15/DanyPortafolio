@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Portfolio de Francis Daniella · Dos propuestas</title>
+  <link rel="stylesheet" href="sitio/css/fuentes.css">
+  <style>
+    /* Portada de trabajo: sirve para entrar a cada propuesta. No es parte del portfolio
+       publicado; cuando Dany elija una, esta página se reemplaza por la elegida. */
+    :root { --tinta: #171717; --texto: #4c4c4c; --papel: #faf9f6; --borde: #e3e2de; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--papel); color: var(--texto); font: 400 16px/1.55 "Manrope", Arial, sans-serif; }
+    main { max-width: 1180px; margin: 0 auto; padding: clamp(40px, 8vh, 96px) 5.5% 64px; }
+    h1 { margin: 0 0 12px; color: var(--tinta); font-size: clamp(32px, 4.4vw, 56px); font-weight: 500; line-height: 1.05; letter-spacing: -.04em; text-wrap: balance; }
+    main > p { max-width: 60ch; margin: 0; }
+    .propuestas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin: clamp(32px, 6vh, 64px) 0 0; padding: 0; list-style: none; }
+    .propuesta { display: block; color: inherit; text-decoration: none; border-radius: 20px; }
+    .propuesta:focus-visible { outline: 2px solid #2458aa; outline-offset: 6px; }
+    .propuesta__imagen { aspect-ratio: 16 / 10; overflow: hidden; border-radius: 20px; background: var(--borde); }
+    .propuesta__imagen img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale .4s cubic-bezier(.22, 1, .36, 1); }
+    .propuesta h2 { margin: 20px 0 6px; color: var(--tinta); font-size: 26px; font-weight: 500; letter-spacing: -.025em; }
+    .propuesta p { margin: 0; max-width: 46ch; }
+    .propuesta__abrir { display: inline-block; margin-top: 16px; padding: 12px 18px; border-radius: 10px; background: var(--tinta); color: #fff; font-size: 14px; font-weight: 500; }
+    footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--borde); font-size: 14px; }
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) { .propuesta:hover img { scale: 1.03; } }
+    @media (max-width: 760px) { .propuestas { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Dos propuestas para el portfolio</h1>
+    <p>Las dos usan los mismos proyectos y textos. Cambia cómo se cuenta la historia. Ábrelas, recórrelas de arriba abajo y quédate con la que más se parezca a ti.</p>
+    <ul class="propuestas">
+      <li>
+        <a class="propuesta" href="sitio/">
+          <div class="propuesta__imagen"><img src="sitio/imagenes/sendero/poster-valle-1280.webp" alt="Valle de flores con un sendero que lleva a un tepuy con una cascada"></div>
+          <h2>A · El sendero</h2>
+          <p>La página es una subida del valle a la cumbre. Al bajar, la cámara avanza por el paisaje: los proyectos giran sobre el sendero y el contacto espera en la cima.</p>
+          <span class="propuesta__abrir">Abrir El sendero</span>
+        </a>
+      </li>
+      <li>
+        <a class="propuesta" href="web/propuesta-2026/">
+          <div class="propuesta__imagen"><img src="portada/la-onda.jpg" alt="Portada con una onda de color lavanda junto al titular"></div>
+          <h2>B · La onda</h2>
+          <p>Una onda de color, como una onda de sonido, acompaña toda la página y crece entre una sección y la siguiente. Los proyectos giran en un aro.</p>
+          <span class="propuesta__abrir">Abrir La onda</span>
+        </a>
+      </li>
+    </ul>
+    <footer>Página de trabajo. Para volver aquí desde una propuesta, usa el botón «atrás» del navegador.</footer>
+  </main>
+</body>
+</html>
