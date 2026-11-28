@@ -53,58 +53,46 @@
 /* El contenido va por encima del mundo. */
 main, footer { position: relative; z-index: 1; }
 
-/* Velo: una franja de vidrio esmerilado de lado a lado, para leer contenido encima del
-   paisaje sin taparlo. Se desvanece arriba y abajo. */
-.velo { position: relative; isolation: isolate; }
-.velo::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 100vw;
-  translate: -50%;
-  background: color-mix(in oklab, var(--cielo-claro) 62%, transparent);
-  -webkit-backdrop-filter: blur(22px) saturate(1.1);
-  backdrop-filter: blur(22px) saturate(1.1);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 150px, #000 calc(100% - 150px), transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0, #000 150px, #000 calc(100% - 150px), transparent 100%);
-}
-
-/* Tramos: espacio de scroll durante el que la cámara avanza. Sin la escena de video
-   (sin JavaScript o con «reducir movimiento») el primero es un bloque normal con la frase
-   y el segundo no ocupa nada. mundo.js añade .cine a <html> cuando hay movimiento. */
-.tramo--2 { display: none; }
+/* Primer tramo: espacio de scroll durante el que la cámara empieza a avanzar y la frase se
+   enciende. Sin la escena de video (sin JavaScript o con «reducir movimiento») es un bloque
+   normal, con la frase en un panel de vidrio. mundo.js añade .cine a <html> cuando hay
+   movimiento. */
+.tramo { padding-inline: var(--page-gutter); }
 .lema {
-  margin: 0;
-  padding: clamp(150px, 20svh, 220px) var(--page-gutter);
+  max-width: 900px;
+  margin: 8svh auto;
+  padding: clamp(40px, 7svh, 72px) clamp(24px, 4vw, 56px);
   text-align: center;
   color: var(--text-heading);
   font: 500 clamp(34px, 5.4vw, 84px)/1.04 var(--font-display);
   letter-spacing: -.035em;
   text-wrap: balance;
+  background: color-mix(in oklab, var(--paper) 48%, transparent);
+  -webkit-backdrop-filter: blur(22px) saturate(1.2);
+  backdrop-filter: blur(22px) saturate(1.2);
+  border-radius: 24px;
 }
 .lema > span { display: block; max-width: 17ch; margin-inline: auto; }
 
 /* Con movimiento: el primer tramo se monta sobre el valle para que la frase se quede fija
-   en el cielo mientras la cámara avanza; no tiene velo ni recibe clics. */
+   en el cielo mientras la cámara avanza; va suelta, sin vidrio, y no recibe clics. */
 .cine .tramo--1 {
-  height: 225svh;
+  height: 185svh;
   margin-top: -100svh;
   pointer-events: none;
 }
-.cine .tramo--1::before { content: none; }
 .cine .lema {
   position: sticky;
   top: 0;
-  padding-block: clamp(120px, 17svh, 190px) 0;
+  max-width: none;
+  margin: 0;
+  padding: clamp(120px, 17svh, 190px) 0 0;
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
-.cine .tramo--2 { display: block; height: 280svh; }
 
 @media (max-width: 700px) and (orientation: portrait) {
   .mundo { --baja-max: 30lvh; }
   .mundo__lienzo { translate: calc(var(--foco, .68) * -100%) calc(var(--baja, 1) * var(--baja-max)); }
-  .velo::before { -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
-  .cine .tramo--2 { height: 240svh; }
 }

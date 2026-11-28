@@ -13,7 +13,9 @@ Tercera versión, del 28 de noviembre de 2026: el recorrido es un video que el s
 - **Los masters no están en el repo.** `referencias/sendero/video/` (45 MB) está en `.gitignore`; se pueden volver a bajar del proyecto «Dany · El sendero» de Flow. Lo que usa la web está en `sitio/video/` (32 MB).
 - **Encuadre del inicio.** El lienzo va bajado (13 % de la pantalla; 30 % en teléfonos) y su borde superior se funde con `--cielo-video`, el azul de arriba de los videos: así el texto tiene más cielo. Al avanzar, el lienzo sube a su sitio.
 - **Teléfono.** El 16:9 se recorta en vertical; `TRAMOS[].foco` en `mundo.js` dice qué parte horizontal se sigue en cada tramo. Carga los clips de 1280 px.
-- **Proyectos.** Las hojas blancas van sobre un velo de vidrio esmerilado de lado a lado (`.velo`): el paisaje sigue detrás, desenfocado. El cambio del clip 1 al 2 ocurre detrás del velo.
+- **Contenido como paradas** (`css/secciones/paradas.css`). Dos tratamientos: texto grande y suelto donde el cuadro tiene cielo (proyectos, frase, contacto) y panel de vidrio (`.vidrio`) para lo que lleva párrafos (trayectoria, sobre mí). Nada de tarjetas blancas ni de desenfocar todo el paisaje: Roiner lo eligió entre tres bocetos (`estrategia/boceto-tratamientos.jpg`).
+- **Reparto del video.** El tramo 1 dura desde el inicio hasta el cuarto proyecto; el tramo 2 corre durante «Mi trayectoria» y el 3 durante «Sobre mí», cuyos paneles quedan fijos (`position: sticky`) mientras la cámara vuela. El cambio del clip 1 al 2 ya no queda escondido: se nota un salto leve en las flores.
+- **Textos.** Trayectoria y sobre mí son los aprobados de `web/propuesta-2026/`, sin cambios. El proyecto con caso lleva un botón con flecha, sin etiqueta nueva.
 - **Cumbre.** El contenido entra cuando la cámara ya se asentó arriba. Sin JavaScript la sección usa su propia imagen (`cumbre-*.webp`).
 - **Sin movimiento.** Con «reducir movimiento», ahorro de datos o sin GSAP no se carga ningún video: el póster cambia según la sección que se lee y la frase va como bloque normal sobre el velo.
 - **Sin girasoles en el inicio.** Solo aparecen unos pocos en la cima.
@@ -28,4 +30,5 @@ Capturas con Ego en 1440 × 900 y 390 × 844 de todo el recorrido, con «reducir
 - Que Roiner lo vea andando y diga si el ritmo y el velo van bien.
 - Verificador independiente e informe de H1.
 - Dany no ha visto las imágenes ni los videos.
-- Sozialens y PortalFi siguen sin enlace hasta H2. En H2 y H3 las nuevas secciones serían más paradas del mismo recorrido.
+- Sozialens y PortalFi siguen sin enlace hasta H2. Faltan las apps con IA y el historial completo de trayectoria.
+- Si el sendero se queda corto para cuatro proyectos, se puede alargar con uno o dos clips más de Flow.

@@ -4,9 +4,9 @@ import { conMovimiento } from '../movimiento.js';
 // Aquí se decide qué se ve en cada punto del scroll:
 //
 //   arriba del todo        el valle «respira» en bucle (inicio-bucle)
-//   valle → proyectos      tramo 1: la cámara avanza por el sendero
-//   proyectos              la cámara espera quieta, detrás del velo
-//   proyectos → cumbre     tramo 2 (vuelo al tepuy) y tramo 3 (subida a la cima)
+//   valle y proyectos      tramo 1: la cámara avanza por el sendero, de proyecto en proyecto
+//   trayectoria            tramo 2: vuelo hacia el tepuy
+//   sobre mí               tramo 3: subida por la cascada hasta la cima
 //   cumbre                 la cámara queda quieta en la vista del amanecer
 //
 // Los videos no se reproducen: el scroll fija en qué segundo va cada uno. Por eso al subir
@@ -39,10 +39,10 @@ if (mundo) {
 
   conMovimiento(() => {
     const valle = document.querySelector('.valle');
-    const proyectos = document.querySelector('.paradas');
-    const vuelo = document.querySelector('.tramo--2');
+    const ultimoProyecto = document.querySelector('.parada--proyecto:last-of-type');
+    const vuelo = document.querySelector('#trayectoria');
     const cumbre = document.querySelector('.cumbre');
-    if (!valle || !proyectos || !vuelo || !cumbre) return undefined;
+    if (!valle || !ultimoProyecto || !vuelo || !cumbre) return undefined;
     conEscena = true;
     raiz.classList.add('cine');   // los tramos pasan a ocupar su espacio de scroll
 
@@ -53,7 +53,6 @@ if (mundo) {
 
     // p1 va de 0 a 1 durante el tramo 1; p2 va de 0 a 2 durante los tramos 2 y 3.
     const avance = { p1: 0, p2: 0 };
-    let pasoProyectos = false;   // pasada la mitad de los proyectos ya espera el tramo 2
     let visible = null;
 
     // Lleva un clip al punto t (0 a 1). Si el navegador aún está buscando el fotograma
@@ -70,7 +69,7 @@ if (mundo) {
     const pintar = () => {
       let indice = 0;
       let t = avance.p1;
-      if (avance.p2 > 0 || pasoProyectos) {
+      if (avance.p2 > 0) {
         indice = avance.p2 < 1 ? 1 : 2;
         t = avance.p2 < 1 ? avance.p2 : avance.p2 - 1;
       }
@@ -127,17 +126,11 @@ if (mundo) {
 
     const tramo1 = gsap.to(avance, {
       p1: 1, ease: 'none', onUpdate: pintar,
-      scrollTrigger: { trigger: valle, start: 'top top', endTrigger: proyectos, end: 'top 75%', scrub: 0.6 },
+      scrollTrigger: { trigger: valle, start: 'top top', endTrigger: ultimoProyecto, end: 'top 25%', scrub: 0.6 },
     });
     const tramo2 = gsap.to(avance, {
       p2: 2, ease: 'none', onUpdate: pintar,
-      scrollTrigger: { trigger: vuelo, start: 'top 85%', endTrigger: cumbre, end: 'top 14%', scrub: 0.6 },
-    });
-    const mitad = ScrollTrigger.create({
-      trigger: proyectos,
-      start: 'center center',
-      onEnter: () => { pasoProyectos = true; pintar(); },
-      onLeaveBack: () => { pasoProyectos = false; pintar(); },
+      scrollTrigger: { trigger: vuelo, start: 'top 80%', endTrigger: cumbre, end: 'top 14%', scrub: 0.6 },
     });
     pintar();
 
@@ -148,7 +141,7 @@ if (mundo) {
       vivo = false;
       conEscena = false;
       window.removeEventListener('load', refrescar);
-      tramo1.kill(); tramo2.kill(); mitad.kill();
+      tramo1.kill(); tramo2.kill();
       [bucle, ...clips].forEach((c) => { c.el.pause(); c.el.classList.remove('is-shown'); });
       raiz.classList.remove('cine');
       quieta();
@@ -156,7 +149,7 @@ if (mundo) {
   });
 
   // Sin escena: el póster acompaña a la sección que se lee. Nada se mueve con el scroll.
-  const secciones = [['.valle', 0], ['.paradas', 1], ['.cumbre', 3]]
+  const secciones = [['.valle', 0], ['.paradas', 1], ['#trayectoria', 2], ['#sobre-mi', 2], ['.cumbre', 3]]
     .map(([selector, poster]) => ({ el: document.querySelector(selector), poster }))
     .filter((seccion) => seccion.el);
   function quieta() {
