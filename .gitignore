@@ -2,3 +2,6 @@
 # Ver referencias/sendero/LEEME.md.
 referencias/sendero/video/
 .DS_Store
+
+# Mapa del proyecto (graphify): la caché se regenera sola.
+graphify-out/cache/

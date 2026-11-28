@@ -1,0 +1,302 @@
+{
+  "propuesta-musica/cabeceras.js": {
+    "mtime": 1795804084.023468,
+    "seen": 1795878285.59979,
+    "ast_hash": "cb09cadf0cd3df21b99d0e133b13eb55",
+    "semantic_hash": ""
+  },
+  "propuesta-musica/design-system/guide.js": {
+    "mtime": 1795804084.02999,
+    "seen": 1795878285.599793,
+    "ast_hash": "0bfdd95a5ccee9d5e31057869a827f5c",
+    "semantic_hash": ""
+  },
+  "propuesta-musica/design-system/halaska-type-audit.json": {
+    "mtime": 1795804084.030062,
+    "seen": 1795878285.599794,
+    "ast_hash": "0c49e36b89377fddc67f172c501b861e",
+    "semantic_hash": ""
+  },
+  "propuesta-musica/design-system/icons/manifest.json": {
+    "mtime": 1795804084.0307744,
+    "seen": 1795878285.599794,
+    "ast_hash": "e8669a997a3b8a0fc38c7f586e9938af",
+    "semantic_hash": ""
+  },
+  "propuesta-musica/estudios-de-luz.js": {
+    "mtime": 1795804084.0353096,
+    "seen": 1795878285.5997949,
+    "ast_hash": "44ac9ead2fd2ee42f2ad5d9f684f250a",
+    "semantic_hash": ""
+  },
+  "propuesta-musica/main.js": {
+    "mtime": 1795877732.4908392,
+    "seen": 1795878285.5997949,
+    "ast_hash": "619d86614c674b741fb6afb340685560",
+    "semantic_hash": ""
+  },
+  "propuesta-musica/onda.js": {
+    "mtime": 1795877732.491174,
+    "seen": 1795878285.5997949,
+    "ast_hash": "9b007e0ae5f7bd24f0243e48a96a8bef",
+    "semantic_hash": ""
+  },
+  "propuesta-sendero/js/idioma.js": {
+    "mtime": 1795877732.377514,
+    "seen": 1795878285.599796,
+    "ast_hash": "efb295b57fe7df1d0a1e778bd3f893b0",
+    "semantic_hash": ""
+  },
+  "propuesta-sendero/js/main.js": {
+    "mtime": 1795877732.377658,
+    "seen": 1795878285.599796,
+    "ast_hash": "472be06b8679a9c442894dd69a52e51e",
+    "semantic_hash": ""
+  },
+  "propuesta-sendero/js/movimiento.js": {
+    "mtime": 1795877732.377833,
+    "seen": 1795878285.599796,
+    "ast_hash": "9f91edc33882f5186e0f4b7243ee41f6",
+    "semantic_hash": ""
+  },
+  "propuesta-sendero/js/secciones/aro.js": {
+    "mtime": 1795877894.0026257,
+    "seen": 1795878285.599797,
+    "ast_hash": "b49b0ceb06adcf390cc286fdb7f591bb",
+    "semantic_hash": ""
+  },
+  "propuesta-sendero/js/secciones/cumbre.js": {
+    "mtime": 1795877732.3782408,
+    "seen": 1795878285.599797,
+    "ast_hash": "1334f3a8943d67fb98111833604041fd",
+    "semantic_hash": ""
+  },
+  "propuesta-sendero/js/secciones/paradas.js": {
+    "mtime": 1795877732.3783987,
+    "seen": 1795878285.599798,
+    "ast_hash": "050ab261944ed48ea3ee15b3fb1fd7fb",
+    "semantic_hash": ""
+  },
+  "propuesta-sendero/js/sendero/mapa.js": {
+    "mtime": 1795877732.3786771,
+    "seen": 1795878285.599798,
+    "ast_hash": "e6e1e4b131d547c9345fee6ad2b59d5b",
+    "semantic_hash": ""
+  },
+  "propuesta-sendero/js/sendero/mundo.js": {
+    "mtime": 1795877732.378846,
+    "seen": 1795878285.599798,
+    "ast_hash": "dc3b2f46f592bbda0f69f4cc0d2c028d",
+    "semantic_hash": ""
+  },
+  "propuesta-sendero/js/sendero/valle.js": {
+    "mtime": 1795877732.3793454,
+    "seen": 1795878285.5997992,
+    "ast_hash": "19c660bc165936101d3bc59f3a9e57a5",
+    "semantic_hash": ""
+  },
+  "skills-lock.json": {
+    "mtime": 1795877732.4885426,
+    "seen": 1795878285.5997992,
+    "ast_hash": "169f52cd65a43b1d9a2cd693e593ea51",
+    "semantic_hash": ""
+  },
+  "ACTUALIZACION.md": {
+    "mtime": 1795877893.9970016,
+    "seen": 1795878285.5997992,
+    "ast_hash": "10242fb6f1c40072707d0ef96974538b",
+    "semantic_hash": ""
+  },
+  "AGENTS.md": {
+    "mtime": 1795877903.333896,
+    "seen": 1795878285.5998,
+    "ast_hash": "53529365349849344397071657c1bece",
+    "semantic_hash": ""
+  },
+  "BITACORA.md": {
+    "mtime": 1795877893.9973328,
+    "seen": 1795878285.5998,
+    "ast_hash": "262f42adc6869eb978b78859206c375c",
+    "semantic_hash": ""
+  },
+  "DESIGN.md": {
+    "mtime": 1795877893.9974556,
+    "seen": 1795878285.5998,
+    "ast_hash": "b379791a26a66c7506c639a4aef784df",
+    "semantic_hash": ""
+  },
+  "GUIA-DANY.md": {
+    "mtime": 1795877732.2649417,
+    "seen": 1795878285.599801,
+    "ast_hash": "6725a66322a7333f5eaa175ce195ee73",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1795877913.4257693,
+    "seen": 1795878285.599801,
+    "ast_hash": "57a4a4154a9d0944bf2c488b8eca06a9",
+    "semantic_hash": ""
+  },
+  "index.html": {
+    "mtime": 1795877894.0002463,
+    "seen": 1795878285.599802,
+    "ast_hash": "307569760d7655b1f45159132c8fe1f0",
+    "semantic_hash": ""
+  },
+  "propuesta-musica/cabeceras.html": {
+    "mtime": 1795804084.0234056,
+    "seen": 1795878285.599802,
+    "ast_hash": "ae07f23fd1622a4d092f940c2ff875ba",
+    "semantic_hash": ""
+  },
+  "propuesta-musica/carbon-terminal.html": {
+    "mtime": 1795804084.0235987,
+    "seen": 1795878285.599802,
+    "ast_hash": "747cd6589b56c074a5cac413b989c1de",
+    "semantic_hash": ""
+  },
+  "propuesta-musica/design-system/README.md": {
+    "mtime": 1795877732.4891078,
+    "seen": 1795878285.599803,
+    "ast_hash": "532eaaa7fe9ba72069a32dfdea56dc23",
+    "semantic_hash": ""
+  },
+  "propuesta-musica/design-system/fonts/anekbangla-OFL.txt": {
+    "mtime": 1795804084.0281885,
+    "seen": 1795878285.599803,
+    "ast_hash": "26e5ec398edabccb66807465fb44293b",
+    "semantic_hash": ""
+  },
+  "propuesta-musica/design-system/fonts/manrope-OFL.txt": {
+    "mtime": 1795804084.0297759,
+    "seen": 1795878285.599803,
+    "ast_hash": "a216ac8723e9b95b204d3bc619ebcabd",
+    "semantic_hash": ""
+  },
+  "propuesta-musica/design-system/index.html": {
+    "mtime": 1795877732.4894783,
+    "seen": 1795878285.599804,
+    "ast_hash": "50727b2b2314be3f0aecd5fd8de5ebbb",
+    "semantic_hash": ""
+  },
+  "propuesta-musica/estudios-de-luz.html": {
+    "mtime": 1795804084.0352592,
+    "seen": 1795878285.599804,
+    "ast_hash": "f7640dcc229539c9dddeb8ec6937dc28",
+    "semantic_hash": ""
+  },
+  "propuesta-musica/index.html": {
+    "mtime": 1795877732.4897926,
+    "seen": 1795878285.599804,
+    "ast_hash": "cc6590c571cc49810db06f4200c75540",
+    "semantic_hash": ""
+  },
+  "propuesta-musica/portalfi.html": {
+    "mtime": 1795804084.0355618,
+    "seen": 1795878285.5998049,
+    "ast_hash": "670698dc3174a5e210d992332495a735",
+    "semantic_hash": ""
+  },
+  "propuesta-musica/sozialens.html": {
+    "mtime": 1795804084.0356188,
+    "seen": 1795878285.5998049,
+    "ast_hash": "7b8b825e5e55fea01444a545cdd63386",
+    "semantic_hash": ""
+  },
+  "propuesta-sendero/casos/carbon-terminal.html": {
+    "mtime": 1795877732.3521245,
+    "seen": 1795878285.599806,
+    "ast_hash": "5768f1a500afd12bb55c76d3f4692d51",
+    "semantic_hash": ""
+  },
+  "propuesta-sendero/index.html": {
+    "mtime": 1795877732.3772185,
+    "seen": 1795878285.599806,
+    "ast_hash": "5fe52f853bbb83c1f9f068740ab490eb",
+    "semantic_hash": ""
+  },
+  "propuesta-musica/design-system/icons/arrow-down.svg": {
+    "mtime": 1795804084.0302007,
+    "seen": 1795878285.599806,
+    "ast_hash": "8f1830aba778b772562cb267e0aa9ee7",
+    "semantic_hash": ""
+  },
+  "propuesta-musica/design-system/icons/arrow-left.svg": {
+    "mtime": 1795804084.0302558,
+    "seen": 1795878285.599807,
+    "ast_hash": "341f586fdfadf98d0da30b4c1ec88d99",
+    "semantic_hash": ""
+  },
+  "propuesta-musica/design-system/icons/arrow-right.svg": {
+    "mtime": 1795804084.0303168,
+    "seen": 1795878285.599807,
+    "ast_hash": "a2f8acd448590fb69fa5ba0d3e1ec3dc",
+    "semantic_hash": ""
+  },
+  "propuesta-musica/design-system/icons/arrow-up-right.svg": {
+    "mtime": 1795804084.0303724,
+    "seen": 1795878285.599808,
+    "ast_hash": "f03835bf061f992f44dc77bf9ef00fc9",
+    "semantic_hash": ""
+  },
+  "propuesta-musica/design-system/icons/arrow-up.svg": {
+    "mtime": 1795804084.0304248,
+    "seen": 1795878285.599808,
+    "ast_hash": "f806d53a70476c9933964cafbe1c0921",
+    "semantic_hash": ""
+  },
+  "propuesta-musica/design-system/icons/check.svg": {
+    "mtime": 1795804084.0304816,
+    "seen": 1795878285.599808,
+    "ast_hash": "69151ccbb80d3a7a8ec14ae27f6a0d5e",
+    "semantic_hash": ""
+  },
+  "propuesta-musica/design-system/icons/close.svg": {
+    "mtime": 1795804084.0305326,
+    "seen": 1795878285.599809,
+    "ast_hash": "2c4428aa677e68024b671e0ea44cc6ff",
+    "semantic_hash": ""
+  },
+  "propuesta-musica/design-system/icons/download.svg": {
+    "mtime": 1795804084.0305815,
+    "seen": 1795878285.599809,
+    "ast_hash": "0fa821ac2f3c2602d3c8d5e25c5ed1df",
+    "semantic_hash": ""
+  },
+  "propuesta-musica/design-system/icons/globe.svg": {
+    "mtime": 1795804084.0306323,
+    "seen": 1795878285.599809,
+    "ast_hash": "04f11f1704c3ced9602b759f8f71a339",
+    "semantic_hash": ""
+  },
+  "propuesta-musica/design-system/icons/linkedin.svg": {
+    "mtime": 1795804084.030678,
+    "seen": 1795878285.5998101,
+    "ast_hash": "6c444d6d91abc7eb2a561fef044d2cf6",
+    "semantic_hash": ""
+  },
+  "propuesta-musica/design-system/icons/mail.svg": {
+    "mtime": 1795804084.0307224,
+    "seen": 1795878285.5998101,
+    "ast_hash": "18d13eac0d36477350a00eba2578fc1f",
+    "semantic_hash": ""
+  },
+  "propuesta-musica/design-system/icons/menu.svg": {
+    "mtime": 1795804084.030823,
+    "seen": 1795878285.599811,
+    "ast_hash": "e792fc28df089e80ae69b7beee901272",
+    "semantic_hash": ""
+  },
+  "propuesta-musica/design-system/icons/minus.svg": {
+    "mtime": 1795804084.0308697,
+    "seen": 1795878285.599811,
+    "ast_hash": "2a80be195ed99130075e0c28b84277d4",
+    "semantic_hash": ""
+  },
+  "propuesta-musica/design-system/icons/plus.svg": {
+    "mtime": 1795804084.0309224,
+    "seen": 1795878285.599811,
+    "ast_hash": "5fc8fcc6daa05a1341f6165e83ca9807",
+    "semantic_hash": ""
+  }
+}

@@ -1,0 +1,21 @@
+# Qué NO entra al mapa del proyecto (graphify). Solo interesan las dos propuestas.
+_descartado/
+exploracion-hero/
+identidad/
+referencias/
+web/
+contenido/
+estrategia/
+portada/
+.agents/
+.claude/
+propuesta-sendero/vendor/
+propuesta-sendero/video/
+propuesta-sendero/imagenes/
+propuesta-sendero/fuentes/
+propuesta-musica/assets/
+*.png
+*.jpg
+*.webp
+*.mp4
+*.ttf

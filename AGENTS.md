@@ -48,6 +48,16 @@ Portada: `http://localhost:4190/` · Sendero: `http://localhost:4190/propuesta-s
 
 **Archivo: no leer ni tocar** salvo que Dany lo pida por nombre: `_descartado/`, `exploracion-hero/`, `identidad/`, `referencias/` (menos `referencias/sendero/`) y toda la carpeta `web/`. Son versiones viejas y pesan mucho.
 
+## Mapa del proyecto (graphify)
+
+En `graphify-out/` hay un mapa de las dos propuestas: qué archivo hace qué y cómo se conectan sus funciones.
+
+- **Cuándo usarlo:** si la tarea toca JavaScript de más de un archivo, o no sabes dónde vive algo. Lee primero `graphify-out/GRAPH_REPORT.md` en vez de abrir archivos a ciegas. Para textos, imágenes y cambios de una sola sección alcanza con el mapa de arriba: no lo leas, es gasto de más.
+- **Si el comando `graphify` está instalado:** `graphify query "¿dónde se mueve el video con el scroll?"`, `graphify explain "aro.js"` o `graphify path "mundo.js" "valle.js"` responden sin leer archivos enteros.
+- **Después de cambiar `.js` o `.html`:** `graphify update .` (no cuesta nada, no usa IA) y guarda `graphify-out/` en el mismo commit.
+- **Instalarlo (una vez por computador):** `pip3 install --user graphifyy` y luego `graphify install --platform codex`. Si no está instalado, el informe sigue sirviendo; avísale a Dany que el mapa puede estar desactualizado.
+- Qué entra al mapa lo decide `.graphifyignore` (solo las dos propuestas; el archivo y las imágenes quedan fuera).
+
 ## Reglas del contenido
 
 - **No inventes nada sobre Dany:** ni cifras, ni cargos, ni clientes, ni testimonios, ni textos. Si falta un dato, pregúntale.
